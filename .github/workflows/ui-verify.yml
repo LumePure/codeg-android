@@ -1,0 +1,54 @@
+name: UI Verify
+
+# Compiles the client on GitHub's hosted runners so the UI redesign can be
+# verified without a local Android SDK.
+#
+# Unlike `verify.yml`, which only watches `main`, this runs on every branch so
+# in-progress UI work gets a build check on each push. It can also be started
+# by hand from the Actions tab (Run workflow).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push on the same branch supersedes the build that is still running.
+  group: ui-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Java
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+
+      # `check` covers lint and the unit tests; `assembleDebug` is the part that
+      # actually fails on a broken UI change. `assembleRelease` is left out
+      # because it needs the release signing secrets, which a fork does not have.
+      - name: Check, test, and assemble the debug build
+        run: ./gradlew :app:check :app:assembleDebug --no-daemon
+
+      # The APK is only useful for looking at the redesign on a device, so it is
+      # kept as a build artifact rather than a release.
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: codeg-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
