@@ -13,46 +13,47 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
 
 /**
- * A 0.75dp hairline border (iOS `hairlineBorder`). Defaults to the surface stroke.
+ * A 0.5dp hairline border. Defaults to the card stroke.
  */
 @Composable
 fun Modifier.hairlineBorder(
     shape: Shape,
-    color: Color = CodegTheme.colors.surfaceStroke,
-    width: Dp = CodegTheme.dimens.hairlineWidth,
+    color: Color = CodegTheme.colors.edge,
+    width: Dp = 0.5.dp,
 ): Modifier = this.border(width, color, shape)
 
 /**
- * The frosted "glass" card surface (iOS `GlassCard`): rounded (20dp), a
- * translucent elevated fill that lets the background glow bleed through, and a
- * hairline stroke. True backdrop blur (Haze) can be layered in later; the
- * translucent fill is the API-safe approximation for now.
+ * A card. Kept under its old name so existing screens keep compiling; it now
+ * draws the solid surface + thin stroke + faint shadow described by
+ * [cardSurface] instead of the translucent "glass" approximation, which let the
+ * brand glow show through and cost text contrast.
  */
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = CodegTheme.dimens.radiusLg,
+    cornerRadius: Dp = 16.dp,
     padding: Dp = 16.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val colors = CodegTheme.colors
     val shape = RoundedCornerShape(cornerRadius)
     Column(
         modifier
+            .cardSurface(CodegTheme.colors, shape)
             .clip(shape)
-            .background(colors.bgElevated.copy(alpha = if (colors.isDark) 0.60f else 0.85f))
-            .hairlineBorder(shape, colors.surfaceStroke)
             .padding(padding),
         content = content,
     )
 }
 
 /**
- * A single glass row (iOS `GlassRow`): 14dp radius, used for list rows. Supports
- * a selected wash (accent tint + accent stroke).
+ * A single row inside a card, with an optional selected wash.
+ *
+ * New code should prefer [ListRow] inside a [GroupCard]; this stays for the
+ * screens that already use it.
  */
 @Composable
 fun GlassRow(
@@ -61,10 +62,9 @@ fun GlassRow(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = CodegTheme.colors
-    val shape = RoundedCornerShape(CodegTheme.dimens.radiusMd)
-    val fill = if (selected) colors.accent.copy(alpha = 0.22f)
-    else colors.bgElevated.copy(alpha = if (colors.isDark) 0.55f else 0.85f)
-    val stroke = if (selected) colors.accent.copy(alpha = 0.45f) else colors.surfaceStroke
+    val shape = CodegShape.Chip
+    val fill = if (selected) colors.accentSoft else colors.fill
+    val stroke = if (selected) colors.accent.copy(alpha = 0.45f) else colors.edge
     Column(
         modifier
             .clip(shape)

@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.runtime.Composable
@@ -37,13 +36,17 @@ import app.codeg.android.core.model.ConversationStatus
 
 private val Capsule = RoundedCornerShape(percent = 50)
 
-/** Conversation-status tint (iOS `ConversationStatus.tint`). */
+/**
+ * Conversation-status tint. Mapped onto the semantic state colours: running is
+ * the accent, review is the "needs you" warning, done is ok, and anything
+ * inactive is auxiliary ink.
+ */
 @Composable
 fun statusColor(status: ConversationStatus): Color = when (status) {
-    ConversationStatus.IN_PROGRESS -> Color(0xFF6BC7F2)
-    ConversationStatus.PENDING_REVIEW -> Color(0xFFF5BD5C)
-    ConversationStatus.COMPLETED -> Color(0xFF85D18F)
-    ConversationStatus.CANCELLED, ConversationStatus.OTHER -> CodegTheme.colors.textTertiary
+    ConversationStatus.IN_PROGRESS -> CodegTheme.colors.accent
+    ConversationStatus.PENDING_REVIEW -> CodegTheme.colors.warn
+    ConversationStatus.COMPLETED -> CodegTheme.colors.ok
+    ConversationStatus.CANCELLED, ConversationStatus.OTHER -> CodegTheme.colors.ink3
 }
 
 /** "Waiting for you" (desktop's violet attention ring): a running session parked on the user. */
@@ -146,26 +149,31 @@ fun SectionBadgeIcon(
 }
 
 /**
- * iOS-Settings-style icon badge (`SettingsIconBadge`): a glyph in [onAccent]
- * centred on an accent-filled rounded square. Used as the leading affordance on
- * grouped Settings rows so they read as a polished, tappable list.
+ * The leading affordance on a grouped Settings row: a glyph in a 30dp rounded
+ * tile. The tile is neutral by default — colour is reserved for state, so a page
+ * of settings rows stays calm — and [tint] opts a row into an accent tile.
  */
 @Composable
 fun SettingsIconBadge(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    tint: Color = CodegTheme.colors.accent,
-    size: Dp = 28.dp,
+    tint: Color = Color.Unspecified,
+    size: Dp = 30.dp,
 ) {
-    val onTint = CodegTheme.colors.onAccent
+    val c = CodegTheme.colors
+    val (bg, fg) = if (tint == Color.Unspecified) {
+        c.neutralSoft to c.ink
+    } else {
+        tint.copy(alpha = 0.16f) to tint
+    }
     Box(
         modifier
             .size(size)
-            .clip(RoundedCornerShape(7.dp))
-            .background(tint),
+            .clip(RoundedCornerShape(9.dp))
+            .background(bg),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = onTint, modifier = Modifier.size(size * 0.58f))
+        Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(size * 0.6f))
     }
 }
 
@@ -198,12 +206,12 @@ fun FolderBadge(
 fun CountBadge(count: Int, modifier: Modifier = Modifier) {
     Text(
         text = count.toString(),
-        color = CodegTheme.colors.textTertiary,
-        fontSize = 11.sp,
+        color = CodegTheme.colors.ink2,
+        style = app.codeg.android.core.designsystem.theme.CodegType.Micro,
         fontWeight = FontWeight.Bold,
         modifier = modifier
             .clip(Capsule)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+            .background(CodegTheme.colors.fill)
             .padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }

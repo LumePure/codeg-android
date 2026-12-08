@@ -16,12 +16,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import app.codeg.android.core.designsystem.theme.CodegMono
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /** A labelled single-line text field themed to the app palette. */
 @Composable
@@ -35,16 +36,16 @@ fun CodegTextField(
     mono: Boolean = false,
     singleLine: Boolean = true,
 ) {
-    val colors = CodegTheme.colors
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label) },
-        placeholder = placeholder?.let { { Text(it) } },
+        label = { Text(label, style = CodegType.Caption) },
+        placeholder = placeholder?.let { { Text(it, style = CodegType.Body) } },
         singleLine = singleLine,
-        textStyle = if (mono) TextStyle(fontFamily = FontFamily.Monospace) else TextStyle.Default,
+        textStyle = if (mono) CodegType.Body.copy(fontFamily = CodegMono) else CodegType.Body,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         modifier = modifier.fillMaxWidth(),
+        shape = CodegShape.Button,
         colors = fieldColors(),
     )
 }
@@ -61,9 +62,9 @@ fun SecretField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label) },
+        label = { Text(label, style = CodegType.Caption) },
         singleLine = true,
-        textStyle = TextStyle(fontFamily = FontFamily.Monospace),
+        textStyle = CodegType.Body.copy(fontFamily = CodegMono),
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         trailingIcon = {
@@ -71,22 +72,32 @@ fun SecretField(
                 Icon(
                     imageVector = if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                     contentDescription = if (visible) "Hide" else "Show",
-                    tint = CodegTheme.colors.textTertiary,
+                    tint = CodegTheme.colors.ink3,
                 )
             }
         },
         modifier = modifier.fillMaxWidth(),
+        shape = CodegShape.Button,
         colors = fieldColors(),
     )
 }
 
+/**
+ * Field colours: a light fill with a hairline stroke that turns accent when
+ * focused. The fill keeps the field readable over the brand glow, which a
+ * transparent field does not.
+ */
 @Composable
 private fun fieldColors() = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = CodegTheme.colors.accent,
-    unfocusedBorderColor = CodegTheme.colors.surfaceStroke,
+    unfocusedBorderColor = CodegTheme.colors.edge,
+    focusedContainerColor = CodegTheme.colors.fill,
+    unfocusedContainerColor = CodegTheme.colors.fill,
     focusedLabelColor = CodegTheme.colors.accent,
-    unfocusedLabelColor = CodegTheme.colors.textTertiary,
+    unfocusedLabelColor = CodegTheme.colors.ink3,
     cursorColor = CodegTheme.colors.accent,
-    focusedTextColor = CodegTheme.colors.textPrimary,
-    unfocusedTextColor = CodegTheme.colors.textPrimary,
+    focusedTextColor = CodegTheme.colors.ink,
+    unfocusedTextColor = CodegTheme.colors.ink,
+    focusedPlaceholderColor = CodegTheme.colors.ink3,
+    unfocusedPlaceholderColor = CodegTheme.colors.ink3,
 )

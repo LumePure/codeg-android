@@ -1,20 +1,19 @@
 package app.codeg.android.feature.sessions
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
@@ -27,24 +26,14 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,17 +48,26 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.codeg.android.R
 import app.codeg.android.core.datastore.ServerProfile
+import app.codeg.android.core.designsystem.component.BarIconButton
+import app.codeg.android.core.designsystem.component.ButtonKind
+import app.codeg.android.core.designsystem.component.ButtonSize
+import app.codeg.android.core.designsystem.component.CodegButton
 import app.codeg.android.core.designsystem.component.EmptyState
 import app.codeg.android.core.designsystem.component.InlineError
 import app.codeg.android.core.designsystem.component.LoadingView
+import app.codeg.android.core.designsystem.component.TopBar
+import app.codeg.android.core.designsystem.component.floatShadow
+import app.codeg.android.core.designsystem.theme.CodegMotion
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 import app.codeg.android.core.designsystem.theme.colorFromHex
 import app.codeg.android.core.model.ConversationSummary
 import app.codeg.android.feature.main.LocalBarsVisible
@@ -123,61 +121,38 @@ fun SessionListScreen(
     val selectedName = servers.firstOrNull { it.id == selectedId }?.name
         ?: stringResource(R.string.app_name)
 
-    Scaffold(
-        containerColor = Color.Transparent,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = {
-            TopAppBar(
-                title = {
-                    ServerSwitcher(
-                        name = selectedName,
-                        servers = servers,
-                        selectedId = selectedId,
-                        onSelect = onSelectServer,
-                        onManageServers = onManageServers,
+    Column(Modifier.fillMaxSize()) {
+        TopBar(
+            title = selectedName,
+            titleContent = {
+                ServerSwitcher(
+                    name = selectedName,
+                    servers = servers,
+                    selectedId = selectedId,
+                    onSelect = onSelectServer,
+                    onManageServers = onManageServers,
+                )
+            },
+            right = {
+                // Only once there are tags to filter by (or a filter still on).
+                if (ui.tags.isNotEmpty() || filter.isActive) {
+                    BarIconButton(
+                        icon = Icons.Rounded.FilterList,
+                        label = stringResource(R.string.tags_filter_title),
+                        onClick = { filtering = true },
+                        tint = if (filter.isActive) colors.accent else colors.ink2,
+                        badge = filter.isActive,
                     )
-                },
-                actions = {
-                    // Only once there are tags to filter by (or a filter still on).
-                    if (ui.tags.isNotEmpty() || filter.isActive) {
-                        IconButton(onClick = { filtering = true }) {
-                            BadgedBox(badge = { if (filter.isActive) Badge(containerColor = colors.accent) { Text("${filter.tagIds.size}") } }) {
-                                Icon(
-                                    Icons.Rounded.FilterList,
-                                    contentDescription = stringResource(R.string.tags_filter_title),
-                                    tint = if (filter.isActive) colors.accent else colors.textSecondary,
-                                )
-                            }
-                        }
-                    }
-                    IconButton(onClick = onManageServers) {
-                        Icon(
-                            Icons.Rounded.Dns,
-                            contentDescription = stringResource(R.string.home_manage_servers),
-                            tint = colors.textSecondary,
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    titleContentColor = colors.textPrimary,
-                ),
-            )
-        },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onNewTask,
-                // Follows the bottom bar: collapses to just "+" while scrolling up,
-                // expands back to the full pill when scrolling down (driven by MainShell).
-                expanded = LocalBarsVisible.current,
-                icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
-                text = { Text(stringResource(R.string.session_new_task)) },
-                containerColor = colors.accent,
-                contentColor = colors.onAccent,
-            )
-        },
-    ) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
+                }
+                BarIconButton(
+                    icon = Icons.Rounded.Dns,
+                    label = stringResource(R.string.home_manage_servers),
+                    onClick = onManageServers,
+                    tint = colors.ink2,
+                )
+            },
+        )
+        Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 ui.isLoading && !ui.hasLoaded -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -254,6 +229,17 @@ fun SessionListScreen(
                     }
                 }
             }
+
+            // The new-task action follows the bottom bar: it shrinks to a round "+"
+            // while scrolling up and grows back to the full pill when scrolling down
+            // (driven by MainShell).
+            val expanded = LocalBarsVisible.current
+            NewTaskButton(
+                expanded = expanded,
+                onClick = onNewTask,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp),
+            )
+
             SnackbarHost(snackbar, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 80.dp))
         }
     }
@@ -382,7 +368,7 @@ private fun sectionStyle(kind: SectionKind): SectionStyle {
         )
         SectionKind.Other -> SectionStyle(
             icon = Icons.Rounded.Inbox,
-            tint = colors.textSecondary,
+            tint = colors.ink2,
             label = stringResource(R.string.sessions_other),
         )
     }
@@ -401,45 +387,84 @@ private fun RefreshErrorBanner(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = CodegTheme.colors
-    val shape = RoundedCornerShape(12.dp)
+    val c = CodegTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(colors.danger.copy(alpha = 0.12f))
-            .border(CodegTheme.dimens.hairlineWidth, colors.danger.copy(alpha = 0.35f), shape)
-            .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            .clip(CodegShape.Card)
+            .background(c.badSoft)
+            .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
             Icons.Rounded.ErrorOutline,
             contentDescription = null,
-            tint = colors.danger,
+            tint = c.bad,
             modifier = Modifier.size(18.dp),
         )
         Text(
             text = message,
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.textSecondary,
+            style = CodegType.Caption,
+            color = c.bad,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        TextButton(
+        CodegButton(
+            text = stringResource(R.string.common_retry),
             onClick = onRetry,
-            colors = ButtonDefaults.textButtonColors(contentColor = colors.accent),
-        ) {
-            Text(stringResource(R.string.common_retry))
-        }
-        IconButton(onClick = onDismiss) {
-            Icon(
-                Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.common_dismiss),
-                tint = colors.textTertiary,
-                modifier = Modifier.size(18.dp),
+            kind = ButtonKind.Text,
+            size = ButtonSize.Small,
+        )
+        BarIconButton(
+            icon = Icons.Rounded.Close,
+            label = stringResource(R.string.common_dismiss),
+            onClick = onDismiss,
+            tint = c.bad,
+            iconSize = 16.dp,
+        )
+    }
+}
+
+/**
+ * The new-task action: a floating accent pill that collapses to a round "+"
+ * while the list scrolls up and grows back to the full label on the way down.
+ */
+@Composable
+private fun NewTaskButton(
+    expanded: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = CodegTheme.colors
+    val reduce = CodegTheme.reduceMotion
+    val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val label = stringResource(R.string.session_new_task)
+    val shape = CodegShape.Pill
+    Row(
+        modifier
+            .floatShadow(c, shape)
+            .clip(shape)
+            .background(c.accent, shape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = androidx.compose.foundation.LocalIndication.current,
+                role = Role.Button,
+                onClick = onClick,
             )
+            .height(52.dp)
+            .padding(horizontal = if (expanded) 20.dp else 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(Icons.Rounded.Add, contentDescription = if (expanded) null else label, tint = c.onAccent, modifier = Modifier.size(22.dp))
+        androidx.compose.animation.AnimatedVisibility(
+            visible = expanded,
+            enter = if (reduce) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(CodegMotion.SWITCH_MS, easing = CodegMotion.Decelerate)),
+            exit = if (reduce) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(CodegMotion.SWITCH_MS, easing = CodegMotion.Decelerate)),
+        ) {
+            Text(label, style = CodegType.BodyStrong, color = c.onAccent, maxLines = 1)
         }
     }
 }
@@ -453,26 +478,27 @@ private fun ServerSwitcher(
     onManageServers: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    val colors = CodegTheme.colors
+    val c = CodegTheme.colors
     Box {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
+                .clip(CodegShape.Tile)
                 .clickable { open = true }
-                .padding(horizontal = 4.dp, vertical = 2.dp),
+                .padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = name,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.textPrimary,
+                style = CodegType.Title,
+                color = c.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Icon(
                 Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = colors.textSecondary,
+                tint = c.ink2,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -489,7 +515,7 @@ private fun ServerSwitcher(
                             Icon(
                                 Icons.Rounded.Check,
                                 contentDescription = null,
-                                tint = colors.accent,
+                                tint = c.accent,
                                 modifier = Modifier.size(18.dp),
                             )
                         }

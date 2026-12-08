@@ -11,7 +11,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,17 +26,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.component.CountBadge
-import app.codeg.android.core.designsystem.component.SectionBadgeIcon
+import app.codeg.android.core.designsystem.theme.CodegMotion
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
- * A grouped-list section header shared by the Chats and Activity tabs: a tinted
- * circular [SectionBadgeIcon] + a **prominent** group title (`titleLarge`, larger
- * than the row titles so the grouping reads at a glance) + a trailing [CountBadge],
- * tappable to collapse/expand its rows with a chevron that flips ▾↔▴.
+ * A grouped-list section header shared by the Chats and Activity tabs.
  *
- * The whole row is the toggle target (the native accordion idiom). When [collapsible]
- * is false (an empty group), it renders statically — no chevron, no tap.
+ * It is a quiet group label — small, auxiliary ink, a neutral leading glyph —
+ * rather than a large coloured title: the rows are the content, and a header
+ * that shouts competes with them. A trailing [CountBadge] and a chevron that
+ * flips ▾↔▴ make it tappable to collapse/expand its rows.
+ *
+ * The whole row is the toggle target (the native accordion idiom). When
+ * [collapsible] is false (an empty group), it renders statically — no chevron,
+ * no tap.
  */
 @Composable
 fun CollapsibleSectionHeader(
@@ -50,9 +53,11 @@ fun CollapsibleSectionHeader(
     modifier: Modifier = Modifier,
     collapsible: Boolean = true,
 ) {
-    val colors = CodegTheme.colors
+    val c = CodegTheme.colors
+    val reduce = CodegTheme.reduceMotion
     val rotation by animateFloatAsState(
         targetValue = if (collapsed) 0f else 180f,
+        animationSpec = CodegMotion.switch(reduce),
         label = "section-chevron",
     )
     val toggleLabel = stringResource(
@@ -71,17 +76,17 @@ fun CollapsibleSectionHeader(
                     Modifier
                 },
             )
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // Same 26dp diameter as the row AgentAvatars (SessionRow), so the group icon
-        // matches the agent icons and the big title lines up with the row titles.
-        SectionBadgeIcon(icon = icon, tint = tint, size = 26.dp)
+        // The glyph carries the group's identity (pinned / folder / other), so it keeps
+        // its colour; the label itself stays in auxiliary ink.
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.titleLarge,
-            color = colors.textPrimary,
+            style = CodegType.Label,
+            color = c.ink3,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -91,8 +96,8 @@ fun CollapsibleSectionHeader(
             Icon(
                 Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = colors.textTertiary,
-                modifier = Modifier.size(22.dp).rotate(rotation),
+                tint = c.ink3,
+                modifier = Modifier.size(18.dp).rotate(rotation),
             )
         }
     }

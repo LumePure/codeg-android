@@ -2,11 +2,17 @@ package app.codeg.android.feature.main
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -15,7 +21,11 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
@@ -28,11 +38,7 @@ import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -42,7 +48,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -53,6 +61,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -67,7 +77,10 @@ import kotlin.math.roundToInt
 import app.codeg.android.R
 import app.codeg.android.app.AppViewModel
 import app.codeg.android.core.datastore.ServerProfile
+import app.codeg.android.core.designsystem.theme.CodegMotion
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 import app.codeg.android.feature.activity.ActivityScreen
 import app.codeg.android.feature.projects.ProjectDetailScreen
 import app.codeg.android.feature.search.SearchScreen
@@ -431,40 +444,52 @@ private fun TabFrame(
 
 @Composable
 private fun CodegNavRail(currentRoute: String?, onSelect: (HomeTab) -> Unit) {
-    val colors = CodegTheme.colors
-    // The wide-screen analogue of the bottom bar: the same frosted glass material,
+    val c = CodegTheme.colors
+    val reduce = CodegTheme.reduceMotion
+    // The wide-screen analogue of the bottom bar: same page-coloured chrome,
     // delineated from the content by a trailing hairline rather than a top one.
-    androidx.compose.foundation.layout.Row {
-        androidx.compose.material3.NavigationRail(
-            containerColor = Color.Transparent,
+    Row {
+        Column(
+            Modifier.fillMaxHeight().windowInsetsPadding(WindowInsets.statusBars),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
             HomeTab.entries.forEach { tab ->
                 val selected = currentRoute == tab.route
-                androidx.compose.material3.NavigationRailItem(
-                    selected = selected,
-                    onClick = { onSelect(tab) },
-                    icon = {
+                val bg by animateColorAsState(
+                    if (selected) c.accentSoft else Color.Transparent,
+                    CodegMotion.switch(reduce),
+                    label = "rail-bg",
+                )
+                val fg by animateColorAsState(
+                    if (selected) c.accent else c.ink3,
+                    CodegMotion.switch(reduce),
+                    label = "rail-fg",
+                )
+                Column(
+                    Modifier
+                        .clip(CodegShape.Tile)
+                        .clickable(role = Role.Tab) { onSelect(tab) }
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    Box(
+                        Modifier.clip(CodegShape.Pill).background(bg).padding(horizontal = 14.dp, vertical = 3.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Icon(
                             if (selected) tab.selectedIcon else tab.icon,
                             contentDescription = stringResource(tab.label),
+                            modifier = Modifier.size(22.dp),
+                            tint = fg,
                         )
-                    },
-                    label = { Text(stringResource(tab.label)) },
-                    alwaysShowLabel = true,
-                    colors = androidx.compose.material3.NavigationRailItemDefaults.colors(
-                        selectedIconColor = colors.accent,
-                        selectedTextColor = colors.accent,
-                        unselectedIconColor = colors.textTertiary,
-                        unselectedTextColor = colors.textTertiary,
-                        indicatorColor = colors.accent.copy(alpha = 0.20f),
-                    ),
-                )
+                    }
+                    Text(stringResource(tab.label), style = CodegType.Micro, color = fg, maxLines = 1)
+                }
             }
         }
-        androidx.compose.material3.VerticalDivider(
-            thickness = androidx.compose.ui.unit.Dp.Hairline,
-            color = colors.surfaceStroke,
-        )
+        Box(Modifier.fillMaxHeight().width(Dp.Hairline).background(c.hair))
     }
 }
 
@@ -474,41 +499,54 @@ private fun CodegBottomBar(
     onSelect: (HomeTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = CodegTheme.colors
-    androidx.compose.foundation.layout.Column(modifier) {
-        // A hairline that delineates the bar from the content above it, the way
-        // GitHub / Telegram / ChatGPT separate their bottom navigation.
-        HorizontalDivider(thickness = androidx.compose.ui.unit.Dp.Hairline, color = colors.surfaceStroke)
-        NavigationBar(
-            // Fully transparent so the CodegBackground (base + both glows) flows
-            // uninterrupted to the bottom edge. A translucent fill is pointless in
-            // light mode (elevated #FFFFFF and base #F2F4F6 are both near-white, so it
-            // still reads as a white slab); letting the canvas itself show through is
-            // what actually makes the tabs continuous with the content above them.
-            containerColor = Color.Transparent,
-            tonalElevation = 0.dp,
-        ) {
-            HomeTab.entries.forEach { tab ->
-                val selected = currentRoute == tab.route
-                NavigationBarItem(
-                    selected = selected,
-                    onClick = { onSelect(tab) },
-                    icon = {
-                        Icon(
-                            if (selected) tab.selectedIcon else tab.icon,
-                            contentDescription = stringResource(tab.label),
-                        )
-                    },
-                    label = { Text(stringResource(tab.label)) },
-                    alwaysShowLabel = true,
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = colors.accent,
-                        selectedTextColor = colors.accent,
-                        unselectedIconColor = colors.textTertiary,
-                        unselectedTextColor = colors.textTertiary,
-                        indicatorColor = colors.accent.copy(alpha = 0.20f),
-                    ),
-                )
+    val c = CodegTheme.colors
+    val reduce = CodegTheme.reduceMotion
+    // No fill and no divider: the brand glow runs to the bottom edge and the bar reads
+    // as part of the page rather than a panel on it. The page is a column, so nothing
+    // scrolls underneath the bar and it does not need to be opaque.
+    // The selected tab is an accent glyph on a soft accent pill.
+    Row(
+        modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .height(64.dp)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+        HomeTab.entries.forEach { tab ->
+            val selected = currentRoute == tab.route
+            val bg by animateColorAsState(
+                if (selected) c.accentSoft else Color.Transparent,
+                CodegMotion.switch(reduce),
+                label = "tab-bg",
+            )
+            val fg by animateColorAsState(
+                if (selected) c.accent else c.ink3,
+                CodegMotion.switch(reduce),
+                label = "tab-fg",
+            )
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(CodegShape.Tile)
+                    .clickable(role = Role.Tab) { onSelect(tab) }
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Box(
+                    Modifier.clip(CodegShape.Pill).background(bg).padding(horizontal = 14.dp, vertical = 3.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (selected) tab.selectedIcon else tab.icon,
+                        contentDescription = stringResource(tab.label),
+                        modifier = Modifier.size(22.dp),
+                        tint = fg,
+                    )
+                }
+                Text(stringResource(tab.label), style = CodegType.Micro, color = fg, maxLines = 1)
             }
         }
     }

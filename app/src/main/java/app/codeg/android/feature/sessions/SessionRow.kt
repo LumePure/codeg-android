@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
 import androidx.compose.material.icons.automirrored.rounded.Label
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,7 +40,9 @@ import app.codeg.android.core.designsystem.component.AgentAvatar
 import app.codeg.android.core.designsystem.component.AwaitingColor
 import app.codeg.android.core.designsystem.component.LivePulse
 import app.codeg.android.core.designsystem.component.statusColor
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 import app.codeg.android.core.model.BranchTagSetting
 import app.codeg.android.core.model.ConversationSummary
 import app.codeg.android.core.model.ConversationTag
@@ -98,9 +98,9 @@ fun SessionRow(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
+                .clip(CodegShape.Chip)
                 .then(
-                    if (selected) Modifier.background(colors.accent.copy(alpha = 0.18f)) else Modifier,
+                    if (selected) Modifier.background(colors.accentSoft) else Modifier,
                 )
                 .combinedClickable(
                     onClick = onClick,
@@ -135,8 +135,8 @@ fun SessionRow(
             ) {
                 Text(
                     text = conversation.trimmedTitle ?: stringResource(R.string.session_untitled),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.textPrimary,
+                    style = CodegType.Body,
+                    color = colors.ink,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -153,13 +153,13 @@ fun SessionRow(
                     Icon(
                         Icons.Rounded.Folder,
                         contentDescription = null,
-                        tint = colors.textTertiary,
+                        tint = colors.ink3,
                         modifier = Modifier.size(11.dp),
                     )
                     Text(
                         text = folderName,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = colors.textTertiary,
+                        style = CodegType.Hint,
+                        color = colors.ink3,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -169,8 +169,8 @@ fun SessionRow(
             if (awaiting != null) {
                 Text(
                     text = stringResource(awaitingLabel(awaiting)),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = AwaitingColor,
+                    style = CodegType.Hint,
+                    color = colors.warn,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = 120.dp),
@@ -180,8 +180,8 @@ fun SessionRow(
             } else {
                 Text(
                     text = RelativeTime.compact(conversation.updatedAt),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.textTertiary,
+                    style = CodegType.Hint,
+                    color = colors.ink3,
                 )
             }
         }

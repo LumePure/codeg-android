@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -63,17 +65,24 @@ fun CodegTheme(
 
     val context = LocalContext.current
     val uriHandler = remember(context) { SafeUriHandler(context) }
+    val reduceMotion = remember(context) { animationsOff(context) }
 
     CompositionLocalProvider(
         LocalCodegColors provides colors,
         LocalCodegDimens provides CodegDimens(),
+        LocalReduceMotion provides reduceMotion,
         LocalUriHandler provides uriHandler,
     ) {
         MaterialTheme(
             colorScheme = material,
             typography = CodegTypography,
             shapes = CodegShapes,
-            content = content,
+            content = {
+                // Stock M3 components inherit the body ink colour instead of M3's own
+                // onSurface, so an icon or label dropped into a page matches the text
+                // around it without every call site passing a tint.
+                CompositionLocalProvider(LocalContentColor provides colors.ink, content = content)
+            },
         )
     }
 }
@@ -105,41 +114,40 @@ object CodegTheme {
         @Composable @ReadOnlyComposable get() = LocalCodegColors.current
     val dimens: CodegDimens
         @Composable @ReadOnlyComposable get() = LocalCodegDimens.current
+
+    /** True when the system has animations turned off; transitions arrive in place. */
+    val reduceMotion: Boolean
+        @Composable @ReadOnlyComposable get() = LocalReduceMotion.current
 }
 
-private fun CodegColors.toMaterialScheme() =
-    if (isDark) {
-        darkColorScheme(
-            primary = accent,
-            onPrimary = onAccent,
-            primaryContainer = accentDim,
-            onPrimaryContainer = textPrimary,
-            background = bg,
-            onBackground = textPrimary,
-            surface = bgElevated,
-            onSurface = textPrimary,
-            surfaceVariant = codeSurface,
-            onSurfaceVariant = textSecondary,
-            outline = textTertiary,
-            outlineVariant = surfaceStroke,
-            error = danger,
-            onError = Color.White,
-        )
-    } else {
-        lightColorScheme(
-            primary = accent,
-            onPrimary = onAccent,
-            primaryContainer = accentDim,
-            onPrimaryContainer = textPrimary,
-            background = bg,
-            onBackground = textPrimary,
-            surface = bgElevated,
-            onSurface = textPrimary,
-            surfaceVariant = codeSurface,
-            onSurfaceVariant = textSecondary,
-            outline = textTertiary,
-            outlineVariant = surfaceStroke,
-            error = danger,
-            onError = Color.White,
-        )
-    }
+private fun CodegColors.toMaterialScheme(): ColorScheme {
+    val base = if (isDark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        primaryContainer = accentSoft,
+        onPrimaryContainer = accent,
+        secondary = accent,
+        onSecondary = onAccent,
+        background = bg,
+        onBackground = ink,
+        surface = surface,
+        onSurface = ink,
+        surfaceVariant = fill,
+        onSurfaceVariant = ink2,
+        // M3's tonal surface containers are flattened onto our single card colour:
+        // the design system has one surface, not five elevation tints.
+        surfaceContainerLowest = surface,
+        surfaceContainerLow = surface,
+        surfaceContainer = surface,
+        surfaceContainerHigh = surface,
+        surfaceContainerHighest = surface,
+        surfaceTint = surface,
+        outline = ink3,
+        outlineVariant = hair,
+        // The colour on an error fill does not follow the accent (a dark graphite
+        // accent carries dark text, which would be unreadable on red).
+        error = bad,
+        onError = Color.White,
+    )
+}
