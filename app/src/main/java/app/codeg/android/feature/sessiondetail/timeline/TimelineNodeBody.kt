@@ -78,6 +78,7 @@ import app.codeg.android.feature.sessiondetail.ReplyFork
 import app.codeg.android.core.common.RelativeTime
 import app.codeg.android.core.designsystem.markdown.MarkdownContent
 import app.codeg.android.core.designsystem.markdown.SingleBlockView
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
 import app.codeg.android.core.model.ContentBlock
 import app.codeg.android.core.model.MessageTurn
@@ -205,10 +206,11 @@ private fun UserNodeBody(turn: MessageTurn, modifier: Modifier) {
                 .fillMaxWidth()
                 .pointerInput(turn.id) { detectTapGestures(onLongPress = { menu = true }) }
                 .semantics { onLongClick(menuLabel) { menu = true; true } }
-                .clip(RoundedCornerShape(14.dp))
-                .background(colors.accent.copy(alpha = 0.12f))
-                .border(0.5.dp, colors.accent.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
-                .padding(12.dp),
+                .clip(CodegShape.AnswerBubble)
+                // A solid pale-accent fill, not a translucent wash over the page: the
+                // translucent version went grey over the brand glow and cost contrast.
+                .background(colors.userBubble)
+                .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             for (block in turn.blocks) {
