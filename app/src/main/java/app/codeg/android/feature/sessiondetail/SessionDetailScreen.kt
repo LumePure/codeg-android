@@ -1165,8 +1165,8 @@ private fun TaskDrivenBanner(taskId: Int, onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.board_driven_by_task, taskId), style = androidx.compose.material3.CodegType.Caption, color = colors.ink)
-            Text(stringResource(R.string.board_driven_by_task_hint), style = androidx.compose.material3.CodegType.Micro, color = colors.ink2)
+            Text(stringResource(R.string.board_driven_by_task, taskId), style = CodegType.Caption, color = colors.ink)
+            Text(stringResource(R.string.board_driven_by_task_hint), style = CodegType.Micro, color = colors.ink2)
         }
         IconButton(onClick = onDismiss) {
             Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.ink2)
@@ -1186,7 +1186,7 @@ private fun NoticeBanner(message: String, onDismiss: () -> Unit) {
     ) {
         Text(
             message,
-            style = androidx.compose.material3.CodegType.Caption,
+            style = CodegType.Caption,
             color = colors.ink,
             modifier = Modifier.weight(1f),
         )
