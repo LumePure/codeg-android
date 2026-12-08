@@ -69,12 +69,12 @@ fun MessageNavSheet(
         val idx = entries.indexOfFirst { it.turnId == currentTurnId }.takeIf { it >= 0 } ?: entries.lastIndex
         if (idx > 0) listState.scrollToItem(idx + if (earlierRow) 1 else 0)
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
             Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.message_nav_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.message_nav_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.weight(1f))
                 if (numbered) {
-                    Text(pluralStringResource(R.plurals.message_nav_total, entries.size, entries.size), fontSize = 12.sp, color = colors.textTertiary)
+                    Text(pluralStringResource(R.plurals.message_nav_total, entries.size, entries.size), fontSize = 12.sp, color = colors.ink3)
                 }
             }
             LazyColumn(state = listState, modifier = Modifier.heightIn(max = 520.dp)) {
@@ -95,7 +95,7 @@ fun MessageNavSheet(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 CircularProgressIndicator(Modifier.size(14.dp), color = colors.accent, strokeWidth = 1.5.dp)
-                                Text(stringResource(R.string.message_nav_loading_earlier), fontSize = 13.sp, color = colors.textSecondary)
+                                Text(stringResource(R.string.message_nav_loading_earlier), fontSize = 13.sp, color = colors.ink2)
                             }
                         }
                     }
@@ -116,7 +116,7 @@ fun MessageNavSheet(
                             Modifier
                                 .widthIn(min = 26.dp)
                                 .clip(RoundedCornerShape(50))
-                                .background(if (current) colors.accent else colors.surfaceStroke)
+                                .background(if (current) colors.accent else colors.edge)
                                 .padding(horizontal = 6.dp, vertical = 2.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -124,13 +124,13 @@ fun MessageNavSheet(
                                 if (numbered) "${entry.ordinal}" else "•",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = if (current) colors.onAccent else colors.textSecondary,
+                                color = if (current) colors.onAccent else colors.ink2,
                             )
                         }
                         Text(
                             entry.label ?: stringResource(R.string.message_nav_untitled),
                             fontSize = 14.sp,
-                            color = if (entry.label != null) colors.textPrimary else colors.textTertiary,
+                            color = if (entry.label != null) colors.ink else colors.ink3,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
@@ -138,7 +138,7 @@ fun MessageNavSheet(
                         Text(
                             if (last && running) stringResource(R.string.message_nav_running) else RelativeTime.compact(entry.sentAt),
                             fontSize = 11.sp,
-                            color = if (last && running) colors.accent else colors.textTertiary,
+                            color = if (last && running) colors.accent else colors.ink3,
                         )
                     }
                 }

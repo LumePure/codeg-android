@@ -96,8 +96,8 @@ fun AskQuestionCard(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(colors.bgElevated.copy(alpha = 0.96f))
-            .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(14.dp))
+            .background(colors.surface.copy(alpha = 0.96f))
+            .border(0.5.dp, colors.edge, RoundedCornerShape(14.dp))
             .animateContentSize()
             .padding(if (collapsed) 10.dp else 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -117,18 +117,18 @@ fun AskQuestionCard(
         ) {
             Icon(Icons.Rounded.Forum, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.ask_needs_input_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                if (!collapsed) Text(stringResource(R.string.ask_needs_input_subtitle), fontSize = 12.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.ask_needs_input_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+                if (!collapsed) Text(stringResource(R.string.ask_needs_input_subtitle), fontSize = 12.sp, color = colors.ink2)
             }
             // Kept while folded: the row still says how far along the set is, so a folded blocking
             // question never reads as a dismissed one.
             if (questions.size > 1) {
-                Text("$answeredCount/${questions.size}", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textTertiary)
+                Text("$answeredCount/${questions.size}", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink3)
             }
             Icon(
                 if (collapsed) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                 contentDescription = null,
-                tint = colors.textTertiary,
+                tint = colors.ink3,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -161,7 +161,7 @@ fun AskQuestionCard(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onSkip, enabled = !submitting) {
-                Text(stringResource(R.string.ask_skip), color = colors.textSecondary)
+                Text(stringResource(R.string.ask_skip), color = colors.ink2)
             }
             Box(Modifier.weight(1f))
             Button(
@@ -203,17 +203,17 @@ private fun QuestionBlock(
                 if (question.multiSelect) stringResource(R.string.ask_badge_multiple) else stringResource(R.string.ask_badge_single),
                 fontSize = 9.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(colors.textPrimary.copy(alpha = 0.06f))
+                    .background(colors.ink.copy(alpha = 0.06f))
                     .padding(horizontal = 5.dp, vertical = 1.dp),
             )
             if (showHeader && question.header.isNotEmpty()) {
-                Text(question.header, fontSize = 11.sp, color = colors.textTertiary)
+                Text(question.header, fontSize = 11.sp, color = colors.ink3)
             }
         }
-        Text(question.question, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+        Text(question.question, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.ink)
 
         for (option in question.options) {
             OptionRow(
@@ -241,15 +241,15 @@ private fun QuestionBlock(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.codeSurface)
-                    .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(8.dp))
+                    .background(colors.fill)
+                    .border(0.5.dp, colors.edge, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 8.dp),
             ) {
-                if (otherText.isEmpty()) Text(stringResource(R.string.ask_other_placeholder), color = colors.textTertiary, fontSize = 13.sp)
+                if (otherText.isEmpty()) Text(stringResource(R.string.ask_other_placeholder), color = colors.ink3, fontSize = 13.sp)
                 BasicTextField(
                     value = otherText,
                     onValueChange = onOtherText,
-                    textStyle = TextStyle(color = colors.textPrimary, fontSize = 13.sp),
+                    textStyle = TextStyle(color = colors.ink, fontSize = 13.sp),
                     cursorBrush = SolidColor(colors.accent),
                     visualTransformation = if (question.isSecret) {
                         PasswordVisualTransformation()
@@ -275,8 +275,8 @@ private fun OptionRow(label: String, description: String, checked: Boolean, mult
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (checked) colors.accent.copy(alpha = 0.12f) else colors.textPrimary.copy(alpha = 0.02f))
-            .border(0.5.dp, if (checked) colors.accent.copy(alpha = 0.4f) else colors.hairline, RoundedCornerShape(8.dp))
+            .background(if (checked) colors.accent.copy(alpha = 0.12f) else colors.ink.copy(alpha = 0.02f))
+            .border(0.5.dp, if (checked) colors.accent.copy(alpha = 0.4f) else colors.hair, RoundedCornerShape(8.dp))
             .clickable { onClick() }
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -287,18 +287,18 @@ private fun OptionRow(label: String, description: String, checked: Boolean, mult
             Checkbox(
                 checked = checked,
                 onCheckedChange = null,
-                colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.textTertiary),
+                colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.ink3),
             )
         } else {
             RadioButton(
                 selected = checked,
                 onClick = null,
-                colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.textTertiary),
+                colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.ink3),
             )
         }
         Column(Modifier.weight(1f)) {
-            Text(label, fontSize = 13.sp, color = colors.textPrimary)
-            if (description.isNotEmpty()) Text(description, fontSize = 11.sp, color = colors.textTertiary)
+            Text(label, fontSize = 13.sp, color = colors.ink)
+            if (description.isNotEmpty()) Text(description, fontSize = 11.sp, color = colors.ink3)
         }
     }
 }

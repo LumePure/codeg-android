@@ -101,7 +101,7 @@ internal fun AgentConfigDeepSeekView(vm: AgentsViewModel) {
             val invalid = if (st.agentSpeaksAnthropic) R.string.agents_deepseek_base_url_invalid else R.string.agents_deepseek_base_url_invalid_legacy
             NoteText(
                 stringResource(if (st.baseUrlValid) hint else invalid),
-                color = if (st.baseUrlValid) colors.textTertiary else colors.danger,
+                color = if (st.baseUrlValid) colors.ink3 else colors.bad,
             )
             SecretField(form.apiKey, { v -> vm.deepseek.edit { it.copy(apiKey = v) } }, stringResource(R.string.agents_deepseek_api_key))
             NoteText(stringResource(R.string.agents_deepseek_api_key_hint))
@@ -131,7 +131,7 @@ internal fun AgentConfigDeepSeekView(vm: AgentsViewModel) {
 @Composable
 private fun ColumnScope.DeepSeekProviderFields(st: DeepSeekPanelState, vm: AgentsViewModel) {
     val colors = CodegTheme.colors
-    st.providersError?.let { NoteText(stringResource(R.string.providers_load_failed, it.displayMessage()), color = colors.danger) }
+    st.providersError?.let { NoteText(stringResource(R.string.providers_load_failed, it.displayMessage()), color = colors.bad) }
     if (st.providers.isEmpty()) {
         NoteText(stringResource(R.string.agents_provider_none_v2))
         return
@@ -143,7 +143,7 @@ private fun ColumnScope.DeepSeekProviderFields(st: DeepSeekPanelState, vm: Agent
         onSelect = { id -> vm.deepseek.edit { it.copy(providerId = id) } },
     )
     st.providerUrl?.let { ReadonlyRow(stringResource(R.string.agents_provider_endpoint), it) }
-    if (st.provider != null && !st.baseUrlValid) NoteText(stringResource(R.string.agents_deepseek_base_url_invalid), color = colors.danger)
+    if (st.provider != null && !st.baseUrlValid) NoteText(stringResource(R.string.agents_deepseek_base_url_invalid), color = colors.bad)
     NoteText(stringResource(R.string.agents_deepseek_bound_key_hint))
 }
 
@@ -156,7 +156,7 @@ private fun DeepSeekRoutesSection(st: DeepSeekPanelState, vm: AgentsViewModel, r
     FormSection(stringResource(R.string.agents_deepseek_routes_title), footer = stringResource(R.string.agents_deepseek_routes_description)) {
         when {
             loaded == null -> {
-                routes.loadError?.let { NoteText(stringResource(R.string.agents_deepseek_routes_load_failed, it.displayMessage()), color = colors.danger) }
+                routes.loadError?.let { NoteText(stringResource(R.string.agents_deepseek_routes_load_failed, it.displayMessage()), color = colors.bad) }
                 PanelLoading(routes.loading, routes.loadError, onRetry = vm.deepseek::reloadRoutes)
             }
             loaded.error != null -> {
@@ -186,11 +186,11 @@ private fun DeepSeekRoutesSection(st: DeepSeekPanelState, vm: AgentsViewModel, r
                         }
                         if (routes.pendingClear) {
                             TextButton(onClick = vm.deepseek::clearOverNewer, enabled = !routes.saving && !routesPaused) {
-                                Text(stringResource(R.string.agents_deepseek_routes_clear_anyway), color = colors.danger)
+                                Text(stringResource(R.string.agents_deepseek_routes_clear_anyway), color = colors.bad)
                             }
                         } else {
                             TextButton(onClick = vm.deepseek::keepDraftOverNewer, enabled = !routes.saving && !routesPaused) {
-                                Text(stringResource(R.string.agents_deepseek_routes_keep_mine), color = colors.danger)
+                                Text(stringResource(R.string.agents_deepseek_routes_keep_mine), color = colors.bad)
                             }
                         }
                     }
@@ -204,7 +204,7 @@ private fun DeepSeekRoutesSection(st: DeepSeekPanelState, vm: AgentsViewModel, r
                     onClick = { addable?.let { id -> vm.deepseek.editRoutes { it + DeepSeekProviderRoute(id = id) } } },
                     enabled = addable != null && !routes.saving,
                 ) { Text(stringResource(R.string.agents_deepseek_routes_add), color = colors.accent) }
-                routes.issue?.let { NoteText(issueText(it), color = colors.danger) }
+                routes.issue?.let { NoteText(issueText(it), color = colors.bad) }
                 NoteText(stringResource(R.string.agents_deepseek_routes_hint_api_key_env))
                 if (loaded.source != null && loaded.source != loaded.path) {
                     NoteText(stringResource(R.string.agents_deepseek_routes_imported, loaded.source))
@@ -213,12 +213,12 @@ private fun DeepSeekRoutesSection(st: DeepSeekPanelState, vm: AgentsViewModel, r
                 if (routesPaused && (routes.changed || loaded.invalid != null)) {
                     NoteText(stringResource(R.string.agents_panel_writes_paused), color = CursorActionableAmber)
                 }
-                routes.saveError?.let { NoteText(it.displayMessage(), color = colors.danger) }
+                routes.saveError?.let { NoteText(it.displayMessage(), color = colors.bad) }
                 if (routes.saved) NoteText(stringResource(R.string.agents_deepseek_routes_saved))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (loaded.configured) {
                         TextButton(onClick = { confirmClear = true }, enabled = !routes.saving && !routesPaused && routes.conflict == null) {
-                            Text(stringResource(R.string.agents_deepseek_routes_clear), color = colors.danger)
+                            Text(stringResource(R.string.agents_deepseek_routes_clear), color = colors.bad)
                         }
                     }
                     Box(Modifier.weight(1f)) {
@@ -236,15 +236,15 @@ private fun DeepSeekRoutesSection(st: DeepSeekPanelState, vm: AgentsViewModel, r
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            containerColor = colors.bgElevated,
-            text = { Text(stringResource(R.string.agents_deepseek_routes_clear_confirm), color = colors.textSecondary) },
+            containerColor = colors.surface,
+            text = { Text(stringResource(R.string.agents_deepseek_routes_clear_confirm), color = colors.ink2) },
             confirmButton = {
                 TextButton(onClick = { confirmClear = false; vm.deepseek.saveRoutes(clear = true) }) {
-                    Text(stringResource(R.string.agents_deepseek_routes_clear), color = colors.danger)
+                    Text(stringResource(R.string.agents_deepseek_routes_clear), color = colors.bad)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
             },
         )
     }
@@ -262,7 +262,7 @@ private fun ColumnScope.DeepSeekRouteRow(
     val colors = CodegTheme.colors
     fun patch(next: DeepSeekProviderRoute) = vm.deepseek.editRoutes { list -> list.mapIndexed { i, r -> if (i == index) next else r } }
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bgElevated).padding(10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -275,7 +275,7 @@ private fun ColumnScope.DeepSeekRouteRow(
                 )
             }
             IconButton(onClick = { vm.deepseek.editRoutes { list -> list.filterIndexed { i, _ -> i != index } } }, enabled = enabled) {
-                Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.agents_deepseek_routes_remove), tint = colors.textTertiary)
+                Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.agents_deepseek_routes_remove), tint = colors.ink3)
             }
         }
         CodegTextField(
@@ -284,7 +284,7 @@ private fun ColumnScope.DeepSeekRouteRow(
             placeholder = DeepSeekRoutes.providerEnvName(route.id) ?: stringResource(R.string.agents_deepseek_routes_placeholder_api_key_env),
             mono = true,
         )
-        if (issue is DeepSeekRouteIssue.BadApiKeyEnv && issue.index == index) NoteText(issueText(issue), color = colors.danger)
+        if (issue is DeepSeekRouteIssue.BadApiKeyEnv && issue.index == index) NoteText(issueText(issue), color = colors.bad)
         ExpandableGroup(stringResource(R.string.agents_deepseek_routes_more)) {
             CodegTextField(
                 route.displayName.orEmpty(), { v -> patch(route.copy(displayName = v.ifEmpty { null })) },

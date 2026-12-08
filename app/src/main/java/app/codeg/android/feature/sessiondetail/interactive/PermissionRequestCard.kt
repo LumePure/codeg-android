@@ -76,8 +76,8 @@ fun PermissionRequestCard(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(colors.bgElevated.copy(alpha = 0.96f))
-            .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(14.dp))
+            .background(colors.surface.copy(alpha = 0.96f))
+            .border(0.5.dp, colors.edge, RoundedCornerShape(14.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -86,7 +86,7 @@ fun PermissionRequestCard(
             Icon(
                 if (parsed.isPlan) Icons.AutoMirrored.Rounded.Assignment else Icons.Rounded.GppMaybe,
                 contentDescription = null,
-                tint = if (parsed.isPlan) accent else colors.danger,
+                tint = if (parsed.isPlan) accent else colors.bad,
                 modifier = Modifier.size(20.dp),
             )
             Column(Modifier.weight(1f)) {
@@ -96,7 +96,7 @@ fun PermissionRequestCard(
                 } else {
                     (parsed.description ?: parsed.title).ifBlank { stringResource(R.string.perm_request_title) }
                 }
-                Text(heading, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(heading, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 // The agent's own reason, when it gave one, says more than the boilerplate.
                 Text(
                     when {
@@ -106,17 +106,17 @@ fun PermissionRequestCard(
                         else -> stringResource(R.string.perm_permission_subtitle)
                     },
                     fontSize = 12.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                 )
             }
             if (queued > 0) {
                 Text(
                     pluralStringResource(R.plurals.perm_queued_count, queued, queued),
                     fontSize = 10.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(colors.textPrimary.copy(alpha = 0.1f))
+                        .background(colors.ink.copy(alpha = 0.1f))
                         .padding(horizontal = 7.dp, vertical = 2.dp),
                 )
             }
@@ -124,10 +124,10 @@ fun PermissionRequestCard(
                 Text(
                     if (parsed.networkHost != null) stringResource(R.string.perm_kind_network) else parsed.kind,
                     fontSize = 10.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(colors.textPrimary.copy(alpha = 0.06f))
+                        .background(colors.ink.copy(alpha = 0.06f))
                         .padding(horizontal = 7.dp, vertical = 2.dp),
                 )
             }
@@ -172,14 +172,14 @@ private fun PermissionBody(parsed: ParsedPermission) {
     }
     parsed.networkHost?.let { host ->
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(14.dp))
-            Text(stringResource(R.string.perm_network_host), fontSize = 12.sp, color = colors.textSecondary)
-            Text(host, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(14.dp))
+            Text(stringResource(R.string.perm_network_host), fontSize = 12.sp, color = colors.ink2)
+            Text(host, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink, modifier = Modifier.weight(1f))
         }
     }
     parsed.command?.let { cmd ->
         CodeBlock(code = cmd, language = "bash")
-        parsed.cwd?.let { Text("cwd: $it", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary) }
+        parsed.cwd?.let { Text("cwd: $it", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = colors.ink3) }
     }
     if (parsed.diffFiles.isNotEmpty()) DiffView(parsed.diffFiles)
     parsed.planMarkdown?.let { MarkdownContent(it) }
@@ -187,8 +187,8 @@ private fun PermissionBody(parsed: ParsedPermission) {
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             for (entry in parsed.planEntries) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("•", color = colors.textTertiary, fontSize = 13.sp)
-                    Text(entry.text, fontSize = 13.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                    Text("•", color = colors.ink3, fontSize = 13.sp)
+                    Text(entry.text, fontSize = 13.sp, color = colors.ink, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -209,17 +209,17 @@ private fun PermissionBody(parsed: ParsedPermission) {
                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                         )
                     }
-                    Text(ap.prompt, fontSize = 12.sp, color = colors.textSecondary, modifier = Modifier.weight(1f))
+                    Text(ap.prompt, fontSize = 12.sp, color = colors.ink2, modifier = Modifier.weight(1f))
                 }
             }
         }
     }
-    parsed.modeTarget?.let { Text("→ $it", fontSize = 12.sp, color = colors.textSecondary) }
+    parsed.modeTarget?.let { Text("→ $it", fontSize = 12.sp, color = colors.ink2) }
     if (parsed.url != null || parsed.query != null || (parsed.prompt != null && parsed.command == null)) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            parsed.url?.let { Text(it, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary) }
-            parsed.query?.let { Text(it, fontSize = 12.sp, color = colors.textSecondary) }
-            if (parsed.command == null) parsed.prompt?.let { Text(it, fontSize = 12.sp, color = colors.textSecondary) }
+            parsed.url?.let { Text(it, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink2) }
+            parsed.query?.let { Text(it, fontSize = 12.sp, color = colors.ink2) }
+            if (parsed.command == null) parsed.prompt?.let { Text(it, fontSize = 12.sp, color = colors.ink2) }
         }
     }
 }
@@ -250,7 +250,7 @@ private fun OptionGrants(grants: List<Pair<PermissionOption, List<PermissionOpti
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.textPrimary.copy(alpha = 0.04f))
+            .background(colors.ink.copy(alpha = 0.04f))
             .padding(9.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -258,14 +258,14 @@ private fun OptionGrants(grants: List<Pair<PermissionOption, List<PermissionOpti
             Icon(
                 Icons.Rounded.VpnKey,
                 contentDescription = null,
-                tint = colors.textTertiary,
+                tint = colors.ink3,
                 modifier = Modifier.size(13.dp),
             )
-            Text(stringResource(R.string.perm_option_grants), fontSize = 11.sp, color = colors.textSecondary)
+            Text(stringResource(R.string.perm_option_grants), fontSize = 11.sp, color = colors.ink2)
         }
         for ((option, changes) in grants) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(option.name, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+                Text(option.name, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink)
                 for (change in changes) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
                         // Duration first, so it reads as a scannable column.
@@ -273,7 +273,7 @@ private fun OptionGrants(grants: List<Pair<PermissionOption, List<PermissionOpti
                         Text(
                             change.description,
                             fontSize = 12.sp,
-                            color = colors.textSecondary,
+                            color = colors.ink2,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -295,10 +295,10 @@ private fun ScopeBadge(scope: PermissionChangeScope) {
     Text(
         stringResource(scope.labelRes),
         fontSize = 10.sp,
-        color = colors.textTertiary,
+        color = colors.ink3,
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(colors.textPrimary.copy(alpha = 0.06f))
+            .background(colors.ink.copy(alpha = 0.06f))
             .padding(horizontal = 5.dp, vertical = 1.dp),
     )
 }
@@ -316,11 +316,11 @@ private fun OptionButton(option: PermissionOption, emphasized: Boolean, submitti
             enabled = clickable,
             modifier = Modifier.fillMaxWidth(),
             shape = shape,
-            border = BorderStroke(0.5.dp, colors.surfaceStroke),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.textPrimary),
+            border = BorderStroke(0.5.dp, colors.edge),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.ink),
         ) {
             if (submitting) {
-                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.textPrimary)
+                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.ink)
             } else {
                 Text(option.name, fontWeight = FontWeight.SemiBold)
             }

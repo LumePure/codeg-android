@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 private val AddedFg = Color(0xFF8CE69E)
 private val DeletedFg = Color(0xFFF58585)
@@ -56,8 +57,8 @@ private fun DiffFileView(file: DiffFile, collapseAfter: Int) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.codeSurface)
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(colors.fill)
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         // Header: mode badge + path + counts.
         Row(
@@ -70,7 +71,7 @@ private fun DiffFileView(file: DiffFile, collapseAfter: Int) {
                 text = shortPath(file.path),
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.5.sp,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
             )
@@ -89,7 +90,7 @@ private fun DiffFileView(file: DiffFile, collapseAfter: Int) {
         if (collapsible) {
             Text(
                 text = if (expanded) stringResource(R.string.diff_show_less) else stringResource(R.string.diff_show_more_lines, allRows.size - collapseAfter),
-                style = MaterialTheme.typography.labelSmall,
+                style = CodegType.Micro,
                 color = colors.accent,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -106,7 +107,7 @@ private fun DiffRowView(row: DiffRow) {
     val (fg, bg, sign) = when (row.kind) {
         DiffRow.Kind.ADDED -> Triple(AddedFg, AddedBg, "+")
         DiffRow.Kind.DELETED -> Triple(DeletedFg, DeletedBg, "−")
-        DiffRow.Kind.CONTEXT -> Triple(colors.textSecondary, Color.Transparent, " ")
+        DiffRow.Kind.CONTEXT -> Triple(colors.ink2, Color.Transparent, " ")
     }
     Row(
         Modifier.background(bg).padding(vertical = 1.dp),
@@ -126,7 +127,7 @@ private fun DiffRowView(row: DiffRow) {
             fontFamily = FontFamily.Monospace,
             fontSize = 12.sp,
             lineHeight = 16.sp,
-            color = if (row.kind == DiffRow.Kind.CONTEXT) colors.textPrimary else fg,
+            color = if (row.kind == DiffRow.Kind.CONTEXT) colors.ink else fg,
             modifier = Modifier.padding(end = 10.dp),
         )
     }
@@ -138,7 +139,7 @@ private fun Gutter(line: Int?) {
         text = line?.toString() ?: "",
         fontFamily = FontFamily.Monospace,
         fontSize = 10.sp,
-        color = CodegTheme.colors.textTertiary,
+        color = CodegTheme.colors.ink3,
         modifier = Modifier.width(34.dp).padding(start = 6.dp),
     )
 }
@@ -149,7 +150,7 @@ private fun ModeBadge(mode: DiffFile.Mode) {
         DiffFile.Mode.ADDED -> stringResource(R.string.diff_mode_added) to AddedFg
         DiffFile.Mode.MODIFIED -> stringResource(R.string.diff_mode_modified) to CodegTheme.colors.accent
         DiffFile.Mode.DELETED -> stringResource(R.string.diff_mode_deleted) to DeletedFg
-        DiffFile.Mode.RENAMED -> stringResource(R.string.diff_mode_renamed) to CodegTheme.colors.textSecondary
+        DiffFile.Mode.RENAMED -> stringResource(R.string.diff_mode_renamed) to CodegTheme.colors.ink2
     }
     Text(
         text = label,

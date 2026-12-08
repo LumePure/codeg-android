@@ -120,7 +120,7 @@ fun ComposeInsertSheet(
         loading = false
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Segmented selector.
             val sources = InsertSource.entries
@@ -150,7 +150,7 @@ fun ComposeInsertSheet(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(stringResource(R.string.compose_experts_load_failed), fontSize = 13.sp, color = colors.danger)
+                        Text(stringResource(R.string.compose_experts_load_failed), fontSize = 13.sp, color = colors.bad)
                         Text(
                             stringResource(R.string.common_retry), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                             color = colors.accent, modifier = Modifier.clickable { reloadExperts++ },
@@ -180,7 +180,7 @@ fun ComposeInsertSheet(
 private fun InsertList(empty: Boolean, emptyText: String, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
     val colors = CodegTheme.colors
     if (empty) {
-        Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Text(emptyText, fontSize = 13.sp, color = colors.textTertiary) }
+        Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Text(emptyText, fontSize = 13.sp, color = colors.ink3) }
     } else {
         LazyColumn(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp), content = content)
     }
@@ -190,7 +190,7 @@ private fun InsertList(empty: Boolean, emptyText: String, content: androidx.comp
 private fun InsertRow(title: String, subtitle: String, mono: Boolean = false, onClick: () -> Unit) {
     val colors = CodegTheme.colors
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onClick() }.padding(horizontal = 10.dp, vertical = 11.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary, fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (subtitle.isNotEmpty()) Text(subtitle, fontSize = 12.sp, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(title, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.ink, fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (subtitle.isNotEmpty()) Text(subtitle, fontSize = 12.sp, color = colors.ink3, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

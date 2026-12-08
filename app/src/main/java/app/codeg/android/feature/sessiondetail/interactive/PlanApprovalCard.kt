@@ -80,8 +80,8 @@ fun PlanApprovalCard(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(colors.bgElevated.copy(alpha = 0.96f))
-            .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(14.dp))
+            .background(colors.surface.copy(alpha = 0.96f))
+            .border(0.5.dp, colors.edge, RoundedCornerShape(14.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -90,16 +90,16 @@ fun PlanApprovalCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(R.string.plan_approval_title),
-                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary,
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.ink,
                 )
-                Text(stringResource(R.string.plan_approval_subtitle), fontSize = 12.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.plan_approval_subtitle), fontSize = 12.sp, color = colors.ink2)
             }
         }
 
         // An empty plan still opens the approval surface (the turn is blocked either
         // way), so it gets an explicit notice instead of a blank card.
         if (plan.isEmpty()) {
-            Text(stringResource(R.string.plan_approval_empty), fontSize = 13.sp, color = colors.textTertiary)
+            Text(stringResource(R.string.plan_approval_empty), fontSize = 13.sp, color = colors.ink3)
         } else {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
                 MarkdownContent(plan)
@@ -111,18 +111,18 @@ fun PlanApprovalCard(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.codeSurface)
-                    .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(8.dp))
+                    .background(colors.fill)
+                    .border(0.5.dp, colors.edge, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 8.dp),
             ) {
                 if (feedback.isEmpty()) {
-                    Text(stringResource(R.string.plan_approval_notes_placeholder), color = colors.textTertiary, fontSize = 13.sp)
+                    Text(stringResource(R.string.plan_approval_notes_placeholder), color = colors.ink3, fontSize = 13.sp)
                 }
                 BasicTextField(
                     value = feedback,
                     onValueChange = { feedback = it },
                     enabled = !submitting,
-                    textStyle = TextStyle(color = colors.textPrimary, fontSize = 13.sp),
+                    textStyle = TextStyle(color = colors.ink, fontSize = 13.sp),
                     cursorBrush = SolidColor(colors.accent),
                     maxLines = 5,
                     modifier = Modifier.fillMaxWidth(),
@@ -141,7 +141,7 @@ fun PlanApprovalCard(
             ) {
                 Text(
                     stringResource(if (changesOpen) R.string.plan_approval_send_notes else R.string.plan_approval_request_changes),
-                    color = colors.textPrimary,
+                    color = colors.ink,
                 )
             }
             Button(
@@ -168,7 +168,7 @@ fun PlanApprovalCard(
             enabled = !submitting,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {
-            Text(stringResource(R.string.plan_approval_abandon), color = colors.textSecondary, fontSize = 12.sp)
+            Text(stringResource(R.string.plan_approval_abandon), color = colors.ink2, fontSize = 12.sp)
         }
     }
 }

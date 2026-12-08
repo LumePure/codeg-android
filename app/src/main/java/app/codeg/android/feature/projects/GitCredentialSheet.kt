@@ -132,20 +132,20 @@ fun GitCredentialSheet(
                 title = { Text(stringResource(if (prompt.github) R.string.cred_title_github else R.string.cred_title_generic)) },
                 navigationIcon = {
                     IconButton(onClick = { viewModel.cancelCredentials() }, enabled = !submitting) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.textPrimary)
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.ink)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 if (prompt.isRetry) {
-                    Banner(stringResource(R.string.cred_retry_hint), WarnTint, colors.textSecondary)
+                    Banner(stringResource(R.string.cred_retry_hint), WarnTint, colors.ink2)
                 }
                 if (prompt.github) {
-                    Text(stringResource(R.string.cred_github_footer, hostLabel), fontSize = 12.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.cred_github_footer, hostLabel), fontSize = 12.sp, color = colors.ink3)
                     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SecretField(token, { token = it }, label = stringResource(R.string.cred_token_label), modifier = Modifier.weight(1f))
                         TextButton(onClick = {
@@ -156,7 +156,7 @@ fun GitCredentialSheet(
                         }
                     }
                 } else {
-                    Text(stringResource(R.string.cred_generic_footer, hostLabel), fontSize = 12.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.cred_generic_footer, hostLabel), fontSize = 12.sp, color = colors.ink3)
                     CodegTextField(username, { username = it }, label = stringResource(R.string.cred_username))
                     SecretField(password, { password = it }, label = stringResource(R.string.cred_password_label))
                     Row(
@@ -164,10 +164,10 @@ fun GitCredentialSheet(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Checkbox(checked = saveCredentials, onCheckedChange = { saveCredentials = it }, enabled = !submitting)
-                        Text(stringResource(R.string.cred_save), fontSize = 14.sp, color = colors.textPrimary)
+                        Text(stringResource(R.string.cred_save), fontSize = 14.sp, color = colors.ink)
                     }
                 }
-                error?.let { Banner(it, colors.danger, colors.danger) }
+                error?.let { Banner(it, colors.bad, colors.bad) }
             }
             PrimaryButton(
                 text = stringResource(R.string.cred_authenticate),

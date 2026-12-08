@@ -113,7 +113,7 @@ internal fun CheckRow(checked: Boolean, label: String, enabled: Boolean, onChang
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = onChange, enabled = enabled)
-        Text(label, color = CodegTheme.colors.textPrimary)
+        Text(label, color = CodegTheme.colors.ink)
     }
 }
 
@@ -122,11 +122,11 @@ private fun CancelDialog(d: TaskDialog.Cancel, writes: TaskWrites) {
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_cancel_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_cancel_title), color = colors.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.board_cancel_description), color = colors.textSecondary)
+                Text(stringResource(R.string.board_cancel_description), color = colors.ink2)
                 OutlinedTextField(
                     value = d.reason,
                     onValueChange = { v -> writes.editDialog { (it as? TaskDialog.Cancel)?.copy(reason = v) ?: it } },
@@ -152,11 +152,11 @@ private fun DeleteDialog(d: TaskDialog.Delete, writes: TaskWrites) {
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_delete_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_delete_title), color = colors.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.board_delete_body, d.task.title), color = colors.textSecondary)
+                Text(stringResource(R.string.board_delete_body, d.task.title), color = colors.ink2)
                 if (!d.task.isWorktreeGone()) {
                     CheckRow(d.deleteWorktree, stringResource(R.string.board_delete_with_worktree), !d.sending) { v ->
                         writes.editDialog { (it as? TaskDialog.Delete)?.copy(deleteWorktree = v) ?: it }
@@ -190,11 +190,11 @@ private fun ScheduleDialog(d: TaskDialog.Schedule, writes: TaskWrites) {
     val current = d.at?.let { LocalDateTime.ofInstant(it, zone) }
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_schedule_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_schedule_title), color = colors.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.board_schedule_description), color = colors.textSecondary)
+                Text(stringResource(R.string.board_schedule_description), color = colors.ink2)
                 val presets = schedulePresets(Instant.now(), zone)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(R.string.board_schedule_in_1h, R.string.board_schedule_in_3h, R.string.board_schedule_tomorrow).forEachIndexed { i, res ->
@@ -209,9 +209,9 @@ private fun ScheduleDialog(d: TaskDialog.Schedule, writes: TaskWrites) {
                         Text(current?.toLocalTime()?.let { "%02d:%02d".format(it.hour, it.minute) } ?: stringResource(R.string.board_schedule_pick_time))
                     }
                 }
-                Text(d.at?.let(::formatInstant) ?: stringResource(R.string.board_schedule_none), color = colors.textPrimary)
+                Text(d.at?.let(::formatInstant) ?: stringResource(R.string.board_schedule_none), color = colors.ink)
                 if (d.at != null && d.at.isBefore(Instant.now())) {
-                    Text(stringResource(R.string.board_schedule_past_hint), color = colors.danger)
+                    Text(stringResource(R.string.board_schedule_past_hint), color = colors.bad)
                 }
                 if (d.task.scheduledAt != null || d.at != null) {
                     TextButton(onClick = { set(null) }, enabled = !d.sending) { Text(stringResource(R.string.board_schedule_clear)) }
@@ -250,7 +250,7 @@ private fun ScheduleDialog(d: TaskDialog.Schedule, writes: TaskWrites) {
         val state = rememberTimePickerState(initialHour = start.hour, initialMinute = start.minute)
         AlertDialog(
             onDismissRequest = { pickTime = false },
-            containerColor = colors.bgElevated,
+            containerColor = colors.surface,
             text = { TimePicker(state) },
             confirmButton = {
                 TextButton(onClick = {

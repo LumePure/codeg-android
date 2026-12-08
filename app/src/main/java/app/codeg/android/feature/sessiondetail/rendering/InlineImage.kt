@@ -47,10 +47,10 @@ fun InlineImage(image: ImageData, caption: String?, modifier: Modifier = Modifie
             Text(
                 "[image]",
                 fontSize = 12.sp,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.codeSurface)
+                    .background(colors.fill)
                     .padding(horizontal = 10.dp, vertical = 8.dp),
             )
         }
@@ -59,7 +59,7 @@ fun InlineImage(image: ImageData, caption: String?, modifier: Modifier = Modifie
                 caption,
                 fontSize = 11.sp,
                 fontStyle = FontStyle.Italic,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }

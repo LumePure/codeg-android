@@ -52,14 +52,14 @@ fun ServerVersionBanner(notice: ServerVersionNotice, onRetry: () -> Unit, modifi
     Column(
         modifier
             .fillMaxWidth()
-            .background(colors.danger.copy(alpha = 0.1f))
+            .background(colors.bad.copy(alpha = 0.1f))
             .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(
                 Icons.Rounded.WarningAmber,
                 contentDescription = null,
-                tint = colors.danger,
+                tint = colors.bad,
                 modifier = Modifier.padding(top = 2.dp).size(16.dp),
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -67,19 +67,19 @@ fun ServerVersionBanner(notice: ServerVersionNotice, onRetry: () -> Unit, modifi
                     is ServerVersionNotice.BelowMinimum -> Text(
                         stringResource(R.string.server_version_below_minimum, notice.version, ServerVersion.MINIMUM.toString()),
                         fontSize = 12.sp,
-                        color = colors.textPrimary,
+                        color = colors.ink,
                     )
                     is ServerVersionNotice.Unconfirmed -> {
                         Text(
                             stringResource(R.string.server_version_unknown_title),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.textPrimary,
+                            color = colors.ink,
                         )
                         Text(
                             stringResource(R.string.server_version_unknown_body, notice.reason),
                             fontSize = 12.sp,
-                            color = colors.textSecondary,
+                            color = colors.ink2,
                         )
                     }
                 }

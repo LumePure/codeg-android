@@ -60,6 +60,7 @@ import app.codeg.android.core.designsystem.component.LoadingView
 import app.codeg.android.core.designsystem.theme.CodegTheme
 import app.codeg.android.core.designsystem.theme.colorFromHex
 import app.codeg.android.core.model.FolderDetail
+import app.codeg.android.core.designsystem.theme.CodegType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,7 +82,7 @@ fun ProjectListScreen(
                 title = { Text(stringResource(R.string.tab_folders)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
-                    titleContentColor = colors.textPrimary,
+                    titleContentColor = colors.ink,
                 ),
             )
         },
@@ -135,7 +136,7 @@ fun ProjectListScreen(
                                 val list = sortedFolders(ui.folders)
                                 list.forEachIndexed { index, folder ->
                                     if (index > 0) {
-                                        HorizontalDivider(color = colors.hairline, modifier = Modifier.padding(start = 66.dp))
+                                        HorizontalDivider(color = colors.hair, modifier = Modifier.padding(start = 66.dp))
                                     }
                                     FolderRow(folder, ui.runningCount(folder.id)) { onOpenFolder(folder.id) }
                                 }
@@ -185,18 +186,18 @@ private fun FolderRow(folder: FolderDetail, running: Int, modifier: Modifier = M
     ) {
         FolderBadge(color = tile, size = 40.dp)
         Column(Modifier.weight(1f)) {
-            Text(folder.name, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(folder.name, style = CodegType.Body, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(folder.path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(folder.path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 folder.gitBranch?.let { BranchPill(it) }
             }
         }
         if (running > 0) {
             RunningPill(running)
         } else {
-            folder.lastOpenedAt?.let { Text(RelativeTime.compact(it), fontSize = 11.sp, color = colors.textTertiary) }
+            folder.lastOpenedAt?.let { Text(RelativeTime.compact(it), fontSize = 11.sp, color = colors.ink3) }
         }
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -205,7 +206,7 @@ private fun FolderRow(folder: FolderDetail, running: Int, modifier: Modifier = M
 private fun RunningPill(count: Int) {
     val colors = CodegTheme.colors
     Row(
-        Modifier.clip(RoundedCornerShape(50)).background(colors.accentDim).padding(horizontal = 8.dp, vertical = 3.dp),
+        Modifier.clip(RoundedCornerShape(50)).background(colors.accentSoft).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
@@ -220,14 +221,14 @@ fun BranchPill(branch: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.06f)).padding(horizontal = 7.dp, vertical = 2.dp),
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.06f)).padding(horizontal = 7.dp, vertical = 2.dp),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.AltRoute, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(11.dp))
+        Icon(Icons.AutoMirrored.Rounded.AltRoute, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(11.dp))
         Text(
             branch,
             fontSize = 10.sp,
             fontWeight = FontWeight.Medium,
-            color = colors.textSecondary,
+            color = colors.ink2,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

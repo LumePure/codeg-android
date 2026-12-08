@@ -69,25 +69,25 @@ fun TagFilterSheet(
         out
     }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
             Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.tags_filter_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.tags_filter_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.weight(1f))
                 if (filter.isActive) {
                     TextButton(onClick = { onChange(TagFilter.NONE) }) { Text(stringResource(R.string.tags_filter_clear), color = colors.accent) }
                 }
                 if (onManageTags != null) {
                     IconButton(onClick = { onDismiss(); onManageTags() }) {
-                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.tags_manage), tint = colors.textSecondary)
+                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.tags_manage), tint = colors.ink2)
                     }
                 }
             }
             if (tags.isEmpty()) {
-                Text(stringResource(R.string.tags_filter_no_tags), fontSize = 13.sp, color = colors.textSecondary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+                Text(stringResource(R.string.tags_filter_no_tags), fontSize = 13.sp, color = colors.ink2, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
                 return@Column
             }
             Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.tags_filter_match), fontSize = 13.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.tags_filter_match), fontSize = 13.sp, color = colors.ink2)
                 for (mode in TagFilterMode.entries) {
                     FilterChip(
                         selected = filter.mode == mode,
@@ -117,7 +117,7 @@ fun TagFilterSheet(
             }
             LazyColumn(Modifier.heightIn(max = 460.dp)) {
                 if (groups.isEmpty()) {
-                    item { Text(stringResource(R.string.tags_picker_no_results), fontSize = 13.sp, color = colors.textSecondary, modifier = Modifier.padding(20.dp)) }
+                    item { Text(stringResource(R.string.tags_picker_no_results), fontSize = 13.sp, color = colors.ink2, modifier = Modifier.padding(20.dp)) }
                 }
                 groups.forEach { (label, list) ->
                     item {
@@ -125,7 +125,7 @@ fun TagFilterSheet(
                             label ?: stringResource(R.string.tags_global),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.textTertiary,
+                            color = colors.ink3,
                             modifier = Modifier.padding(start = 20.dp, top = 10.dp, bottom = 2.dp),
                         )
                     }
@@ -141,14 +141,14 @@ fun TagFilterSheet(
                             Checkbox(
                                 checked = tag.id in filter.tagIds,
                                 onCheckedChange = null,
-                                colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.textTertiary),
+                                colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.ink3),
                                 modifier = Modifier.padding(8.dp),
                             )
                             // The chip caps its own width; the spacer alone takes the rest, so
                             // every count lines up at the end.
                             TagChip(tag.name, tag.color)
                             Spacer(Modifier.weight(1f))
-                            Text("${counts[tag.id] ?: 0}", fontSize = 12.sp, color = colors.textTertiary, modifier = Modifier.padding(end = 8.dp))
+                            Text("${counts[tag.id] ?: 0}", fontSize = 12.sp, color = colors.ink3, modifier = Modifier.padding(end = 8.dp))
                         }
                     }
                 }
@@ -172,7 +172,7 @@ fun TagFilterBar(filter: TagFilter, tags: List<ConversationTag>, onChange: (TagF
                 Text(
                     stringResource(if (filter.mode == TagFilterMode.ALL) R.string.tags_filter_mode_all else R.string.tags_filter_mode_any),
                     fontSize = 11.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     modifier = Modifier.align(Alignment.CenterVertically),
                 )
             }
@@ -182,7 +182,7 @@ fun TagFilterBar(filter: TagFilter, tags: List<ConversationTag>, onChange: (TagF
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TagChip(tag.name, tag.color)
-                    Icon(Icons.Rounded.Close, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Rounded.Close, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(14.dp))
                 }
             }
         }

@@ -78,9 +78,9 @@ fun ChatGlobalSettingsDialog(onDismiss: () -> Unit, viewModel: ChatGlobalSetting
             TopAppBar(
                 title = { Text(stringResource(R.string.chatglobal_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.chatglobal_close_cd), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.chatglobal_close_cd), tint = colors.ink) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             if (ui.loading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = colors.accent) }
@@ -112,13 +112,13 @@ fun ChatGlobalSettingsDialog(onDismiss: () -> Unit, viewModel: ChatGlobalSetting
 
                     // Event filter.
                     GlobalSection(stringResource(R.string.chatglobal_forwarded_events_title), stringResource(R.string.chatglobal_forwarded_events_subtitle)) {
-                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f))) {
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f))) {
                             ChatEventCatalog.all.forEachIndexed { index, item ->
-                                if (index > 0) HorizontalDivider(thickness = Dp.Hairline, color = colors.textPrimary.copy(alpha = 0.06f))
+                                if (index > 0) HorizontalDivider(thickness = Dp.Hairline, color = colors.ink.copy(alpha = 0.06f))
                                 Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(item.label, fontSize = 14.sp, color = colors.textPrimary)
-                                        item.note?.let { Text(it, fontSize = 11.sp, color = colors.textTertiary) }
+                                        Text(item.label, fontSize = 14.sp, color = colors.ink)
+                                        item.note?.let { Text(it, fontSize = 11.sp, color = colors.ink3) }
                                     }
                                     Switch(checked = ui.enabledEvents.contains(item.id), onCheckedChange = { viewModel.toggleEvent(item.id, it) }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
                                 }
@@ -130,11 +130,11 @@ fun ChatGlobalSettingsDialog(onDismiss: () -> Unit, viewModel: ChatGlobalSetting
                     GlobalSection(stringResource(R.string.chatglobal_webhooks_title), stringResource(R.string.chatglobal_webhooks_subtitle)) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             ui.webhooks.forEachIndexed { index, hook ->
-                                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(hook.url, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textPrimary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(hook.url, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Switch(checked = hook.enabled, onCheckedChange = { viewModel.setWebhookEnabled(index, it) }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
                                     IconButton(onClick = { viewModel.removeWebhook(index) }) {
-                                        Icon(Icons.Rounded.Delete, stringResource(R.string.common_remove), tint = colors.danger, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Delete, stringResource(R.string.common_remove), tint = colors.bad, modifier = Modifier.size(18.dp))
                                     }
                                 }
                             }
@@ -153,7 +153,7 @@ fun ChatGlobalSettingsDialog(onDismiss: () -> Unit, viewModel: ChatGlobalSetting
                         }
                     }
 
-                    ui.error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                    ui.error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
                     Spacer(Modifier.height(24.dp))
                 }
             }
@@ -165,8 +165,8 @@ fun ChatGlobalSettingsDialog(onDismiss: () -> Unit, viewModel: ChatGlobalSetting
 private fun GlobalSection(title: String, subtitle: String, content: @Composable () -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp))
+        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 4.dp))
         content()
-        Text(subtitle, fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp))
+        Text(subtitle, fontSize = 11.sp, color = colors.ink3, modifier = Modifier.padding(start = 4.dp))
     }
 }

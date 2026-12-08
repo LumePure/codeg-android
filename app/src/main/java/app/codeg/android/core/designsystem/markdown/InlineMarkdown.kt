@@ -22,12 +22,12 @@ import app.codeg.android.core.designsystem.theme.CodegTheme
 @Composable
 fun rememberInlineMarkdown(raw: String): AnnotatedString {
     val colors = CodegTheme.colors
-    return remember(raw, colors.accent, colors.codeSurface, colors.textPrimary) {
+    return remember(raw, colors.accent, colors.fill, colors.ink) {
         inlineMarkdown(
             raw = raw,
             linkColor = colors.accent,
-            codeBg = colors.codeSurface,
-            codeColor = colors.textPrimary,
+            codeBg = colors.fill,
+            codeColor = colors.ink,
         )
     }
 }

@@ -40,9 +40,9 @@ fun SystemContent(viewModel: SystemViewModel = hiltViewModel()) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         // Proxy.
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.system_http_proxy), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+            Text(stringResource(R.string.system_http_proxy), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.system_enable_proxy), fontSize = 15.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.system_enable_proxy), fontSize = 15.sp, color = colors.ink, modifier = Modifier.weight(1f))
                 Switch(checked = ui.proxyEnabled, onCheckedChange = viewModel::setProxyEnabled, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
             }
             if (ui.proxyEnabled) {
@@ -52,21 +52,21 @@ fun SystemContent(viewModel: SystemViewModel = hiltViewModel()) {
         }
         // Update check.
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.system_server_update), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+            Text(stringResource(R.string.system_server_update), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
             PillButton(stringResource(R.string.system_check_for_updates), loading = ui.checking, onClick = viewModel::checkUpdate)
             ui.updateResult?.let { r ->
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.system_current_version, r.currentVersion), fontSize = 13.sp, color = colors.textSecondary)
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.system_current_version, r.currentVersion), fontSize = 13.sp, color = colors.ink2)
                     if (r.update != null) {
                         Text(stringResource(R.string.system_update_available, r.update.version), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.accent)
-                        if (r.update.body.isNotEmpty()) Text(r.update.body, fontSize = 12.sp, color = colors.textTertiary)
+                        if (r.update.body.isNotEmpty()) Text(r.update.body, fontSize = 12.sp, color = colors.ink3)
                     } else {
-                        Text(stringResource(R.string.system_up_to_date), fontSize = 13.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.system_up_to_date), fontSize = 13.sp, color = colors.ink3)
                     }
                 }
             }
         }
-        ui.error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+        ui.error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
     }
 }
 

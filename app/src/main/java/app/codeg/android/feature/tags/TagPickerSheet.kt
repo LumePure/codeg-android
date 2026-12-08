@@ -64,22 +64,22 @@ fun TagPickerSheet(
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     var query by remember { mutableStateOf("") }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
             Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.tags_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text(stringResource(R.string.tags_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
                     Text(
                         conversation.trimmedTitle ?: stringResource(R.string.session_untitled),
                         fontSize = 12.sp,
-                        color = colors.textTertiary,
+                        color = colors.ink3,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
                 if (onManageTags != null) {
                     IconButton(onClick = { onDismiss(); onManageTags() }) {
-                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.tags_manage), tint = colors.textSecondary)
+                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.tags_manage), tint = colors.ink2)
                     }
                 }
             }
@@ -92,9 +92,9 @@ fun TagPickerSheet(
             )
             ui.error?.let { error ->
                 Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(error, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
+                    Text(error, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
                     IconButton(onClick = viewModel::dismissError, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -159,14 +159,14 @@ private fun GroupLabel(text: String) {
         text,
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
-        color = CodegTheme.colors.textTertiary,
+        color = CodegTheme.colors.ink3,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 2.dp),
     )
 }
 
 @Composable
 private fun Hint(text: String) {
-    Text(text, fontSize = 13.sp, color = CodegTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+    Text(text, fontSize = 13.sp, color = CodegTheme.colors.ink2, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
 }
 
 @Composable
@@ -183,7 +183,7 @@ private fun TagToggleRow(tag: ConversationTag, checked: Boolean, onToggle: () ->
         Checkbox(
             checked = checked,
             onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.textTertiary),
+            colors = CheckboxDefaults.colors(checkedColor = colors.accent, uncheckedColor = colors.ink3),
             modifier = Modifier.padding(8.dp),
         )
         TagChip(tag.name, tag.color)
@@ -202,6 +202,6 @@ private fun CreateRow(label: String, enabled: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.accent, modifier = Modifier.size(18.dp))
-        Text(label, fontSize = 14.sp, color = if (enabled) colors.accent else colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 14.sp, color = if (enabled) colors.accent else colors.ink3, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

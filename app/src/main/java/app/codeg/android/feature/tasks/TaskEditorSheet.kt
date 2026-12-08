@@ -53,6 +53,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * The new / edit to-do sheet (appendix E §E.2.2): title, description with its images (read-only
@@ -67,23 +68,23 @@ fun TaskEditorSheet(state: TaskEditorState, writes: TaskWrites, folders: List<Fo
     val context = LocalContext.current
     val draft = state.draft
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = writes::dismissEditor, sheetState = sheet, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = writes::dismissEditor, sheetState = sheet, containerColor = colors.surface) {
         Column(
             Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 stringResource(if (draft.isEdit) R.string.board_editor_edit_title else R.string.board_editor_new_title),
-                style = MaterialTheme.typography.titleMedium,
+                style = CodegType.Title,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textPrimary,
+                color = colors.ink,
             )
             if (state.conflict) {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.danger.copy(alpha = 0.10f)).padding(10.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bad.copy(alpha = 0.10f)).padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text(stringResource(R.string.board_editor_conflict), color = colors.textPrimary, fontSize = 13.sp)
+                    Text(stringResource(R.string.board_editor_conflict), color = colors.ink, fontSize = 13.sp)
                     OutlinedButton(onClick = writes::rebaseEditor, enabled = !state.saving && state.preparingImages == 0) { Text(stringResource(R.string.board_editor_reload)) }
                 }
             }
@@ -120,7 +121,7 @@ fun TaskEditorSheet(state: TaskEditorState, writes: TaskWrites, folders: List<Fo
                 Attachments(state, enabled = !state.saving, writes)
             } else {
                 Labeled(stringResource(R.string.board_editor_description)) {
-                    Text(draft.description.ifBlank { "—" }, color = colors.textPrimary, maxLines = 8)
+                    Text(draft.description.ifBlank { "—" }, color = colors.ink, maxLines = 8)
                     Note(stringResource(R.string.board_editor_description_locked))
                 }
             }
@@ -138,13 +139,13 @@ fun TaskEditorSheet(state: TaskEditorState, writes: TaskWrites, folders: List<Fo
                 )
             } else if (draft.original?.sourceKind != "forge_pr") {
                 Labeled(stringResource(R.string.board_editor_base_branch)) {
-                    Text(draft.original?.baseBranch ?: draft.baseBranch.ifEmpty { "—" }, color = colors.textPrimary)
+                    Text(draft.original?.baseBranch ?: draft.baseBranch.ifEmpty { "—" }, color = colors.ink)
                     Note(stringResource(R.string.board_editor_base_branch_locked))
                 }
             }
             AgentField(state, onPick = { choice -> writes.updateDraft { it.withAgent(choice) } })
             Templates(state, writes)
-            state.error?.takeUnless { state.conflict }?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 13.sp) }
+            state.error?.takeUnless { state.conflict }?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 13.sp) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, androidx.compose.ui.Alignment.End)) {
                 TextButton(onClick = writes::dismissEditor, enabled = !state.saving) { Text(stringResource(R.string.common_cancel)) }
                 Button(
@@ -164,14 +165,14 @@ fun TaskEditorSheet(state: TaskEditorState, writes: TaskWrites, folders: List<Fo
 @Composable
 private fun Labeled(label: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, fontSize = 12.sp, color = CodegTheme.colors.textTertiary)
+        Text(label, fontSize = 12.sp, color = CodegTheme.colors.ink3)
         content()
     }
 }
 
 @Composable
 private fun Note(text: String) {
-    Text(text, fontSize = 12.sp, color = CodegTheme.colors.textSecondary)
+    Text(text, fontSize = 12.sp, color = CodegTheme.colors.ink2)
 }
 
 /** A tap target that opens a dropdown of choices. */
@@ -183,11 +184,11 @@ private fun Picker(label: String, value: String, enabled: Boolean, isError: Bool
         Box {
             Text(
                 value,
-                color = if (isError) colors.danger else if (enabled) colors.textPrimary else colors.textSecondary,
+                color = if (isError) colors.bad else if (enabled) colors.ink else colors.ink2,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.textTertiary.copy(alpha = 0.10f))
+                    .background(colors.ink3.copy(alpha = 0.10f))
                     .clickable(enabled = enabled) { open = true }
                     .padding(horizontal = 12.dp, vertical = 12.dp),
             )
@@ -207,7 +208,7 @@ private fun FolderField(draft: TaskDraft, folders: List<FolderDetail>, problem: 
             DropdownMenuItem(text = { Text(f.name) }, onClick = { close(); onPick(f.id) })
         }
     }
-    if (problem == DraftProblem.FOLDER_GONE) Text(stringResource(R.string.board_editor_folder_gone), color = CodegTheme.colors.danger, fontSize = 12.sp)
+    if (problem == DraftProblem.FOLDER_GONE) Text(stringResource(R.string.board_editor_folder_gone), color = CodegTheme.colors.bad, fontSize = 12.sp)
     if (!draft.folderEditable) Note(stringResource(R.string.board_editor_folder_locked))
 }
 
@@ -255,15 +256,15 @@ private fun Templates(state: TaskEditorState, writes: TaskWrites) {
         }
         if (state.templateBusy) CircularProgressIndicator(Modifier.heightIn(max = 16.dp), strokeWidth = 2.dp)
     }
-    state.templateError?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 12.sp) }
+    state.templateError?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 12.sp) }
     state.templateConfirm?.let { c ->
         AlertDialog(
             onDismissRequest = writes::dismissTemplateConfirm,
-            containerColor = colors.bgElevated,
+            containerColor = colors.surface,
             title = {
                 Text(
                     stringResource(if (c is TemplateConfirm.Delete) R.string.board_editor_template_delete_title else R.string.board_editor_template_overwrite_title),
-                    color = colors.textPrimary,
+                    color = colors.ink,
                 )
             },
             text = {
@@ -272,7 +273,7 @@ private fun Templates(state: TaskEditorState, writes: TaskWrites) {
                         if (c is TemplateConfirm.Delete) R.string.board_editor_template_delete_body else R.string.board_editor_template_overwrite_body,
                         c.template.name,
                     ),
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                 )
             },
             confirmButton = {
@@ -293,11 +294,11 @@ private fun Templates(state: TaskEditorState, writes: TaskWrites) {
                     Column(
                         Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable(enabled = !busy) { writes.applyTemplate(t); shown = false }.padding(8.dp),
                     ) {
-                        Text(t.name.ifBlank { t.title }, color = colors.textPrimary, fontWeight = FontWeight.Medium)
-                        if (t.displayText.isNotBlank()) Text(t.displayText, color = colors.textSecondary, fontSize = 12.sp, maxLines = 2)
+                        Text(t.name.ifBlank { t.title }, color = colors.ink, fontWeight = FontWeight.Medium)
+                        if (t.displayText.isNotBlank()) Text(t.displayText, color = colors.ink2, fontSize = 12.sp, maxLines = 2)
                     }
                     IconButton(onClick = { writes.requestDeleteTemplate(t) }, enabled = !busy) {
-                        Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.board_editor_template_delete), tint = colors.textTertiary)
+                        Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.board_editor_template_delete), tint = colors.ink3)
                     }
                 }
             }
@@ -321,10 +322,10 @@ private fun Attachments(state: TaskEditorState, enabled: Boolean, writes: TaskWr
     if (draft.imagesToReview) {
         val colors = CodegTheme.colors
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.textTertiary.copy(alpha = 0.10f)).padding(10.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.ink3.copy(alpha = 0.10f)).padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(stringResource(R.string.board_editor_images_review), color = colors.textPrimary, fontSize = 13.sp)
+            Text(stringResource(R.string.board_editor_images_review), color = colors.ink, fontSize = 13.sp)
             OutlinedButton(onClick = { writes.updateDraft { it.imagesReviewed() } }, enabled = enabled) { Text(stringResource(R.string.board_editor_images_review_ok)) }
         }
     }
@@ -341,10 +342,10 @@ internal fun PendingAndMoved(draft: TaskDraft, enabled: Boolean, writes: TaskWri
     val colors = CodegTheme.colors
     if (draft.pendingImages.isNotEmpty()) {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.danger.copy(alpha = 0.08f)).padding(10.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bad.copy(alpha = 0.08f)).padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(stringResource(R.string.board_editor_images_pending), color = colors.textPrimary, fontSize = 13.sp)
+            Text(stringResource(R.string.board_editor_images_pending), color = colors.ink, fontSize = 13.sp)
             androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 draft.pendingImages.forEachIndexed { i, img -> ImageThumb(img, i, onRemove = null) }
             }
@@ -354,6 +355,6 @@ internal fun PendingAndMoved(draft: TaskDraft, enabled: Boolean, writes: TaskWri
         }
     }
     if (draft.projectMoved) {
-        Text(stringResource(R.string.board_editor_project_moved), color = colors.danger, fontSize = 12.sp)
+        Text(stringResource(R.string.board_editor_project_moved), color = colors.bad, fontSize = 12.sp)
     }
 }

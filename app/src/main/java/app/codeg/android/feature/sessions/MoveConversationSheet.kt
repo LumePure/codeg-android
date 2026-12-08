@@ -63,13 +63,13 @@ fun MoveConversationSheet(
     val target = confirm
     if (target == null) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+        ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
             Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
                 Text(
                     stringResource(R.string.move_conversation_title),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                 )
                 val targets = folders?.filter { it.id != conversation.folderId && !it.isChatFolder && !it.isPersonalFolder }
@@ -80,7 +80,7 @@ fun MoveConversationSheet(
                     targets.isEmpty() -> Text(
                         stringResource(R.string.move_conversation_no_targets),
                         fontSize = 14.sp,
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
                     )
                     else -> LazyColumn(Modifier.heightIn(max = 480.dp)) {
@@ -95,18 +95,18 @@ fun MoveConversationSheet(
         val title = conversation.trimmedTitle ?: stringResource(R.string.move_conversation_untitled)
         AlertDialog(
             onDismissRequest = onDismiss,
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.move_conversation_title), color = colors.textPrimary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.move_conversation_title), color = colors.ink) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(stringResource(R.string.move_conversation_intro, title), fontSize = 14.sp, color = colors.textSecondary)
+                    Text(stringResource(R.string.move_conversation_intro, title), fontSize = 14.sp, color = colors.ink2)
                     Column {
-                        Text(folderLabel(target, allFolders), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                        Text(target.path, fontSize = 12.sp, color = colors.textTertiary)
+                        Text(folderLabel(target, allFolders), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+                        Text(target.path, fontSize = 12.sp, color = colors.ink3)
                     }
-                    Text(stringResource(R.string.move_conversation_explain), fontSize = 13.sp, color = colors.textSecondary)
+                    Text(stringResource(R.string.move_conversation_explain), fontSize = 13.sp, color = colors.ink2)
                     if (conversation.kind == "chat" && currentFolderPath != null) {
-                        Text(stringResource(R.string.move_conversation_chat_files, currentFolderPath), fontSize = 13.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.move_conversation_chat_files, currentFolderPath), fontSize = 13.sp, color = colors.ink2)
                     }
                 }
             },
@@ -116,7 +116,7 @@ fun MoveConversationSheet(
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
             },
         )
     }
@@ -136,12 +136,12 @@ private fun FolderTargetRow(folder: FolderDetail, all: List<FolderDetail>, onCli
         Icon(
             if (FolderVisibility.isWorktree(folder)) Icons.Rounded.AccountTree else Icons.Rounded.Folder,
             contentDescription = null,
-            tint = colors.textTertiary,
+            tint = colors.ink3,
             modifier = Modifier.size(18.dp),
         )
         Column(Modifier.weight(1f)) {
-            Text(folderLabel(folder, all), fontSize = 14.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(folder.path, fontSize = 12.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(folderLabel(folder, all), fontSize = 14.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(folder.path, fontSize = 12.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

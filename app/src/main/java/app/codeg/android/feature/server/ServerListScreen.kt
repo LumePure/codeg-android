@@ -46,6 +46,7 @@ import app.codeg.android.core.datastore.ServerProfile
 import app.codeg.android.core.designsystem.component.EmptyState
 import app.codeg.android.core.designsystem.component.GlassRow
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,12 +69,12 @@ fun ServerListScreen(
                 title = { Text(stringResource(R.string.servers_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textSecondary)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.ink2)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                    titleContentColor = colors.textPrimary,
+                    titleContentColor = colors.ink,
                 ),
             )
         },
@@ -123,7 +124,7 @@ fun ServerListScreen(
             text = { Text(toDelete.name) },
             confirmButton = {
                 TextButton(onClick = { onDelete(toDelete.id); pendingDelete = null }) {
-                    Text(stringResource(R.string.server_delete), color = colors.danger)
+                    Text(stringResource(R.string.server_delete), color = colors.bad)
                 }
             },
             dismissButton = {
@@ -153,18 +154,18 @@ private fun ServerRow(
                     if (selected) {
                         Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(18.dp))
                     }
-                    Text(profile.name, style = MaterialTheme.typography.titleSmall, color = colors.textPrimary)
+                    Text(profile.name, style = CodegType.BodyStrong, color = colors.ink)
                 }
                 Text(
                     profile.baseUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textSecondary,
+                    style = CodegType.Caption,
+                    color = colors.ink2,
                     fontFamily = FontFamily.Monospace,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
             IconButton(onClick = { menuOpen = true }) {
-                Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.textTertiary)
+                Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.ink3)
             }
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 DropdownMenuItem(
@@ -173,8 +174,8 @@ private fun ServerRow(
                     onClick = { menuOpen = false; onEdit() },
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.server_delete), color = colors.danger) },
-                    leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.danger) },
+                    text = { Text(stringResource(R.string.server_delete), color = colors.bad) },
+                    leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.bad) },
                     onClick = { menuOpen = false; onDelete() },
                 )
             }

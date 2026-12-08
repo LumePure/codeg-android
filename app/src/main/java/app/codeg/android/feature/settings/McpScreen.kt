@@ -161,12 +161,12 @@ fun McpContent(viewModel: McpViewModel = hiltViewModel()) {
                 text = {
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         write.result?.let { ResultView(it, reread = false) }
-                        write.failure?.let { Text(viewModel.messageOf(it), fontSize = 13.sp, color = colors.danger) }
+                        write.failure?.let { Text(viewModel.messageOf(it), fontSize = 13.sp, color = colors.bad) }
                     }
                 },
                 confirmButton = { TextButton(onClick = { rowDetails = null; viewModel.dismissRow(row) }) { Text(stringResource(R.string.mcp_row_dismiss)) } },
                 dismissButton = { TextButton(onClick = { rowDetails = null }) { Text(stringResource(R.string.mcp_dialog_close)) } },
-                containerColor = colors.bgElevated,
+                containerColor = colors.surface,
             )
         }
     }
@@ -223,11 +223,11 @@ private fun McpList(ui: McpPageState, viewModel: McpViewModel) {
                 }
                 DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                     DropdownMenuItem(
-                        text = { Column { Text(stringResource(R.string.mcp_add_manual)); Text(stringResource(R.string.mcp_add_manual_hint), fontSize = 11.sp, color = colors.textTertiary) } },
+                        text = { Column { Text(stringResource(R.string.mcp_add_manual)); Text(stringResource(R.string.mcp_add_manual_hint), fontSize = 11.sp, color = colors.ink3) } },
                         onClick = { addMenu = false; viewModel.openCreate(ui.generation) },
                     )
                     DropdownMenuItem(
-                        text = { Column { Text(stringResource(R.string.mcp_add_paste)); Text(stringResource(R.string.mcp_add_paste_hint), fontSize = 11.sp, color = colors.textTertiary) } },
+                        text = { Column { Text(stringResource(R.string.mcp_add_paste)); Text(stringResource(R.string.mcp_add_paste_hint), fontSize = 11.sp, color = colors.ink3) } },
                         onClick = { addMenu = false; viewModel.openPaste(ui.generation) },
                     )
                 }
@@ -239,12 +239,12 @@ private fun McpList(ui: McpPageState, viewModel: McpViewModel) {
 @Composable
 private fun Banner(text: String, danger: Boolean, action: Pair<String, () -> Unit>? = null) {
     val colors = CodegTheme.colors
-    val tint = if (danger) colors.danger else colors.accent
+    val tint = if (danger) colors.bad else colors.accent
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.10f)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(text, fontSize = 12.sp, color = if (danger) colors.danger else colors.textSecondary, modifier = Modifier.weight(1f))
+        Text(text, fontSize = 12.sp, color = if (danger) colors.bad else colors.ink2, modifier = Modifier.weight(1f))
         action?.let { (label, run) -> Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, modifier = Modifier.clickable { run() }) }
     }
 }
@@ -268,19 +268,19 @@ private fun transportLabel(t: String) = when (t) {
 private fun McpServerRow(server: McpServer, onOpen: () -> Unit) {
     val colors = CodegTheme.colors
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).clickable(onClick = onOpen).padding(14.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).clickable(onClick = onOpen).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (server.reserved) Icon(Icons.Rounded.Lock, stringResource(R.string.mcp_row_reserved), tint = colors.textTertiary, modifier = Modifier.size(14.dp))
-            Text(server.key, fontFamily = FontFamily.Monospace, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            if (server.reserved) Icon(Icons.Rounded.Lock, stringResource(R.string.mcp_row_reserved), tint = colors.ink3, modifier = Modifier.size(14.dp))
+            Text(server.key, fontFamily = FontFamily.Monospace, fontSize = 15.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             server.transports.forEach { Chip(transportLabel(it), colors.accent) }
-            if (server.groups.size > 1) Chip(stringResource(R.string.mcp_detail_definitions_count, server.groups.size), colors.textSecondary)
-            if (server.groups.isEmpty()) Chip(stringResource(R.string.mcp_row_unreadable), colors.textSecondary)
-            if (server.hasProblems) Chip(stringResource(R.string.mcp_row_problem), colors.danger)
-            if (server.holders.none { it.entry.enabled }) Chip(stringResource(R.string.mcp_row_off), colors.textTertiary)
+            if (server.groups.size > 1) Chip(stringResource(R.string.mcp_detail_definitions_count, server.groups.size), colors.ink2)
+            if (server.groups.isEmpty()) Chip(stringResource(R.string.mcp_row_unreadable), colors.ink2)
+            if (server.hasProblems) Chip(stringResource(R.string.mcp_row_problem), colors.bad)
+            if (server.holders.none { it.entry.enabled }) Chip(stringResource(R.string.mcp_row_off), colors.ink3)
             // The agents holding it: an off entry dimmed.
             for (agent in server.holderAgentIds) {
                 val on = server.holders.any { it.info.id == agent && it.entry.enabled }
@@ -305,26 +305,26 @@ private fun McpDetail(ui: McpPageState, model: McpModel, server: McpServer, view
         item("head") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { viewModel.select(generation, null) }) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mcp_detail_back), tint = colors.textPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mcp_detail_back), tint = colors.ink)
                 }
-                Text(server.key, fontFamily = FontFamily.Monospace, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(server.key, fontFamily = FontFamily.Monospace, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 TextButton(enabled = editable.isNotEmpty() && !server.reserved, onClick = { viewModel.openRename(generation, server.key) }) { Text(stringResource(R.string.mcp_detail_rename)) }
-                TextButton(enabled = editable.isNotEmpty(), onClick = { viewModel.openRemove(generation, server.key) }) { Text(stringResource(R.string.mcp_detail_remove), color = if (editable.isNotEmpty()) colors.danger else colors.textTertiary) }
+                TextButton(enabled = editable.isNotEmpty(), onClick = { viewModel.openRemove(generation, server.key) }) { Text(stringResource(R.string.mcp_detail_remove), color = if (editable.isNotEmpty()) colors.bad else colors.ink3) }
             }
         }
         ui.error?.let { e -> item("error") { Banner(viewModel.messageOf(e), danger = true, action = stringResource(R.string.common_retry) to { viewModel.reload() }) } }
-        if (server.groups.isEmpty()) item("nodef") { Text(stringResource(R.string.mcp_detail_no_definition), fontSize = 12.sp, color = colors.textTertiary) }
+        if (server.groups.isEmpty()) item("nodef") { Text(stringResource(R.string.mcp_detail_no_definition), fontSize = 12.sp, color = colors.ink3) }
         items(server.groups, key = { "g-${it.fingerprint}" }) { group ->
             val canEdit = group.holders.any { it.info.id in editable } && !server.reserved
             DefinitionCard(server, group, canEdit) { viewModel.openEdit(generation, server.key, group.fingerprint) }
         }
         items(server.undescribed, key = { "u-${it.info.id}-${it.entry.key}" }) { h ->
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.danger.copy(alpha = 0.06f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("${McpTexts.agentName(h.info.id)} · ${stringResource(R.string.mcp_state_entry_unreadable)}", fontSize = 13.sp, color = colors.textPrimary)
-                h.entry.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.textTertiary) }
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bad.copy(alpha = 0.06f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("${McpTexts.agentName(h.info.id)} · ${stringResource(R.string.mcp_state_entry_unreadable)}", fontSize = 13.sp, color = colors.ink)
+                h.entry.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.ink3) }
             }
         }
-        item("agents-h") { Text(stringResource(R.string.mcp_detail_agents).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(top = 8.dp, start = 4.dp)) }
+        item("agents-h") { Text(stringResource(R.string.mcp_detail_agents).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(top = 8.dp, start = 4.dp)) }
         items(agents, key = { "a-${it.id}" }) { info ->
             val state = agentServerState(server, info, model.rules)
             val row = McpRowKey(info.id, server.key)
@@ -345,11 +345,11 @@ private fun DefinitionCard(server: McpServer, group: McpDefinitionGroup, canEdit
     val colors = CodegTheme.colors
     var revealed by remember(group.fingerprint) { mutableStateOf(false) }
     val title = if (server.groups.size > 1) stringResource(R.string.mcp_detail_definition_letter, group.letter) else stringResource(R.string.mcp_detail_definition)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "$title · " + group.holders.map { it.info.id }.distinct().joinToString(", ") { McpTexts.agentName(it) },
-                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, modifier = Modifier.weight(1f),
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.weight(1f),
             )
             TextButton(enabled = canEdit, onClick = onEdit) { Text(stringResource(R.string.mcp_detail_edit)) }
         }
@@ -368,8 +368,8 @@ private fun DefinitionLines(definition: JsonObject, revealed: Boolean) {
     @Composable
     fun line(label: String, value: String) {
         Column {
-            Text(label, fontSize = 11.sp, color = colors.textTertiary)
-            Text(value, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary)
+            Text(label, fontSize = 11.sp, color = colors.ink3)
+            Text(value, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2)
         }
     }
     when (val view = McpDefinitionView.of(definition)) {
@@ -427,12 +427,12 @@ private fun AgentServerRow(
         }
         if (info.inventory.config.commentsLostOnWrite) add(context.getString(R.string.mcp_agent_comments_lost))
     }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(horizontal = 12.dp, vertical = 8.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(horizontal = 12.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             AgentIcon(AgentType.fromWire(info.id), size = 20.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text(McpTexts.agentName(info.id) + if (info.installed == false) " · " + stringResource(R.string.mcp_agents_not_installed) else "", fontSize = 14.sp, color = colors.textPrimary)
-                lines.forEach { Text(it, fontSize = 11.sp, color = colors.textTertiary) }
+                Text(McpTexts.agentName(info.id) + if (info.installed == false) " · " + stringResource(R.string.mcp_agents_not_installed) else "", fontSize = 14.sp, color = colors.ink)
+                lines.forEach { Text(it, fontSize = 11.sp, color = colors.ink3) }
             }
             if (write?.saving == true) CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(18.dp))
             else Switch(
@@ -450,7 +450,7 @@ private fun AgentServerRow(
                     result?.agents.orEmpty().flatMap { a -> a.issues.map { McpTexts.issue(context, it, a.path) } }).joinToString(" ")
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
+                Text(text, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.mcp_row_dismiss)) }
             }
         }
@@ -503,7 +503,7 @@ private fun McpQuestionDialog(q: McpRowQuestion, model: McpModel?, onAnswer: (Bo
         },
         confirmButton = { TextButton(onClick = { onAnswer(true, choice) }) { Text(action, color = colors.accent) } },
         dismissButton = { TextButton(onClick = { onAnswer(false, null) }) { Text(stringResource(R.string.common_cancel)) } },
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
     )
 }
 
@@ -555,10 +555,10 @@ private fun McpFlowDialog(dialog: McpDialog, ui: McpPageState, viewModel: McpVie
                 title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(enabled = flow.step != McpFlowStep.SAVING, onClick = { viewModel.closeDialog() }) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.mcp_dialog_close), tint = colors.textPrimary)
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.mcp_dialog_close), tint = colors.ink)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when (flow.step) {
@@ -567,15 +567,15 @@ private fun McpFlowDialog(dialog: McpDialog, ui: McpPageState, viewModel: McpVie
                             is McpDialog.Editor -> EditorInput(dialog, model, key, { key = it }, json, { json = it }, targets)
                             is McpDialog.Paste -> PasteInput(dialog, model, pasteText, { pasteText = it }, choices, targets, viewModel)
                             is McpDialog.Rename -> {
-                                Text(stringResource(R.string.mcp_rename_description), fontSize = 13.sp, color = colors.textSecondary)
+                                Text(stringResource(R.string.mcp_rename_description), fontSize = 13.sp, color = colors.ink2)
                                 CodegTextField(newKey, { newKey = it }, label = stringResource(R.string.mcp_rename_new_name), mono = true)
-                                Text(stringResource(R.string.mcp_editor_key_rule), fontSize = 11.sp, color = colors.textTertiary)
+                                Text(stringResource(R.string.mcp_editor_key_rule), fontSize = 11.sp, color = colors.ink3)
                             }
                             is McpDialog.Remove -> {
-                                Text(stringResource(R.string.mcp_remove_intro), fontSize = 13.sp, color = colors.textSecondary)
-                                Text(stringResource(R.string.mcp_remove_from), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                                Text(stringResource(R.string.mcp_remove_intro), fontSize = 13.sp, color = colors.ink2)
+                                Text(stringResource(R.string.mcp_remove_from), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                                 dialog.holders.forEach { agent -> AgentCheck(agent, agent in targets, null) { on -> if (on) targets.add(agent) else targets.remove(agent) } }
-                                Text(stringResource(R.string.mcp_remove_others), fontSize = 11.sp, color = colors.textTertiary)
+                                Text(stringResource(R.string.mcp_remove_others), fontSize = 11.sp, color = colors.ink3)
                             }
                         }
                         // A reading shown for other text than the draft now holds is stale: it is
@@ -589,22 +589,22 @@ private fun McpFlowDialog(dialog: McpDialog, ui: McpPageState, viewModel: McpVie
                                 }
                             }
                         }
-                        flow.failure?.let { Text(viewModel.messageOf(it), fontSize = 13.sp, color = colors.danger) }
+                        flow.failure?.let { Text(viewModel.messageOf(it), fontSize = 13.sp, color = colors.bad) }
                         if (flow.step == McpFlowStep.CHECKING) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(16.dp))
-                                Text(stringResource(R.string.mcp_plan_checking), fontSize = 13.sp, color = colors.textSecondary)
+                                Text(stringResource(R.string.mcp_plan_checking), fontSize = 13.sp, color = colors.ink2)
                             }
                         }
                     }
                     McpFlowStep.REVIEW -> flow.preflight?.let { ResultView(it, flow.changedElsewhere) }
                     McpFlowStep.SAVING -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(16.dp))
-                        Text(stringResource(R.string.mcp_dialog_saving), fontSize = 13.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.mcp_dialog_saving), fontSize = 13.sp, color = colors.ink2)
                     }
                     McpFlowStep.RESULT -> {
                         flow.result?.let { ResultView(it, false) }
-                        flow.failure?.let { Text(stringResource(R.string.mcp_plan_failed) + " " + viewModel.messageOf(it), fontSize = 13.sp, color = colors.danger) }
+                        flow.failure?.let { Text(stringResource(R.string.mcp_plan_failed) + " " + viewModel.messageOf(it), fontSize = 13.sp, color = colors.bad) }
                     }
                 }
             }
@@ -644,8 +644,8 @@ private fun AgentCheck(agent: String, checked: Boolean, blocked: String?, onChan
         Checkbox(checked = checked && blocked == null, onCheckedChange = onChange, enabled = blocked == null)
         AgentIcon(AgentType.fromWire(agent), size = 18.dp)
         Column(Modifier.padding(start = 8.dp)) {
-            Text(McpTexts.agentName(agent), fontSize = 14.sp, color = if (blocked == null) colors.textPrimary else colors.textTertiary)
-            blocked?.let { Text(it, fontSize = 11.sp, color = colors.textTertiary) }
+            Text(McpTexts.agentName(agent), fontSize = 14.sp, color = if (blocked == null) colors.ink else colors.ink3)
+            blocked?.let { Text(it, fontSize = 11.sp, color = colors.ink3) }
         }
     }
 }
@@ -662,16 +662,16 @@ private fun ColumnScope.EditorInput(
 ) {
     val colors = CodegTheme.colors
     val context = LocalContext.current
-    Text(stringResource(if (dialog.create) R.string.mcp_editor_create_description else R.string.mcp_editor_edit_description), fontSize = 13.sp, color = colors.textSecondary)
+    Text(stringResource(if (dialog.create) R.string.mcp_editor_create_description else R.string.mcp_editor_edit_description), fontSize = 13.sp, color = colors.ink2)
     if (dialog.create) {
         CodegTextField(key, onKey, label = stringResource(R.string.mcp_editor_name), mono = true)
-        Text(stringResource(R.string.mcp_editor_key_rule), fontSize = 11.sp, color = colors.textTertiary)
+        Text(stringResource(R.string.mcp_editor_key_rule), fontSize = 11.sp, color = colors.ink3)
     }
     // JSON only (sync plan U7), in plain text as on the desktop (U6); the engine reads it
     // (`mcp_parse_snippet`) before anything is planned.
     CodegTextField(json, onJson, label = stringResource(R.string.mcp_json_label), mono = true, singleLine = false)
-    Text(stringResource(R.string.mcp_editor_apply_to), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
-    Text(stringResource(if (dialog.create) R.string.mcp_editor_apply_to_create else R.string.mcp_editor_apply_to_edit), fontSize = 11.sp, color = colors.textTertiary)
+    Text(stringResource(R.string.mcp_editor_apply_to), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
+    Text(stringResource(if (dialog.create) R.string.mcp_editor_apply_to_create else R.string.mcp_editor_apply_to_edit), fontSize = 11.sp, color = colors.ink3)
     val transport = typedTransport(json)
     val effectiveKey = if (dialog.create) key.trim() else dialog.key
     model.agents.filter { it.known && (!isFolded(it) || it.id in targets) }.forEach { info ->
@@ -692,23 +692,23 @@ private fun ColumnScope.PasteInput(
 ) {
     val colors = CodegTheme.colors
     val context = LocalContext.current
-    Text(stringResource(R.string.mcp_paste_description), fontSize = 13.sp, color = colors.textSecondary)
+    Text(stringResource(R.string.mcp_paste_description), fontSize = 13.sp, color = colors.ink2)
     val snippet = dialog.snippet
     if (snippet == null) {
         CodegTextField(text, onText, label = stringResource(R.string.mcp_paste_text_label), mono = true, singleLine = false)
-        Text(stringResource(R.string.mcp_paste_text_hint), fontSize = 11.sp, color = colors.textTertiary)
+        Text(stringResource(R.string.mcp_paste_text_hint), fontSize = 11.sp, color = colors.ink3)
         TextButton(enabled = text.isNotBlank() && !dialog.parsing, onClick = { viewModel.parsePaste(dialog.id, text) }) { Text(stringResource(R.string.mcp_paste_read)) }
-        dialog.parseFailure?.let { Text(stringResource(R.string.mcp_paste_failed) + " " + viewModel.messageOf(it), fontSize = 12.sp, color = colors.danger) }
+        dialog.parseFailure?.let { Text(stringResource(R.string.mcp_paste_failed) + " " + viewModel.messageOf(it), fontSize = 12.sp, color = colors.bad) }
         return
     }
-    Text(context.resources.getQuantityString(R.plurals.mcp_paste_found, snippet.servers.size, snippet.servers.size), fontSize = 13.sp, color = colors.textSecondary)
-    snippet.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.danger) }
+    Text(context.resources.getQuantityString(R.plurals.mcp_paste_found, snippet.servers.size, snippet.servers.size), fontSize = 13.sp, color = colors.ink2)
+    snippet.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.bad) }
     TextButton(onClick = { viewModel.editPasteText(dialog.id) }) { Text(stringResource(R.string.mcp_paste_edit_text)) }
     snippet.servers.forEachIndexed { index, server ->
         val choice = choices.getOrNull(index) ?: return@forEachIndexed
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (server.definition == null) {
-                Text((server.key ?: stringResource(R.string.mcp_paste_unnamed)) + " · " + stringResource(R.string.mcp_paste_not_a_server), fontSize = 13.sp, color = colors.textTertiary)
+                Text((server.key ?: stringResource(R.string.mcp_paste_unnamed)) + " · " + stringResource(R.string.mcp_paste_not_a_server), fontSize = 13.sp, color = colors.ink3)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = choice.chosen, onCheckedChange = { choices[index] = choice.copy(chosen = it) })
@@ -719,26 +719,26 @@ private fun ColumnScope.PasteInput(
                     null -> Unit
                     is app.codeg.android.feature.settings.mcp.McpPasteIssue.Key -> Text(
                         if (issue.problem == app.codeg.android.feature.settings.mcp.McpKeyProblem.EMPTY) stringResource(R.string.mcp_paste_name_needed) else McpTexts.keyProblem(context, issue.problem),
-                        fontSize = 12.sp, color = colors.danger,
+                        fontSize = 12.sp, color = colors.bad,
                     )
-                    app.codeg.android.feature.settings.mcp.McpPasteIssue.Repeated -> Text(stringResource(R.string.mcp_paste_repeated), fontSize = 12.sp, color = colors.danger)
+                    app.codeg.android.feature.settings.mcp.McpPasteIssue.Repeated -> Text(stringResource(R.string.mcp_paste_repeated), fontSize = 12.sp, color = colors.bad)
                 }
-                if (server.extra.isNotEmpty()) Text(stringResource(R.string.mcp_paste_extra_not_written) + " " + server.extra.keys.joinToString(", "), fontSize = 11.sp, color = colors.textTertiary)
+                if (server.extra.isNotEmpty()) Text(stringResource(R.string.mcp_paste_extra_not_written) + " " + server.extra.keys.joinToString(", "), fontSize = 11.sp, color = colors.ink3)
                 if (choice.chosen) {
                     val skipped = pasteTargetsFor(snippet, index, choice.name, targets.toList(), model).second
                     if (skipped.isNotEmpty()) {
-                        Text(stringResource(R.string.mcp_paste_skipped, skipped.joinToString(", ") { McpTexts.agentName(it.first) }), fontSize = 11.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.mcp_paste_skipped, skipped.joinToString(", ") { McpTexts.agentName(it.first) }), fontSize = 11.sp, color = colors.ink3)
                     }
                 }
             }
-            server.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 11.sp, color = colors.textTertiary) }
+            server.problems.forEach { Text(McpTexts.issue(context, it), fontSize = 11.sp, color = colors.ink3) }
         }
     }
-    Text(stringResource(R.string.mcp_paste_add_to), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+    Text(stringResource(R.string.mcp_paste_add_to), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
     model.agents.filter { it.known && (!isFolded(it) || it.id in targets) }.forEach { info ->
         AgentCheck(info.id, info.id in targets, info.editBlock?.let { McpTexts.block(context, it) }) { on -> if (on) targets.add(info.id) else targets.remove(info.id) }
     }
-    Text(stringResource(R.string.mcp_paste_secrets_plain), fontSize = 11.sp, color = colors.textTertiary)
+    Text(stringResource(R.string.mcp_paste_secrets_plain), fontSize = 11.sp, color = colors.ink3)
 }
 
 @Composable
@@ -747,7 +747,7 @@ private fun ProblemText(problem: McpInputProblem, dialog: McpDialog, viewModel: 
     val context = LocalContext.current
     when (problem) {
         is McpInputProblem.Drift -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(if (problem.drift == McpDrift.CHANGED) R.string.mcp_editor_drift_changed else R.string.mcp_editor_drift_removed), fontSize = 13.sp, color = colors.danger)
+            Text(stringResource(if (problem.drift == McpDrift.CHANGED) R.string.mcp_editor_drift_changed else R.string.mcp_editor_drift_removed), fontSize = 13.sp, color = colors.bad)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = { viewModel.reloadEditor(dialog.id) }) { Text(stringResource(R.string.mcp_editor_drift_reload)) }
                 TextButton(onClick = { viewModel.keepMine(dialog.id) }) { Text(stringResource(R.string.mcp_editor_drift_keep)) }
@@ -758,7 +758,7 @@ private fun ProblemText(problem: McpInputProblem, dialog: McpDialog, viewModel: 
             val keys = problem.observed.keys.map { it.key }.distinct().joinToString(", ")
             Text(
                 if (problem.hidden) stringResource(R.string.mcp_conflict_hidden, agents, keys) else stringResource(R.string.mcp_conflict, agents),
-                fontSize = 13.sp, color = colors.danger,
+                fontSize = 13.sp, color = colors.bad,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (dialog is McpDialog.Editor && !dialog.create) {
@@ -768,8 +768,8 @@ private fun ProblemText(problem: McpInputProblem, dialog: McpDialog, viewModel: 
             }
         }
         is McpInputProblem.Lossy -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.mcp_editor_lossy), fontSize = 13.sp, color = colors.danger)
-            problem.issues.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.danger) }
+            Text(stringResource(R.string.mcp_editor_lossy), fontSize = 13.sp, color = colors.bad)
+            problem.issues.forEach { Text(McpTexts.issue(context, it), fontSize = 12.sp, color = colors.bad) }
             DefinitionLines(problem.definition, revealed = false)
             TextButton(onClick = onAcceptNormalized) { Text(stringResource(R.string.mcp_editor_lossy_accept)) }
         }
@@ -783,7 +783,7 @@ private fun ProblemText(problem: McpInputProblem, dialog: McpDialog, viewModel: 
                 McpInputProblem.NothingToDo -> context.getString(R.string.mcp_nothing_to_do)
                 is McpInputProblem.Drift, is McpInputProblem.Conflict, is McpInputProblem.Lossy -> ""
             }
-            Text(text, fontSize = 13.sp, color = colors.danger)
+            Text(text, fontSize = 13.sp, color = colors.bad)
         }
     }
 }
@@ -795,7 +795,7 @@ private fun ResultView(result: McpApplyResult, reread: Boolean) {
     val colors = CodegTheme.colors
     val headline = headlineOf(result)
     val fine = headline == app.codeg.android.feature.settings.mcp.McpHeadline.READY || headline == app.codeg.android.feature.settings.mcp.McpHeadline.SAVED
-    Text(stringResource(McpTexts.headline(headline, reread)), fontSize = 14.sp, color = if (fine) colors.textPrimary else colors.danger)
+    Text(stringResource(McpTexts.headline(headline, reread)), fontSize = 14.sp, color = if (fine) colors.ink else colors.bad)
     result.agents.forEach { AgentResultCard(it) }
 }
 
@@ -803,24 +803,24 @@ private fun ResultView(result: McpApplyResult, reread: Boolean) {
 private fun AgentResultCard(agent: McpAgentResult) {
     val colors = CodegTheme.colors
     val context = LocalContext.current
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AgentIcon(AgentType.fromWire(agent.agent), size = 18.dp)
-            Text(McpTexts.agentName(agent.agent), fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
-            Text(McpTexts.status(context, agent.status), fontSize = 12.sp, color = if (app.codeg.android.feature.settings.mcp.isAgentFine(agent)) colors.textSecondary else colors.danger)
+            Text(McpTexts.agentName(agent.agent), fontSize = 14.sp, color = colors.ink, modifier = Modifier.weight(1f))
+            Text(McpTexts.status(context, agent.status), fontSize = 12.sp, color = if (app.codeg.android.feature.settings.mcp.isAgentFine(agent)) colors.ink2 else colors.bad)
         }
-        agent.ops.forEach { Text("${it.key}: ${McpTexts.effect(context, it.effect)}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary) }
+        agent.ops.forEach { Text("${it.key}: ${McpTexts.effect(context, it.effect)}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2) }
         agent.writes.forEach { w ->
             Text(
                 w.path + (if (w.creates) " · " + stringResource(R.string.mcp_plan_creates_file) else "") + (if (w.role == "plugin_gate") " · " + stringResource(R.string.mcp_plan_plugin_gate) else ""),
-                fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary,
+                fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3,
             )
         }
-        agent.issues.forEach { Text(McpTexts.issue(context, it, agent.path), fontSize = 12.sp, color = colors.danger) }
-        agent.warnings.forEach { Text(McpTexts.issue(context, it, agent.path), fontSize = 12.sp, color = colors.textSecondary) }
+        agent.issues.forEach { Text(McpTexts.issue(context, it, agent.path), fontSize = 12.sp, color = colors.bad) }
+        agent.warnings.forEach { Text(McpTexts.issue(context, it, agent.path), fontSize = 12.sp, color = colors.ink2) }
         if (showsBackups(agent) && agent.backupPaths.isNotEmpty()) {
-            Text(stringResource(R.string.mcp_plan_backup_copy), fontSize = 12.sp, color = colors.danger)
-            agent.backupPaths.forEach { Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary) }
+            Text(stringResource(R.string.mcp_plan_backup_copy), fontSize = 12.sp, color = colors.bad)
+            agent.backupPaths.forEach { Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2) }
         }
     }
 }

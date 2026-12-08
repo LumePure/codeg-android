@@ -31,7 +31,7 @@ internal val GitChangeColors: Map<GitChange, Color> = mapOf(
 /** The colored letter badge (M / A / U / …) for a change category. */
 @Composable
 internal fun GitChangeBadge(change: GitChange, modifier: Modifier = Modifier) {
-    val tint = GitChangeColors[change] ?: CodegTheme.colors.textTertiary
+    val tint = GitChangeColors[change] ?: CodegTheme.colors.ink3
     Box(
         modifier.size(20.dp).clip(RoundedCornerShape(5.dp)).background(tint.copy(alpha = 0.16f)),
         contentAlignment = Alignment.Center,

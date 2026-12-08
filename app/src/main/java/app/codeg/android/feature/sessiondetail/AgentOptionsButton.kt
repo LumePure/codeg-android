@@ -125,7 +125,7 @@ private fun SettingsSummary(parts: List<String>, modifier: Modifier = Modifier) 
                 Text(
                     "/",
                     fontSize = 12.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.padding(horizontal = 3.dp),
@@ -137,7 +137,7 @@ private fun SettingsSummary(parts: List<String>, modifier: Modifier = Modifier) 
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 maxLines = 1,
                 softWrap = false,
                 overflow = if (short) TextOverflow.Clip else TextOverflow.Ellipsis,

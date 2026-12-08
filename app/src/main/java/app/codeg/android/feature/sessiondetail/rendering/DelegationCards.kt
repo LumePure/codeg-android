@@ -89,7 +89,7 @@ fun delegationTint(status: DelegationModel.Status, awaiting: Boolean = false): C
             DelegationModel.Status.STARTING, DelegationModel.Status.RUNNING -> colors.accent
             DelegationModel.Status.WAITING -> ToolWarning
             DelegationModel.Status.OK -> DelegationDone
-            DelegationModel.Status.ERR -> colors.danger
+            DelegationModel.Status.ERR -> colors.bad
         }
     }
 }
@@ -127,7 +127,7 @@ fun DelegationRailGlyph(agent: AgentType?, tint: Color, size: Dp, resumed: Boole
                     .border(0.75.dp, tint.copy(alpha = 0.6f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Replay, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(8.dp))
+                Icon(Icons.Rounded.Replay, contentDescription = null, tint = colors.ink2, modifier = Modifier.size(8.dp))
             }
         }
     }
@@ -177,11 +177,11 @@ private fun DelegationStatusWord(model: DelegationModel, awaiting: Boolean) {
     }
     val duration = took(model.durationMs)?.let { " · $it" }.orEmpty()
     when (model.status) {
-        DelegationModel.Status.STARTING -> StatusWord(stringResource(R.string.delegation_status_starting), colors.textTertiary)
+        DelegationModel.Status.STARTING -> StatusWord(stringResource(R.string.delegation_status_starting), colors.ink3)
         DelegationModel.Status.RUNNING -> StatusWord(stringResource(R.string.delegation_running), colors.accent)
         DelegationModel.Status.WAITING -> StatusWord(stringResource(R.string.delegation_status_waiting), ToolWarning)
-        DelegationModel.Status.OK -> StatusWord(stringResource(R.string.delegation_done) + duration, colors.textSecondary)
-        DelegationModel.Status.ERR -> StatusWord(delegationErrorLabel(model.errorCode) + duration, colors.danger)
+        DelegationModel.Status.OK -> StatusWord(stringResource(R.string.delegation_done) + duration, colors.ink2)
+        DelegationModel.Status.ERR -> StatusWord(delegationErrorLabel(model.errorCode) + duration, colors.bad)
     }
 }
 
@@ -220,15 +220,15 @@ private fun OpenSessionLink(childConversationId: Int) {
 private fun Modifier.delegationCard(colors: CodegColors, nested: Boolean): Modifier =
     fillMaxWidth()
         .clip(RoundedCornerShape(10.dp))
-        .background(if (nested) Color.Transparent else colors.bgElevated.copy(alpha = 0.5f))
-        .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp))
+        .background(if (nested) Color.Transparent else colors.surface.copy(alpha = 0.5f))
+        .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp))
 
 @Composable
 private fun Chevron(expanded: Boolean) {
     Icon(
         if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
         contentDescription = null,
-        tint = CodegTheme.colors.textTertiary,
+        tint = CodegTheme.colors.ink3,
         modifier = Modifier.size(18.dp),
     )
 }
@@ -270,13 +270,13 @@ fun DelegationCard(vm: ToolCallVM, model: DelegationModel, modifier: Modifier = 
                         fontSize = 13.5.sp,
                         lineHeight = 18.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.textPrimary,
+                        color = colors.ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
                     if (model.assistantName != null && agent != null) {
-                        Text("· ${agent.displayName}", fontSize = 12.sp, lineHeight = 16.sp, color = colors.textTertiary, maxLines = 1)
+                        Text("· ${agent.displayName}", fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink3, maxLines = 1)
                     }
                     model.taskId?.let {
                         Text(
@@ -284,7 +284,7 @@ fun DelegationCard(vm: ToolCallVM, model: DelegationModel, modifier: Modifier = 
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
-                            color = colors.textTertiary,
+                            color = colors.ink3,
                             maxLines = 1,
                         )
                     }
@@ -293,11 +293,11 @@ fun DelegationCard(vm: ToolCallVM, model: DelegationModel, modifier: Modifier = 
                             stringResource(R.string.delegation_resumed),
                             fontSize = 10.5.sp,
                             lineHeight = 13.sp,
-                            color = colors.textSecondary,
+                            color = colors.ink2,
                             maxLines = 1,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(colors.textTertiary.copy(alpha = 0.14f))
+                                .background(colors.ink3.copy(alpha = 0.14f))
                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                         )
                     }
@@ -312,7 +312,7 @@ fun DelegationCard(vm: ToolCallVM, model: DelegationModel, modifier: Modifier = 
                     taskLine,
                     fontSize = 12.5.sp,
                     lineHeight = 17.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -355,18 +355,18 @@ fun RefusedResumeCard(
                 fontSize = 13.5.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textPrimary,
+                color = colors.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
             // A refusal sent as an error is the call failing; an ordinary one is an answer.
-            if (vm.isError || vm.state == ToolCallState.ERROR) StatusWord(stringResource(R.string.delegation_failed), colors.danger)
+            if (vm.isError || vm.state == ToolCallState.ERROR) StatusWord(stringResource(R.string.delegation_failed), colors.bad)
         }
         // The broker's own words (protocol English), verbatim.
         refusal.message?.let { message ->
             SelectionContainer {
-                Text(message, fontSize = 12.5.sp, lineHeight = 17.sp, color = colors.textSecondary)
+                Text(message, fontSize = 12.5.sp, lineHeight = 17.sp, color = colors.ink2)
             }
         }
     }
@@ -390,7 +390,7 @@ private fun DelegationProgressLine(model: DelegationModel) {
                 pluralStringResource(R.plurals.activity_steps, steps, steps),
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 maxLines = 1,
             )
         }
@@ -398,7 +398,7 @@ private fun DelegationProgressLine(model: DelegationModel) {
             summary.orEmpty(),
             fontSize = 12.sp,
             lineHeight = 16.sp,
-            color = if (ended) colors.textSecondary else colors.accent,
+            color = if (ended) colors.ink2 else colors.accent,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -409,7 +409,7 @@ private fun DelegationProgressLine(model: DelegationModel) {
 
 @Composable
 private fun DetailLabel(text: String) {
-    Text(text, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textTertiary)
+    Text(text, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink3)
 }
 
 /** The panel a delegation opens to: what was handed over, where, why again, and what came back. */
@@ -417,7 +417,7 @@ private fun DetailLabel(text: String) {
 private fun DelegationDetail(model: DelegationModel, id: String) {
     val colors = CodegTheme.colors
     Column(Modifier.fillMaxWidth()) {
-        HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+        HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
         Column(
             Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -433,7 +433,7 @@ private fun DelegationDetail(model: DelegationModel, id: String) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     DetailLabel(stringResource(R.string.delegation_dir_label))
                     SelectionContainer {
-                        Text(dir, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, lineHeight = 16.sp, color = colors.textSecondary)
+                        Text(dir, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, lineHeight = 16.sp, color = colors.ink2)
                     }
                 }
             }
@@ -448,7 +448,7 @@ private fun DelegationDetail(model: DelegationModel, id: String) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     DetailLabel(stringResource(R.string.delegation_result_label))
                     if (model.status == DelegationModel.Status.ERR) {
-                        SelectionContainer { Text(outcome.trim(), fontSize = 13.sp, lineHeight = 19.sp, color = colors.danger) }
+                        SelectionContainer { Text(outcome.trim(), fontSize = 13.sp, lineHeight = 19.sp, color = colors.bad) }
                     } else {
                         ClippedMarkdown(outcome, id)
                     }
@@ -473,7 +473,7 @@ private fun MoreToggle(expanded: Boolean, onToggle: () -> Unit, modifier: Modifi
             fontSize = 12.sp,
             lineHeight = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = CodegTheme.colors.textSecondary,
+            color = CodegTheme.colors.ink2,
         )
         Chevron(expanded)
     }
@@ -491,7 +491,7 @@ private fun ClippedPlainText(text: String, key: String, lineLimit: Int = 10, cha
                 if (isLong && !expanded) "$clipped…" else text,
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
-                color = CodegTheme.colors.textPrimary,
+                color = CodegTheme.colors.ink,
             )
         }
         if (isLong) MoreToggle(expanded, { expanded = !expanded })
@@ -512,7 +512,7 @@ private fun ClippedMarkdown(markdown: String, id: String) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp)),
+            .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp)),
     ) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
@@ -523,7 +523,7 @@ private fun ClippedMarkdown(markdown: String, id: String) {
             }
         }
         if (isLong) {
-            HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+            HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -536,7 +536,7 @@ private fun ClippedMarkdown(markdown: String, id: String) {
                     stringResource(if (expanded) R.string.plan_document_show_less else R.string.plan_document_show_more),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                 )
                 Chevron(expanded)
             }
@@ -590,7 +590,7 @@ fun DelegationChecksCard(items: List<ToolCallVM>, modifier: Modifier = Modifier,
             CheckRow(null, cancel, items.lastOrNull()?.id.orEmpty())
         }
         rows.forEachIndexed { i, row ->
-            if (i > 0) HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+            if (i > 0) HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
             CheckRow(row, cancel, row.key)
         }
     }
@@ -633,7 +633,7 @@ private fun CheckRow(row: DelegationParse.TaskRow?, cancel: Boolean, key: String
                     Icon(
                         if (cancel) Icons.Rounded.Block else Icons.Rounded.HourglassTop,
                         contentDescription = null,
-                        tint = colors.textTertiary,
+                        tint = colors.ink3,
                         modifier = Modifier.size(15.dp),
                     )
                 }
@@ -642,13 +642,13 @@ private fun CheckRow(row: DelegationParse.TaskRow?, cancel: Boolean, key: String
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Medium,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
                 if ((row?.checks ?: 0) > 1) {
-                    Text("×${row!!.checks}", fontSize = 11.sp, lineHeight = 14.sp, color = colors.textTertiary, maxLines = 1)
+                    Text("×${row!!.checks}", fontSize = 11.sp, lineHeight = 14.sp, color = colors.ink3, maxLines = 1)
                 }
                 CheckStatusWord(badge, row?.badge?.errorCode, report?.durationMs)
                 if (text != null) Chevron(expanded)
@@ -658,7 +658,7 @@ private fun CheckRow(row: DelegationParse.TaskRow?, cancel: Boolean, key: String
                     summary,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(start = 23.dp),
@@ -682,7 +682,7 @@ private fun CheckRow(row: DelegationParse.TaskRow?, cancel: Boolean, key: String
                             text,
                             fontSize = 12.5.sp,
                             lineHeight = 18.sp,
-                            color = if (badge == DelegationParse.Badge.ERR) colors.danger else colors.textSecondary,
+                            color = if (badge == DelegationParse.Badge.ERR) colors.bad else colors.ink2,
                         )
                     }
                 }
@@ -698,12 +698,12 @@ private fun CheckStatusWord(badge: DelegationParse.Badge, errorCode: String?, du
     val colors = CodegTheme.colors
     val duration = took(durationMs)?.let { " · $it" }.orEmpty()
     when (badge) {
-        DelegationParse.Badge.STARTING -> StatusWord(stringResource(R.string.delegation_status_starting), colors.textTertiary)
+        DelegationParse.Badge.STARTING -> StatusWord(stringResource(R.string.delegation_status_starting), colors.ink3)
         DelegationParse.Badge.RUNNING -> StatusWord(stringResource(R.string.delegation_running), colors.accent)
-        DelegationParse.Badge.CHECKED -> StatusWord(stringResource(R.string.delegation_status_checked), colors.textTertiary)
+        DelegationParse.Badge.CHECKED -> StatusWord(stringResource(R.string.delegation_status_checked), colors.ink3)
         DelegationParse.Badge.WAITING -> StatusWord(stringResource(R.string.delegation_status_waiting), ToolWarning)
-        DelegationParse.Badge.OK -> StatusWord(stringResource(R.string.delegation_done) + duration, colors.textSecondary)
-        DelegationParse.Badge.ERR -> StatusWord(delegationErrorLabel(errorCode) + duration, colors.danger)
+        DelegationParse.Badge.OK -> StatusWord(stringResource(R.string.delegation_done) + duration, colors.ink2)
+        DelegationParse.Badge.ERR -> StatusWord(delegationErrorLabel(errorCode) + duration, colors.bad)
     }
 }
 

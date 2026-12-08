@@ -61,9 +61,9 @@ fun LanguageContent() {
     ) {
         Text(
             stringResource(R.string.language_interface_description),
-            fontSize = 13.sp, color = colors.textTertiary, modifier = Modifier.padding(bottom = 8.dp, start = 4.dp),
+            fontSize = 13.sp, color = colors.ink3, modifier = Modifier.padding(bottom = 8.dp, start = 4.dp),
         )
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))) {
             AppLanguage.entries.forEachIndexed { index, lang ->
                 val isSelected = lang == selected
                 ListItem(
@@ -71,17 +71,17 @@ fun LanguageContent() {
                     leadingContent = {
                         Icon(
                             if (lang == AppLanguage.SYSTEM) Icons.Rounded.PhoneAndroid else Icons.Rounded.Translate,
-                            contentDescription = null, tint = colors.textSecondary,
+                            contentDescription = null, tint = colors.ink2,
                         )
                     },
                     trailingContent = {
                         RadioButton(
                             selected = isSelected,
                             onClick = null,
-                            colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.textTertiary),
+                            colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.ink3),
                         )
                     },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.textPrimary),
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.ink),
                     modifier = Modifier.clickable {
                         if (lang != selected) {
                             LocaleManager.set(context, lang)
@@ -91,7 +91,7 @@ fun LanguageContent() {
                     },
                 )
                 if (index < AppLanguage.entries.lastIndex) {
-                    HorizontalDivider(color = colors.hairline, modifier = Modifier.padding(start = 52.dp))
+                    HorizontalDivider(color = colors.hair, modifier = Modifier.padding(start = 52.dp))
                 }
             }
         }

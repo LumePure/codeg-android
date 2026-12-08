@@ -82,12 +82,12 @@ fun TaskStatusChip(task: WorkTask, modifier: Modifier = Modifier) {
     val live = !task.isDeferred() && (task.status == WorkTaskStatus.Queued || task.status == WorkTaskStatus.Preparing ||
         task.status == WorkTaskStatus.Running || task.status == WorkTaskStatus.Merging)
     val tint = when {
-        task.isDeferred() -> colors.textTertiary
+        task.isDeferred() -> colors.ink3
         live -> colors.accent
         task.status == WorkTaskStatus.AwaitingInput || task.status == WorkTaskStatus.Review -> Amber
         task.status == WorkTaskStatus.Done -> Green
-        task.status == WorkTaskStatus.Failed -> colors.danger
-        else -> colors.textTertiary
+        task.status == WorkTaskStatus.Failed -> colors.bad
+        else -> colors.ink3
     }
     Row(
         modifier.clip(RoundedCornerShape(50)).background(tint.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 3.dp),

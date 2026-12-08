@@ -127,10 +127,10 @@ fun CommitSheet(
                 title = { Text(stringResource(R.string.commit_title)) },
                 navigationIcon = {
                     IconButton(onClick = onDismiss, enabled = !committing) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.textPrimary)
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.ink)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
 
             when {
@@ -183,8 +183,8 @@ fun CommitSheet(
                             Text(
                                 it,
                                 fontSize = 13.sp,
-                                color = colors.danger,
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(12.dp),
+                                color = colors.bad,
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(12.dp),
                             )
                         }
                     }
@@ -201,7 +201,7 @@ fun CommitSheet(
                             enabled = canCommit,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(stringResource(R.string.commit_and_push), color = if (canCommit) colors.accent else colors.textTertiary, fontWeight = FontWeight.Medium)
+                            Text(stringResource(R.string.commit_and_push), color = if (canCommit) colors.accent else colors.ink3, fontWeight = FontWeight.Medium)
                         }
                     }
                 }
@@ -224,7 +224,7 @@ private fun SelectionHeader(
             stringResource(R.string.commit_selected, selectedCount, total),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
-            color = colors.textSecondary,
+            color = colors.ink2,
         )
         Box(Modifier.weight(1f))
         TextButton(onClick = onToggleAll, enabled = enabled) {
@@ -248,7 +248,7 @@ private fun FileSection(
 ) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
+        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
         for (entry in entries) {
             val isSelected = entry.path in selected
             Row(
@@ -259,15 +259,15 @@ private fun FileSection(
                 Icon(
                     if (isSelected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                     contentDescription = null,
-                    tint = if (isSelected) colors.accent else colors.textTertiary,
+                    tint = if (isSelected) colors.accent else colors.ink3,
                     modifier = Modifier.size(20.dp),
                 )
                 GitChangeBadge(entry.change)
                 Column(Modifier.weight(1f)) {
-                    Text(entry.path.substringAfterLast('/'), fontSize = 14.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(entry.path.substringAfterLast('/'), fontSize = 14.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val dir = entry.path.substringBeforeLast('/', "")
                     if (dir.isNotEmpty()) {
-                        Text(dir, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(dir, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

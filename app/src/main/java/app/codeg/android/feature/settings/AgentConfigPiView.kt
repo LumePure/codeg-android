@@ -283,28 +283,28 @@ fun AgentConfigPiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
                 onSelect = { mode = if (it == 0) PiRuntimeMode.DEFAULT else PiRuntimeMode.CUSTOM },
             )
             Caption(stringResource(if (mode == PiRuntimeMode.DEFAULT) R.string.agents_pi_mode_default_caption else R.string.agents_pi_mode_custom_caption))
-            HorizontalDivider(color = colors.hairline)
+            HorizontalDivider(color = colors.hair)
 
             if (mode == PiRuntimeMode.DEFAULT) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         val status = piStatus
                         when {
-                            checkingPi -> Text(stringResource(R.string.agents_pi_checking), fontSize = 14.sp, color = colors.textSecondary)
+                            checkingPi -> Text(stringResource(R.string.agents_pi_checking), fontSize = 14.sp, color = colors.ink2)
                             status?.found == true -> {
                                 Text(
                                     status.version?.let { stringResource(R.string.agents_pi_installed_version, it) } ?: stringResource(R.string.agents_pi_installed),
-                                    fontSize = 14.sp, color = colors.textPrimary,
+                                    fontSize = 14.sp, color = colors.ink,
                                 )
                                 status.resolvedPath?.takeIf { it.isNotEmpty() }?.let {
-                                    Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
-                            else -> Text(stringResource(R.string.agents_pi_not_installed), fontSize = 14.sp, color = colors.textSecondary)
+                            else -> Text(stringResource(R.string.agents_pi_not_installed), fontSize = 14.sp, color = colors.ink2)
                         }
                     }
                     IconButton(onClick = { detectPi() }, enabled = !checkingPi && piOp == null) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.agents_pi_recheck), tint = colors.textSecondary)
+                        Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.agents_pi_recheck), tint = colors.ink2)
                     }
                     if (!checkingPi) {
                         if (piStatus?.found == true) {
@@ -319,11 +319,11 @@ fun AgentConfigPiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PiActionButton(stringResource(R.string.agents_pi_validate), busy = validating, enabled = !validating && command.trim().isNotEmpty()) { handleValidate() }
                     validation?.let { v ->
-                        val tint = if (v.found) colors.accent else colors.danger
+                        val tint = if (v.found) colors.accent else colors.bad
                         Icon(if (v.found) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
                         Text(
                             if (v.found) listOfNotNull(v.resolvedPath, v.version?.let { "($it)" }).joinToString(" ") else stringResource(R.string.agents_pi_command_not_found),
-                            fontSize = 11.sp, color = if (v.found) colors.textSecondary else colors.danger, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            fontSize = 11.sp, color = if (v.found) colors.ink2 else colors.bad, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -338,7 +338,7 @@ fun AgentConfigPiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
                 }
             }
 
-            HorizontalDivider(color = colors.hairline)
+            HorizontalDivider(color = colors.hair)
             if (customIncomplete) Caption(stringResource(R.string.agents_pi_runtime_incomplete))
             PrimaryButton(
                 text = stringResource(R.string.agents_pi_save_runtime),
@@ -396,8 +396,8 @@ fun AgentConfigPiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
         FormSection(stringResource(R.string.agents_pi_trust_section)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.agents_pi_trust_title), fontSize = 14.sp, color = colors.textPrimary)
-                    Text(stringResource(R.string.agents_pi_trust_desc), fontSize = 11.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.agents_pi_trust_title), fontSize = 14.sp, color = colors.ink)
+                    Text(stringResource(R.string.agents_pi_trust_desc), fontSize = 11.sp, color = colors.ink3)
                 }
                 Switch(
                     checked = trustWorkspace,
@@ -425,13 +425,13 @@ private fun PiActionButton(text: String, busy: Boolean, enabled: Boolean, onClic
 @Composable
 private fun PiResultBanner(banner: PiBanner) {
     val colors = CodegTheme.colors
-    val tint = if (banner.isError) colors.danger else SuccessGreen
+    val tint = if (banner.isError) colors.bad else SuccessGreen
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.12f)).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(if (banner.isError) Icons.Rounded.ErrorOutline else Icons.Rounded.CheckCircle, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(banner.text, fontSize = 12.sp, color = if (banner.isError) colors.danger else colors.textSecondary)
+        Text(banner.text, fontSize = 12.sp, color = if (banner.isError) colors.bad else colors.ink2)
     }
 }
 

@@ -64,6 +64,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * What a card's long-press menu can do besides the task's own actions: move it within [column]
@@ -101,7 +102,7 @@ fun TaskCard(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
-                .background(colors.bgElevated.copy(alpha = 0.6f))
+                .background(colors.surface.copy(alpha = 0.6f))
                 .combinedClickable(onClick = onOpen, onLongClick = { if (actions.isNotEmpty() || moves != null) { menuMoves = moves; menu = true } })
                 .padding(horizontal = 12.dp, vertical = 10.dp)
                 .alpha(if (pending) 0.55f else 1f),
@@ -111,9 +112,9 @@ fun TaskCard(
                 task.agent?.let { AgentIcon(it, size = 16.dp) }
                 Text(
                     task.title,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = CodegType.Body,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -124,7 +125,7 @@ fun TaskCard(
             Text(
                 metaLine(task, folderName),
                 fontSize = 11.sp,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -216,7 +217,7 @@ private fun SwipeReveal(swipe: SwipeActions, task: WorkTask, onAction: (TaskActi
 @Composable
 private fun RevealButton(action: TaskAction, label: Int, modifier: Modifier, onClick: () -> Unit) {
     val colors = CodegTheme.colors
-    val tint = if (action == TaskAction.CANCEL || action == TaskAction.CANCEL_TASK) colors.danger else colors.accent
+    val tint = if (action == TaskAction.CANCEL || action == TaskAction.CANCEL_TASK) colors.bad else colors.accent
     Column(
         modifier.padding(horizontal = 4.dp).clip(RoundedCornerShape(14.dp)).background(tint.copy(alpha = 0.16f)).clickable(onClick = onClick).padding(6.dp),
         verticalArrangement = Arrangement.Center,
@@ -249,16 +250,16 @@ private fun ExtraLine(task: WorkTask, mergeRank: Int?) {
     val error = task.lastError?.lineSequence()?.firstOrNull()?.takeIf { task.status == WorkTaskStatus.Failed && it.isNotBlank() }
     val live = liveNote(task)
     val (text, color, italic) = when {
-        error != null -> Triple(error, colors.danger, false)
+        error != null -> Triple(error, colors.bad, false)
         task.isMergeQueued() -> Triple(
             mergeRank?.let { stringResource(R.string.board_badge_merge_queued_rank, it) } ?: stringResource(R.string.board_badge_merge_queued),
             Color(0xFFF5BD5C),
             false,
         )
-        live != null -> Triple(live, colors.textSecondary, true)
+        live != null -> Triple(live, colors.ink2, true)
         task.scheduledAt != null && task.status == WorkTaskStatus.Todo ->
             Triple(stringResource(R.string.board_badge_scheduled, formatInstant(task.scheduledAt)), colors.accent, false)
-        else -> preflightLine(task)?.let { (t, ok) -> Triple(t, if (ok == true) Color(0xFF85D18F) else if (ok == false) colors.danger else colors.textSecondary, false) }
+        else -> preflightLine(task)?.let { (t, ok) -> Triple(t, if (ok == true) Color(0xFF85D18F) else if (ok == false) colors.bad else colors.ink2, false) }
             ?: return
     }
     Text(
@@ -297,9 +298,9 @@ private fun Badges(task: WorkTask) {
             Text(
                 it,
                 fontSize = 10.sp,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 maxLines = 1,
-                modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(colors.textTertiary.copy(alpha = 0.12f)).padding(horizontal = 6.dp, vertical = 1.dp),
+                modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(colors.ink3.copy(alpha = 0.12f)).padding(horizontal = 6.dp, vertical = 1.dp),
             )
         }
     }

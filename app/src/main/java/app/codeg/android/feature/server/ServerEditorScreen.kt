@@ -29,6 +29,7 @@ import app.codeg.android.core.designsystem.component.CodegTextField
 import app.codeg.android.core.designsystem.component.PrimaryButton
 import app.codeg.android.core.designsystem.component.SecretField
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,12 +47,12 @@ fun ServerEditorScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_cancel), tint = colors.textSecondary)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_cancel), tint = colors.ink2)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
-                    titleContentColor = colors.textPrimary,
+                    titleContentColor = colors.ink,
                 ),
             )
         },
@@ -95,14 +96,14 @@ fun ServerEditorScreen(
             when (val test = viewModel.test) {
                 is TestState.Success -> Text(
                     stringResource(R.string.server_connection_ok, test.version),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = CodegType.Caption,
                     color = Color(0xFF85D18F),
                     fontFamily = FontFamily.Monospace,
                 )
                 is TestState.Failure -> Text(
                     stringResource(R.string.server_connection_failed, test.message),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
+                    style = CodegType.Caption,
+                    color = colors.bad,
                 )
                 else -> Unit
             }
@@ -120,8 +121,8 @@ fun ServerEditorScreen(
 private fun SectionHeader(text: String) {
     Text(
         text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        color = CodegTheme.colors.textTertiary,
+        style = CodegType.Micro,
+        color = CodegTheme.colors.ink3,
         modifier = Modifier.padding(start = 4.dp),
     )
 }

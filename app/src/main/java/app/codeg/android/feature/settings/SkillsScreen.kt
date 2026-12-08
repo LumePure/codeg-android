@@ -135,7 +135,7 @@ fun SkillsContent(viewModel: SkillsViewModel = hiltViewModel()) {
             FloatingActionButton(
                 onClick = onAdd,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
-                containerColor = if (canWrite) colors.accent else colors.textTertiary.copy(alpha = 0.3f),
+                containerColor = if (canWrite) colors.accent else colors.ink3.copy(alpha = 0.3f),
                 contentColor = colors.onAccent,
             ) { Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.skills_new_skill)) }
         }
@@ -184,12 +184,12 @@ private fun SkillDeleteDialogView(
         (dialog as? SkillDeleteDialog.Deleting)?.plan?.isLink == true
     AlertDialog(
         onDismissRequest = { if (dialog !is SkillDeleteDialog.Deleting) onDismiss() },
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
         title = {
             Text(
                 if (isLink) stringResource(R.string.skills_delete_title_link, target.skill.id, agentName)
                 else stringResource(R.string.skills_delete_title_agent, target.skill.id, agentName),
-                color = colors.textPrimary,
+                color = colors.ink,
             )
         },
         text = {
@@ -200,38 +200,38 @@ private fun SkillDeleteDialogView(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(18.dp))
-                        Text(stringResource(R.string.skills_delete_checking), fontSize = 14.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.skills_delete_checking), fontSize = 14.sp, color = colors.ink2)
                     }
                     is SkillDeleteDialog.Confirm -> {
                         val plan = dialog.plan
                         if (dialog.changed) {
                             Text(
                                 stringResource(if (dialog.changedElsewhere) R.string.skills_delete_changed_elsewhere else R.string.skills_delete_changed),
-                                fontSize = 13.sp, color = colors.danger,
+                                fontSize = 13.sp, color = colors.bad,
                             )
                         }
                         if (plan.isLink) {
-                            Text(stringResource(R.string.skills_delete_link_reach), fontSize = 14.sp, color = colors.textSecondary)
+                            Text(stringResource(R.string.skills_delete_link_reach), fontSize = 14.sp, color = colors.ink2)
                         } else {
-                            Text(stringResource(R.string.skills_delete_agent_reach), fontSize = 14.sp, color = colors.textSecondary)
-                            Text(plan.path, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary)
+                            Text(stringResource(R.string.skills_delete_agent_reach), fontSize = 14.sp, color = colors.ink2)
+                            Text(plan.path, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink3)
                         }
                         if (plan.sharedWith.isNotEmpty()) {
                             Text(
                                 stringResource(R.string.skills_delete_shared_reach, plan.sharedWith.joinToString(", ") { it.displayName }),
-                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.danger,
+                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.bad,
                             )
                         } else {
-                            Text(stringResource(R.string.skills_delete_only_this, agentName), fontSize = 14.sp, color = colors.textSecondary)
+                            Text(stringResource(R.string.skills_delete_only_this, agentName), fontSize = 14.sp, color = colors.ink2)
                         }
-                        Text(stringResource(R.string.skills_delete_undo), fontSize = 13.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.skills_delete_undo), fontSize = 13.sp, color = colors.ink3)
                     }
                     is SkillDeleteDialog.Failed -> {
                         val e = dialog.error
                         Text(
                             if (e is SkillChangedException) stringResource(R.string.skills_delete_changed_elsewhere)
                             else e.userMessage(context),
-                            fontSize = 14.sp, color = colors.danger,
+                            fontSize = 14.sp, color = colors.bad,
                         )
                     }
                 }
@@ -239,7 +239,7 @@ private fun SkillDeleteDialogView(
         },
         confirmButton = {
             if (dialog is SkillDeleteDialog.Confirm) {
-                TextButton(onClick = { onConfirm(dialog) }) { Text(stringResource(R.string.common_delete), color = colors.danger) }
+                TextButton(onClick = { onConfirm(dialog) }) { Text(stringResource(R.string.common_delete), color = colors.bad) }
             }
         },
         dismissButton = {
@@ -247,7 +247,7 @@ private fun SkillDeleteDialogView(
                 TextButton(onClick = onDismiss) {
                     Text(
                         stringResource(if (dialog is SkillDeleteDialog.Failed) R.string.skills_close else R.string.common_cancel),
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                     )
                 }
             }
@@ -271,14 +271,14 @@ private fun AgentFilterBar(agents: List<AgentType>, selected: AgentType?, onSele
                 label = { Text(agent.shortName, fontWeight = FontWeight.Medium) },
                 leadingIcon = { AgentIcon(agent, size = 18.dp) },
                 colors = FilterChipDefaults.filterChipColors(
-                    labelColor = colors.textSecondary,
+                    labelColor = colors.ink2,
                     selectedContainerColor = colors.accent.copy(alpha = 0.18f),
                     selectedLabelColor = colors.accent,
                 ),
                 border = FilterChipDefaults.filterChipBorder(
                     enabled = true,
                     selected = on,
-                    borderColor = colors.surfaceStroke,
+                    borderColor = colors.edge,
                     selectedBorderColor = Color.Transparent,
                 ),
             )
@@ -330,8 +330,8 @@ private fun SkillsArea(
             writesNote?.let { note ->
                 item("writes") {
                     Text(
-                        note, fontSize = 12.sp, color = colors.textTertiary,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.textPrimary.copy(alpha = 0.05f)).padding(horizontal = 12.dp, vertical = 10.dp),
+                        note, fontSize = 12.sp, color = colors.ink3,
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.ink.copy(alpha = 0.05f)).padding(horizontal = 12.dp, vertical = 10.dp),
                     )
                 }
             }
@@ -339,7 +339,7 @@ private fun SkillsArea(
                 item("h-$scope") {
                     Text(
                         "${scope.uppercase()} · ${rows.size}",
-                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary,
+                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3,
                         modifier = Modifier.padding(start = 4.dp, top = 6.dp),
                     )
                 }
@@ -357,32 +357,32 @@ private fun SkillRow(skill: AgentSkillItem, canDelete: Boolean, onClick: () -> U
     val colors = CodegTheme.colors
     val isDir = skill.layout == "skill_directory"
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))
             .combinedClickable(onClick = onClick, onLongClick = { if (canDelete && skill.deletable) onDelete() }).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Icon(if (isDir) Icons.Rounded.Folder else Icons.Rounded.Description, null, tint = colors.accent, modifier = Modifier.size(15.dp))
-            Text(skill.name.ifEmpty { skill.id }, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            Text(skill.name.ifEmpty { skill.id }, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             skillOwnerLabel(skill)?.let { label ->
                 Text(
-                    label, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = colors.textTertiary, maxLines = 1,
-                    modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                    label, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = colors.ink3, maxLines = 1,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 2.dp),
                 )
             }
             if (!skill.editable) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 2.dp)) {
-                    Icon(Icons.Rounded.Lock, null, tint = colors.textTertiary, modifier = Modifier.size(9.dp))
-                    Text(stringResource(R.string.skills_read_only), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = colors.textTertiary)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                    Icon(Icons.Rounded.Lock, null, tint = colors.ink3, modifier = Modifier.size(9.dp))
+                    Text(stringResource(R.string.skills_read_only), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = colors.ink3)
                 }
             }
             Spacer(Modifier.weight(1f))
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.ink3, modifier = Modifier.size(16.dp))
         }
         skill.description?.takeIf { it.isNotEmpty() }?.let {
-            Text(it, fontSize = 13.sp, color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(it, fontSize = 13.sp, color = colors.ink2, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Text(skill.path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(skill.path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -407,12 +407,12 @@ private fun skillOwnerLabel(skill: AgentSkillItem): String? {
 private fun RefreshErrorBanner(message: String, onRetry: () -> Unit, onDismiss: () -> Unit) {
     val colors = CodegTheme.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(message, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(message, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(stringResource(R.string.common_retry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, modifier = Modifier.clickable { onRetry() })
-        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp).clickable { onDismiss() })
+        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp).clickable { onDismiss() })
     }
 }
 
@@ -460,7 +460,7 @@ private fun SkillEditorDialog(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.skills_close), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.skills_close), tint = colors.ink) }
                 },
                 actions = {
                     if (!isReadOnly) {
@@ -475,43 +475,43 @@ private fun SkillEditorDialog(
                                 }
                             },
                         ) {
-                            Text(stringResource(R.string.common_save), fontWeight = FontWeight.SemiBold, color = if (canSave) colors.accent else colors.textTertiary)
+                            Text(stringResource(R.string.common_save), fontWeight = FontWeight.SemiBold, color = if (canSave) colors.accent else colors.ink3)
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val scopeWord = if (skillScope == "global") stringResource(R.string.skills_scope_global) else stringResource(R.string.skills_scope_project)
                 Text(
                     if (existing != null) stringResource(R.string.skills_scope_for_agent, scopeWord, agent.displayName) else stringResource(R.string.skills_new_global_for_agent, agent.displayName),
-                    fontSize = 12.sp, color = colors.textTertiary, modifier = Modifier.padding(top = 4.dp),
+                    fontSize = 12.sp, color = colors.ink3, modifier = Modifier.padding(top = 4.dp),
                 )
                 if (existing == null) {
                     CodegTextField(skillId, { skillId = it }, label = stringResource(R.string.skills_skill_id), placeholder = stringResource(R.string.skills_skill_id_placeholder), mono = true)
                     // A taken id is said right under the field; the editor stays open.
-                    error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                    error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
                 } else {
-                    Text("ID: ${skillId}", fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary)
+                    Text("ID: ${skillId}", fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.ink2)
                 }
                 when {
                     loadingContent -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(18.dp))
-                        Text(stringResource(R.string.common_loading), fontSize = 13.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.common_loading), fontSize = 13.sp, color = colors.ink2)
                     }
                     isReadOnly -> {
-                        Text(stringResource(R.string.skills_content), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
-                        if (content.isBlank()) Text(stringResource(R.string.skills_no_content), fontSize = 13.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.skills_content), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
+                        if (content.isBlank()) Text(stringResource(R.string.skills_no_content), fontSize = 13.sp, color = colors.ink3)
                         else MarkdownContent(content)
                     }
                     else -> CodegTextField(content, { content = it }, label = stringResource(R.string.skills_content_markdown), mono = true, singleLine = false)
                 }
-                if (existing != null) error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                if (existing != null) error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
                 if (existing != null && existing.managedInCodeg) {
-                    Text(stringResource(R.string.skills_managed_in_codeg), fontSize = 12.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.skills_managed_in_codeg), fontSize = 12.sp, color = colors.ink3)
                 }
                 existing?.linkTarget?.takeIf { existing.owner == SkillOwner.LINKED_ELSEWHERE }?.let {
-                    Text("→ $it", fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary)
+                    Text("→ $it", fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink3)
                 }
                 Spacer(Modifier.height(24.dp))
             }

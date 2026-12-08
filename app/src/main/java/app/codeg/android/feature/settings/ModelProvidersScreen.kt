@@ -113,15 +113,15 @@ fun ModelProvidersContent(viewModel: ModelProvidersViewModel = hiltViewModel()) 
                         val isError = ui.error != null
                         Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                                .background((if (isError) colors.danger else colors.accent).copy(alpha = 0.12f))
+                                .background((if (isError) colors.bad else colors.accent).copy(alpha = 0.12f))
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(message, fontSize = 12.sp, color = if (isError) colors.danger else colors.textSecondary, modifier = Modifier.weight(1f))
+                            Text(message, fontSize = 12.sp, color = if (isError) colors.bad else colors.ink2, modifier = Modifier.weight(1f))
                             if (isError) {
                                 Text(stringResource(R.string.common_retry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, modifier = Modifier.clickable { viewModel.load() })
                             }
-                            Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.padding(start = 2.dp).clickable { viewModel.dismissNotice() })
+                            Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.padding(start = 2.dp).clickable { viewModel.dismissNotice() })
                         }
                     }
                 }
@@ -149,7 +149,7 @@ fun ModelProvidersContent(viewModel: ModelProvidersViewModel = hiltViewModel()) 
                     val group = v1.filter { it.legacyAgentType == agent }
                     if (group.isNotEmpty()) {
                         item("h-${agent.wire}") {
-                            Text(agent.displayName, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 8.dp, top = 8.dp))
+                            Text(agent.displayName, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 8.dp, top = 8.dp))
                         }
                         items(group, key = { "v1-${it.id}" }) { p -> ProviderRow(p, pending = p.id in ui.deleting, onEdit = { viewModel.openEditor(generation, p) }, onDelete = { requestDelete(p) }) }
                     }
@@ -173,11 +173,11 @@ fun ModelProvidersContent(viewModel: ModelProvidersViewModel = hiltViewModel()) 
             text = { Text(stringResource(R.string.providers_delete_confirm_message, target.name)) },
             confirmButton = {
                 TextButton(onClick = { confirmDelete = null; viewModel.delete(generation, target) }) {
-                    Text(stringResource(R.string.common_delete), color = colors.danger)
+                    Text(stringResource(R.string.common_delete), color = colors.bad)
                 }
             },
             dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.common_cancel)) } },
-            containerColor = colors.bgElevated,
+            containerColor = colors.surface,
         )
     }
 
@@ -219,20 +219,20 @@ private fun ProviderRow(p: ProviderView, pending: Boolean, onEdit: () -> Unit, o
     Box {
         Column(
             // A row whose delete is in flight stays listed, dimmed and inert.
-            Modifier.fillMaxWidth().alpha(if (pending) 0.45f else 1f).clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f))
+            Modifier.fillMaxWidth().alpha(if (pending) 0.45f else 1f).clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f))
                 .combinedClickable(enabled = !pending, onClick = onEdit, onLongClick = { menu = true }).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(p.name, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(p.name, fontSize = 15.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 // The template it was made from, when that says more than its name.
                 ProviderPresets.find(p.presetId)?.let { presetLabel(it) }?.takeIf { it != p.name }?.let {
-                    Text(it, fontSize = 12.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, fontSize = 12.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             when (p.schema) {
                 ProviderSchema.V1 -> p.legacyApiUrl?.let {
-                    Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 ProviderSchema.V2 -> for (e in p.endpoints) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -240,18 +240,18 @@ private fun ProviderRow(p: ProviderView, pending: Boolean, onEdit: () -> Unit, o
                             providerProtocolLabel(e.protocol), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, maxLines = 1,
                             modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.accent.copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 1.dp),
                         )
-                        Text(e.baseUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(e.baseUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
-            if (p.apiKeyMasked.isNotEmpty()) Text(p.apiKeyMasked, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary)
+            if (p.apiKeyMasked.isNotEmpty()) Text(p.apiKeyMasked, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3)
             // "Used by" and the agents bound to it (V2's `bound_agents`).
             val bound = p.boundAgents.map { it.agentType }.distinct()
             if (bound.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                    Text(stringResource(R.string.providers_used_by), fontSize = 11.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.providers_used_by), fontSize = 11.sp, color = colors.ink3)
                     for (agent in bound) AgentIcon(agent, size = 14.dp)
-                    Text(bound.joinToString(", ") { it.displayName }, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(bound.joinToString(", ") { it.displayName }, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -342,20 +342,20 @@ private fun ProviderEditorV1(
                         }
                     },
                 ) { Text(stringResource(if (fetching) R.string.providers_fetching_models else R.string.providers_fetch_models), color = colors.accent) }
-                fetchNote?.let { Text(it, fontSize = 11.sp, color = colors.textTertiary) }
+                fetchNote?.let { Text(it, fontSize = 11.sp, color = colors.ink3) }
                 // One model, picked: V1 keeps a single model value (Claude's as its main slot).
                 // A structured Codex model list stays the desktop's (U2): shown, not picked into.
                 val structured = ProviderForms.legacyModelIsStructured(agent, model)
                 if (structured && fetched.isNotEmpty()) {
-                    Text(stringResource(R.string.agents_codex_models_desktop_only), fontSize = 11.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.agents_codex_models_desktop_only), fontSize = 11.sp, color = colors.ink3)
                 }
                 if (!structured) fetched.filter { it.id.isNotBlank() }.forEach { m ->
                     Text(
-                        m.id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        m.id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().clickable { model = ProviderForms.legacyModelPicking(agent, model, m.id) }.padding(vertical = 6.dp),
                     )
                 }
-                error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
             }
         },
         confirmButton = {
@@ -365,7 +365,7 @@ private fun ProviderEditorV1(
             ) { Text(stringResource(R.string.common_save)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
     )
 }
 
@@ -458,8 +458,8 @@ private fun ProviderEditorV2(
                 CodegTextField(name, { name = it }, label = stringResource(R.string.server_name))
                 SecretField(key, { key = it }, label = if (existing == null) stringResource(R.string.providers_api_key) else stringResource(R.string.providers_api_key_keep))
 
-                Text(stringResource(R.string.providers_endpoints), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
-                Text(stringResource(R.string.providers_endpoints_hint), fontSize = 11.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.providers_endpoints), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
+                Text(stringResource(R.string.providers_endpoints_hint), fontSize = 11.sp, color = colors.ink3)
                 endpoints.forEachIndexed { index, endpoint ->
                     EndpointRow(
                         endpoint = endpoint,
@@ -477,7 +477,7 @@ private fun ProviderEditorV2(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.providers_models), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.providers_models), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2, modifier = Modifier.weight(1f))
                     TextButton(
                         enabled = !fetching,
                         onClick = {
@@ -508,13 +508,13 @@ private fun ProviderEditorV2(
                         },
                     ) { Text(stringResource(if (fetching) R.string.providers_fetching_models else R.string.providers_fetch_models), color = colors.accent) }
                 }
-                Text(stringResource(R.string.providers_models_hint), fontSize = 11.sp, color = colors.textTertiary)
-                fetchNote?.let { Text(it, fontSize = 11.sp, color = colors.textTertiary) }
+                Text(stringResource(R.string.providers_models_hint), fontSize = 11.sp, color = colors.ink3)
+                fetchNote?.let { Text(it, fontSize = 11.sp, color = colors.ink3) }
                 models.forEachIndexed { index, id ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.textPrimary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.ink, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         IconButton(onClick = { models.removeAt(index) }) {
-                            Icon(Icons.Rounded.Close, stringResource(R.string.providers_remove_model), tint = colors.textTertiary)
+                            Icon(Icons.Rounded.Close, stringResource(R.string.providers_remove_model), tint = colors.ink3)
                         }
                     }
                 }
@@ -532,7 +532,7 @@ private fun ProviderEditorV2(
                 // The fetched list, to pick from: ticked = in the provider's models.
                 val offered = fetched.filter { it.id.isNotBlank() }
                 if (offered.isNotEmpty()) {
-                    Text(stringResource(R.string.providers_choose_models), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                    Text(stringResource(R.string.providers_choose_models), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                     offered.forEach { m ->
                         val ticked = m.id in models
                         Row(
@@ -541,15 +541,15 @@ private fun ProviderEditorV2(
                         ) {
                             Checkbox(checked = ticked, onCheckedChange = { on -> if (on) models.add(m.id) else models.remove(m.id) })
                             Column(Modifier.weight(1f)) {
-                                Text(m.id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(m.id, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 m.displayName?.takeIf { it.isNotBlank() && it != m.id }?.let {
-                                    Text(it, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(it, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
                     }
                 }
-                error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
             }
         },
         confirmButton = {
@@ -566,7 +566,7 @@ private fun ProviderEditorV2(
             ) { Text(stringResource(R.string.common_save)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
     )
 }
 
@@ -582,7 +582,7 @@ private fun EndpointRow(
     var menu by remember { mutableStateOf(false) }
     val known = endpoint.protocol !is ProviderProtocol.Unknown
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.textPrimary.copy(alpha = 0.04f)).padding(8.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.ink.copy(alpha = 0.04f)).padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -605,10 +605,10 @@ private fun EndpointRow(
                 }
             } else {
                 // A format this build does not know: kept as it is, not edited here.
-                Text(providerProtocolLabel(endpoint.protocol), fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.textSecondary, modifier = Modifier.weight(1f))
+                Text(providerProtocolLabel(endpoint.protocol), fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = colors.ink2, modifier = Modifier.weight(1f))
             }
             IconButton(onClick = onRemove) {
-                Icon(Icons.Rounded.Close, stringResource(R.string.providers_remove_endpoint), tint = colors.textTertiary)
+                Icon(Icons.Rounded.Close, stringResource(R.string.providers_remove_endpoint), tint = colors.ink3)
             }
         }
         if (known) {
@@ -617,10 +617,10 @@ private fun EndpointRow(
             Text(
                 if (agents.isEmpty()) stringResource(R.string.providers_usable_by_none)
                 else stringResource(R.string.providers_usable_by, agents.joinToString(", ") { it.displayName }),
-                fontSize = 11.sp, color = colors.textTertiary,
+                fontSize = 11.sp, color = colors.ink3,
             )
         } else {
-            Text(endpoint.baseUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary)
+            Text(endpoint.baseUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3)
         }
     }
 }

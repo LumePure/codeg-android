@@ -37,8 +37,8 @@ enum class TagChipSize(val textSp: Int, val maxWidth: Dp, val hPad: Dp, val vPad
 fun TagChip(name: String, color: String, modifier: Modifier = Modifier, size: TagChipSize = TagChipSize.REGULAR, branch: Boolean = false) {
     val colors = CodegTheme.colors
     val swatch = remember(color, colors.isDark) { TagSwatch.of(color, colors.isDark) }
-    val bg = swatch?.let { Color(it.background) } ?: colors.surfaceStroke
-    val fg = swatch?.let { Color(it.foreground) } ?: colors.textSecondary
+    val bg = swatch?.let { Color(it.background) } ?: colors.edge
+    val fg = swatch?.let { Color(it.foreground) } ?: colors.ink2
     val border = swatch?.let { Color(it.border) } ?: Color.Transparent
     val shape = RoundedCornerShape(50)
     Row(
@@ -75,10 +75,10 @@ fun MoreTagsChip(count: Int, size: TagChipSize = TagChipSize.ROW) {
         fontSize = size.textSp.sp,
         lineHeight = (size.textSp + 4).sp,
         fontWeight = FontWeight.Medium,
-        color = colors.textSecondary,
+        color = colors.ink2,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(colors.surfaceStroke)
+            .background(colors.edge)
             .padding(horizontal = size.hPad, vertical = size.vPad),
     )
 }

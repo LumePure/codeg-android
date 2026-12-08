@@ -311,12 +311,12 @@ object ToolFieldLabel {
 fun ToolFieldInline(label: String, value: String) {
     val colors = CodegTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
+        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
         Text(
             value,
             fontFamily = FontFamily.Monospace,
             fontSize = 11.5.sp,
-            color = colors.textSecondary,
+            color = colors.ink2,
             modifier = Modifier.weight(1f),
         )
     }
@@ -327,7 +327,7 @@ fun ToolFieldInline(label: String, value: String) {
 fun ToolFieldBlock(label: String, content: @Composable () -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
+        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
         content()
     }
 }
@@ -340,12 +340,12 @@ fun PlainTextBlock(text: String) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.codeSurface)
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp))
+            .background(colors.fill)
+            .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp))
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
-        Text(text, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.textSecondary)
+        Text(text, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.ink2)
     }
 }
 
@@ -414,18 +414,18 @@ fun FileBodyView(file: ReadOutputFormat.File, collapsedLineLimit: Int = 60) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.codeSurface)
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp)),
+            .background(colors.fill)
+            .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("FILE", fontFamily = FontFamily.Monospace, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
+            Text("FILE", fontFamily = FontFamily.Monospace, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
             Row(Modifier.weight(1f)) {}
             CopyButton(content)
         }
-        HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+        HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
         Column(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
             shown.forEachIndexed { idx, line ->
                 Row(Modifier.padding(vertical = 1.dp)) {
@@ -433,7 +433,7 @@ fun FileBodyView(file: ReadOutputFormat.File, collapsedLineLimit: Int = 60) {
                         (file.startLine + idx).toString(),
                         fontFamily = FontFamily.Monospace,
                         fontSize = 12.sp,
-                        color = colors.textTertiary.copy(alpha = 0.7f),
+                        color = colors.ink3.copy(alpha = 0.7f),
                         textAlign = TextAlign.End,
                         modifier = Modifier.width(gutterWidth).padding(end = 8.dp),
                     )
@@ -441,7 +441,7 @@ fun FileBodyView(file: ReadOutputFormat.File, collapsedLineLimit: Int = 60) {
                         line.ifEmpty { " " },
                         fontFamily = FontFamily.Monospace,
                         fontSize = 12.5.sp,
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                         modifier = Modifier.padding(end = 12.dp),
                     )
                 }
@@ -470,24 +470,24 @@ fun ToolErrorOutput(output: String) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.danger.copy(alpha = 0.08f))
-            .border(0.5.dp, colors.danger.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+            .background(colors.bad.copy(alpha = 0.08f))
+            .border(0.5.dp, colors.bad.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Icon(Icons.Rounded.ErrorOutline, null, tint = colors.danger, modifier = Modifier.size(13.dp))
-            Text(stringResource(R.string.tool_error_output), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.danger)
+            Icon(Icons.Rounded.ErrorOutline, null, tint = colors.bad, modifier = Modifier.size(13.dp))
+            Text(stringResource(R.string.tool_error_output), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.bad)
         }
         if (fields != null) {
             fields.forEach { (key, value) ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(key.uppercase(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.danger.copy(alpha = 0.7f))
-                    Text(value, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.danger.copy(alpha = 0.92f))
+                    Text(key.uppercase(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.bad.copy(alpha = 0.7f))
+                    Text(value, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.bad.copy(alpha = 0.92f))
                 }
             }
         } else {
-            Text(output, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.danger.copy(alpha = 0.92f))
+            Text(output, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.bad.copy(alpha = 0.92f))
         }
     }
 }

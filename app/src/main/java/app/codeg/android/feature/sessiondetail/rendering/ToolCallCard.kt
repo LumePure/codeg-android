@@ -112,8 +112,8 @@ private fun PlainToolCallCard(vm: ToolCallVM, modifier: Modifier, nested: Boolea
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (nested) Color.Transparent else colors.bgElevated.copy(alpha = 0.5f))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(if (nested) Color.Transparent else colors.surface.copy(alpha = 0.5f))
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         Row(
             Modifier
@@ -128,7 +128,7 @@ private fun PlainToolCallCard(vm: ToolCallVM, modifier: Modifier, nested: Boolea
                 text = vm.displayTitle,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
-                color = colors.textPrimary,
+                color = colors.ink,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
@@ -136,18 +136,18 @@ private fun PlainToolCallCard(vm: ToolCallVM, modifier: Modifier, nested: Boolea
                 val adds = files.sumOf { it.additions }
                 val dels = files.sumOf { it.deletions }
                 if (adds > 0) Text("+$adds", color = SuccessGreen, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                if (dels > 0) Text("−$dels", color = colors.danger, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                if (dels > 0) Text("−$dels", color = colors.bad, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             if (live.showsApproval) live.approval?.let { ApprovalChip(it) }
             when {
                 live.awaiting -> Text(stringResource(R.string.activity_needs_you), color = ToolWarning, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                live.declined -> Text(stringResource(R.string.activity_declined), color = colors.danger, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                live.declined -> Text(stringResource(R.string.activity_declined), color = colors.bad, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
             if (hasBody) {
                 Icon(
                     if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                     contentDescription = null,
-                    tint = colors.textTertiary,
+                    tint = colors.ink3,
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -282,22 +282,22 @@ private fun PlanDocumentBody(markdown: String, id: String) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp)),
+            .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(Icons.Rounded.Checklist, null, tint = colors.textTertiary, modifier = Modifier.size(13.dp))
+            Icon(Icons.Rounded.Checklist, null, tint = colors.ink3, modifier = Modifier.size(13.dp))
             Text(
                 stringResource(R.string.plan_document_title),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textTertiary,
+                color = colors.ink3,
             )
         }
-        HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+        HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -305,7 +305,7 @@ private fun PlanDocumentBody(markdown: String, id: String) {
             for (block in blocks) SingleBlockView(block)
         }
         if (isLong) {
-            HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+            HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -320,12 +320,12 @@ private fun PlanDocumentBody(markdown: String, id: String) {
                     ),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                 )
                 Icon(
                     if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                     contentDescription = null,
-                    tint = colors.textTertiary,
+                    tint = colors.ink3,
                     modifier = Modifier.size(15.dp),
                 )
             }
@@ -411,14 +411,14 @@ private fun TodoInputBody(input: String) {
                     tint = when (status) {
                         "completed" -> SuccessGreen
                         "in_progress" -> colors.accent
-                        else -> colors.textTertiary
+                        else -> colors.ink3
                     },
                     modifier = Modifier.size(14.dp),
                 )
                 Text(
                     text,
                     fontSize = 12.sp,
-                    color = if (status == "completed") colors.textTertiary else colors.textSecondary,
+                    color = if (status == "completed") colors.ink3 else colors.ink2,
                     textDecoration = if (status == "completed") TextDecoration.LineThrough else null,
                 )
             }
@@ -500,14 +500,14 @@ private fun BackgroundLaunchBody(lifecycle: BackgroundTask.Lifecycle?) {
             label,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
-            color = if (status != null && status != "completed") colors.danger else colors.textSecondary,
+            color = if (status != null && status != "completed") colors.bad else colors.ink2,
         )
-        lifecycle?.summary?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 13.sp, color = colors.textPrimary) }
+        lifecycle?.summary?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 13.sp, color = colors.ink) }
         val result = lifecycle?.result?.takeIf { it.isNotBlank() }
         when {
             result != null -> MarkdownContent(result)
             status != null -> Unit
-            lifecycle != null -> Text(stringResource(R.string.background_card_result_pending), fontSize = 12.sp, color = colors.textTertiary)
+            lifecycle != null -> Text(stringResource(R.string.background_card_result_pending), fontSize = 12.sp, color = colors.ink3)
         }
     }
 }
@@ -534,7 +534,7 @@ private fun SearchOutputSection(vm: ToolCallVM, out: String) {
         Text(
             stringResource(R.string.search_results_none),
             fontSize = 12.sp,
-            color = CodegTheme.colors.textTertiary,
+            color = CodegTheme.colors.ink3,
         )
         return
     }
@@ -566,8 +566,8 @@ private fun ToolStateIcon(vm: ToolCallVM, awaiting: Boolean = false) {
     when (vm.state) {
         ToolCallState.RUNNING, ToolCallState.INPUT_STREAMING ->
             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.accent)
-        ToolCallState.DONE -> Icon(bucketIcon(vm.bucket), null, tint = colors.textSecondary, modifier = Modifier.size(15.dp))
-        ToolCallState.ERROR -> Icon(Icons.Rounded.ErrorOutline, null, tint = colors.danger, modifier = Modifier.size(15.dp))
+        ToolCallState.DONE -> Icon(bucketIcon(vm.bucket), null, tint = colors.ink2, modifier = Modifier.size(15.dp))
+        ToolCallState.ERROR -> Icon(Icons.Rounded.ErrorOutline, null, tint = colors.bad, modifier = Modifier.size(15.dp))
     }
 }
 
@@ -615,8 +615,8 @@ private fun PlainToolGroupCard(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.bgElevated.copy(alpha = 0.5f))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(colors.surface.copy(alpha = 0.5f))
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         Row(
             Modifier
@@ -631,7 +631,7 @@ private fun PlainToolGroupCard(
                 text = groupSummary(LocalContext.current, items),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textPrimary,
+                color = colors.ink,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
@@ -640,12 +640,12 @@ private fun PlainToolGroupCard(
             } else if (streaming) {
                 LivePulse(dotSize = 7.dp)
             } else if (errorCount > 0) {
-                Text(stringResource(R.string.toolcall_failed_count, errorCount), color = colors.danger, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.toolcall_failed_count, errorCount), color = colors.bad, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             Icon(
                 if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = colors.textTertiary,
+                tint = colors.ink3,
                 modifier = Modifier.size(18.dp),
             )
         }

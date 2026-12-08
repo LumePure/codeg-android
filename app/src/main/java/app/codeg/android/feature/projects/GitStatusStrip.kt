@@ -48,19 +48,19 @@ internal fun GitStatusStrip(
     val colors = CodegTheme.colors
     when {
         busy -> Row(
-            modifier.fillMaxWidth().clip(RoundedCornerShape(CodegTheme.dimens.radiusMd)).background(colors.bgElevated.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 11.dp),
+            modifier.fillMaxWidth().clip(RoundedCornerShape(CodegTheme.dimens.radiusMd)).background(colors.surface.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             CircularProgressIndicator(Modifier.size(16.dp), color = colors.accent, strokeWidth = 2.dp)
-            Text(busyTitle ?: stringResource(R.string.git_working), fontSize = 12.sp, color = colors.textSecondary)
+            Text(busyTitle ?: stringResource(R.string.git_working), fontSize = 12.sp, color = colors.ink2)
         }
 
         banner != null -> {
             val tint = when (banner.kind) {
                 GitBannerKind.SUCCESS -> SuccessGreen
                 GitBannerKind.WARNING -> WarnAmber
-                GitBannerKind.ERROR -> colors.danger
+                GitBannerKind.ERROR -> colors.bad
             }
             val icon = when (banner.kind) {
                 GitBannerKind.SUCCESS -> Icons.Rounded.CheckCircle
@@ -73,9 +73,9 @@ internal fun GitStatusStrip(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-                Text(banner.message, fontSize = 12.sp, color = colors.textSecondary, modifier = Modifier.weight(1f), maxLines = 3)
+                Text(banner.message, fontSize = 12.sp, color = colors.ink2, modifier = Modifier.weight(1f), maxLines = 3)
                 IconButton(onClick = onDismissBanner, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.git_dismiss), tint = colors.textTertiary, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.git_dismiss), tint = colors.ink3, modifier = Modifier.size(15.dp))
                 }
             }
         }

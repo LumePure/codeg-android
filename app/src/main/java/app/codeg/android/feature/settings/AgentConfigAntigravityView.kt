@@ -157,7 +157,7 @@ private fun AntigravityPanelView(vm: AgentsViewModel) {
                 if (form.values.permissionMode == AntigravityPermissionMode.TURBO) R.string.agents_agy_permission_turbo_hint
                 else R.string.agents_agy_permission_default_hint,
             ),
-            color = if (form.values.permissionMode == AntigravityPermissionMode.TURBO) CursorActionableAmber else colors.textTertiary,
+            color = if (form.values.permissionMode == AntigravityPermissionMode.TURBO) CursorActionableAmber else colors.ink3,
         )
         ToggleRow(stringResource(R.string.agents_agy_sandbox), form.values.sandbox, enabled = !busy) { on ->
             vm.antigravity.editValues { it.copy(sandbox = on) }
@@ -192,7 +192,7 @@ private fun AntigravityPanelView(vm: AgentsViewModel) {
 @Composable
 private fun ColumnScope.AntigravityProviderFields(st: AgyPanelState, vm: AgentsViewModel) {
     val colors = CodegTheme.colors
-    st.providersError?.let { NoteText(stringResource(R.string.providers_load_failed, it.displayMessage()), color = colors.danger) }
+    st.providersError?.let { NoteText(stringResource(R.string.providers_load_failed, it.displayMessage()), color = colors.bad) }
     if (st.providers.isEmpty()) {
         NoteText(stringResource(R.string.agents_provider_none_v2))
         return
@@ -249,7 +249,7 @@ private fun AntigravitySignInCard(st: AgyPanelState, signIn: AgySignInState, vm:
     val colors = CodegTheme.colors
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.agents_agy_login_title), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+        Text(stringResource(R.string.agents_agy_login_title), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.ink)
         NoteText(stringResource(R.string.agents_agy_login_description))
         val pending = signIn.pending
         if (pending != null) {
@@ -264,14 +264,14 @@ private fun AntigravitySignInCard(st: AgyPanelState, signIn: AgySignInState, vm:
             NoteText(stringResource(R.string.agents_agy_login_step1))
             SelectionContainer {
                 Text(
-                    pending.authUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary, maxLines = 4,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.bgElevated).padding(8.dp),
+                    pending.authUrl, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2, maxLines = 4,
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.surface).padding(8.dp),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 TonalAction(stringResource(R.string.agents_agy_login_open_link)) { runCatching { uriHandler.openUri(pending.authUrl) } }
                 CopyButton(pending.authUrl)
-                Text(stringResource(R.string.agents_agy_login_copy_link), fontSize = 12.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.agents_agy_login_copy_link), fontSize = 12.sp, color = colors.ink3)
             }
             NoteText(stringResource(R.string.agents_agy_login_step2, pending.redirectUri))
             CodegTextField(code, { code = it }, stringResource(R.string.agents_agy_login_paste_hint), keyboardType = KeyboardType.Uri, mono = true)
@@ -279,7 +279,7 @@ private fun AntigravitySignInCard(st: AgyPanelState, signIn: AgySignInState, vm:
             NoteText(stringResource(R.string.agents_agy_login_expires, remaining.toInt()))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = vm.antigravitySignIn::cancel, enabled = !signIn.finishing) {
-                    Text(stringResource(R.string.common_cancel), color = colors.textSecondary)
+                    Text(stringResource(R.string.common_cancel), color = colors.ink2)
                 }
                 Box(Modifier.weight(1f)) {
                     PrimaryButton(
@@ -302,7 +302,7 @@ private fun AntigravitySignInCard(st: AgyPanelState, signIn: AgySignInState, vm:
             )
         }
         if (signIn.expired) NoteText(stringResource(R.string.agents_agy_login_expired), color = CursorActionableAmber)
-        signIn.startError?.let { NoteText(stringResource(R.string.agents_agy_login_start_failed, it.displayMessage()), color = colors.danger) }
+        signIn.startError?.let { NoteText(stringResource(R.string.agents_agy_login_start_failed, it.displayMessage()), color = colors.bad) }
         signIn.outcome?.let { outcome ->
             if (outcome.signedIn) {
                 NoteText(stringResource(R.string.agents_agy_login_signed_in), color = SuccessGreen)
@@ -319,29 +319,29 @@ private fun AntigravitySignOutCard(signIn: AgySignInState, vm: AgentsViewModel, 
     val colors = CodegTheme.colors
     var confirming by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.agents_agy_sign_out_title), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+        Text(stringResource(R.string.agents_agy_sign_out_title), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.ink)
         NoteText(stringResource(R.string.agents_agy_sign_out_desc))
         TonalAction(stringResource(R.string.agents_agy_sign_out)) { if (!signIn.signingOut && !paused) confirming = true }
         if (signIn.signingOut) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.accent)
         when (signIn.signedOut) {
             true -> NoteText(stringResource(R.string.agents_agy_signed_out), color = SuccessGreen)
-            false -> NoteText(stringResource(R.string.agents_agy_sign_out_failed, signIn.signOutError?.displayMessage().orEmpty()), color = colors.danger)
+            false -> NoteText(stringResource(R.string.agents_agy_sign_out_failed, signIn.signOutError?.displayMessage().orEmpty()), color = colors.bad)
             null -> Unit
         }
     }
     if (confirming) {
         AlertDialog(
             onDismissRequest = { confirming = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.agents_agy_sign_out_confirm_title), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.agents_agy_sign_out_confirm), color = colors.textSecondary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.agents_agy_sign_out_confirm_title), color = colors.ink) },
+            text = { Text(stringResource(R.string.agents_agy_sign_out_confirm), color = colors.ink2) },
             confirmButton = {
                 TextButton(onClick = { confirming = false; vm.antigravitySignIn.signOut() }) {
-                    Text(stringResource(R.string.agents_agy_sign_out), color = colors.danger)
+                    Text(stringResource(R.string.agents_agy_sign_out), color = colors.bad)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+                TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
             },
         )
     }
@@ -354,7 +354,7 @@ private fun ColumnScope.AntigravityLevelsEditor(st: AgyPanelState, vm: AgentsVie
     val colors = CodegTheme.colors
     val rows = st.levelRows.rows
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.agents_agy_levels_models), fontSize = 13.sp, color = colors.textSecondary, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.agents_agy_levels_models), fontSize = 13.sp, color = colors.ink2, modifier = Modifier.weight(1f))
         if (st.protocol?.modelsProtocol != null) {
             if (st.fetchingModels) {
                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.accent)
@@ -365,17 +365,17 @@ private fun ColumnScope.AntigravityLevelsEditor(st: AgyPanelState, vm: AgentsVie
             }
         }
     }
-    st.fetchError?.let { NoteText(stringResource(R.string.agents_agy_levels_fetch_failed, it.displayMessage()), color = colors.danger) }
+    st.fetchError?.let { NoteText(stringResource(R.string.agents_agy_levels_fetch_failed, it.displayMessage()), color = colors.bad) }
     if (rows.isEmpty()) NoteText(stringResource(R.string.agents_agy_levels_empty))
     for (row in rows) {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bgElevated).padding(10.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(row.id, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                Text(row.id, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink, modifier = Modifier.weight(1f))
                 IconButton(onClick = { vm.antigravity.editLevels { list -> list.filterNot { it.id == row.id } } }, enabled = enabled) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_remove), tint = colors.textTertiary)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_remove), tint = colors.ink3)
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -437,11 +437,11 @@ private fun ModelPickDialog(fetched: List<String>, configured: List<String>, onC
     var picked by remember(fetched, configured) { mutableStateOf(configured.toSet()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.agents_agy_levels_pick_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.agents_agy_levels_pick_title), color = colors.ink) },
         text = {
             if (fetched.isEmpty()) {
-                Text(stringResource(R.string.agents_agy_levels_pick_empty), color = colors.textSecondary)
+                Text(stringResource(R.string.agents_agy_levels_pick_empty), color = colors.ink2)
             } else {
                 Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
                     for (id in all) {
@@ -450,7 +450,7 @@ private fun ModelPickDialog(fetched: List<String>, configured: List<String>, onC
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(checked = id in picked, onCheckedChange = { picked = if (it) picked + id else picked - id })
-                            Text(id, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textPrimary)
+                            Text(id, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink)
                         }
                     }
                 }
@@ -460,7 +460,7 @@ private fun ModelPickDialog(fetched: List<String>, configured: List<String>, onC
             TextButton(onClick = { onConfirm(all.filter { it in picked }) }) { Text(stringResource(R.string.common_done), color = colors.accent) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
         },
     )
 }
@@ -480,7 +480,7 @@ internal fun SystemAgentCard(agent: AcpAgentInfo, vm: AgentsViewModel) {
             val version = agent.installedVersion?.takeIf { it.isNotBlank() }
             NoteText(
                 if (version != null) stringResource(R.string.agents_system_cli_found, version) else stringResource(R.string.agents_system_cli_found_unknown),
-                color = colors.textSecondary,
+                color = colors.ink2,
             )
             if (agent.supportsSelfUpdate) NoteText(stringResource(R.string.agents_system_cli_updatable))
         } else {
@@ -490,7 +490,7 @@ internal fun SystemAgentCard(agent: AcpAgentInfo, vm: AgentsViewModel) {
                 NoteText(stringResource(R.string.agents_system_cli_missing), color = CursorActionableAmber)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     SelectionContainer(Modifier.weight(1f)) {
-                        Text(url, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary)
+                        Text(url, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2)
                     }
                     CopyButton(url)
                 }
@@ -530,7 +530,7 @@ internal fun SystemAgentCard(agent: AcpAgentInfo, vm: AgentsViewModel) {
                 UpgradeLog(upgrade.log)
             }
             is SystemUpgrade.Failed -> {
-                NoteText(stringResource(R.string.agents_system_cli_upgrade_failed, upgrade.text()), color = colors.danger)
+                NoteText(stringResource(R.string.agents_system_cli_upgrade_failed, upgrade.text()), color = colors.bad)
                 UpgradeLog(upgrade.log)
             }
             null -> Unit
@@ -544,8 +544,8 @@ private fun UpgradeLog(lines: List<String>) {
     val colors = CodegTheme.colors
     Text(
         lines.takeLast(12).joinToString("\n"),
-        fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.textTertiary,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.bgElevated).padding(8.dp),
+        fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.ink3,
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.surface).padding(8.dp),
     )
 }
 
@@ -556,7 +556,7 @@ private fun UpgradeLog(lines: List<String>) {
 private val SuccessGreen = Color(0xFF2E9E5B)
 
 @Composable
-internal fun NoteText(text: String, color: Color = CodegTheme.colors.textTertiary) {
+internal fun NoteText(text: String, color: Color = CodegTheme.colors.ink3) {
     Text(text, fontSize = 12.sp, color = color, lineHeight = 17.sp)
 }
 
@@ -566,7 +566,7 @@ internal fun PanelLoading(loading: Boolean, error: Throwable?, onRetry: () -> Un
     val colors = CodegTheme.colors
     if (error != null && !loading) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            NoteText(error.displayMessage(), color = colors.danger)
+            NoteText(error.displayMessage(), color = colors.bad)
             TextButton(onClick = onRetry) { Text(stringResource(R.string.common_retry), color = colors.accent) }
         }
     } else {
@@ -582,7 +582,7 @@ internal fun PanelSaveFooter(canSave: Boolean, saving: Boolean, paused: Boolean,
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (paused) NoteText(stringResource(R.string.agents_panel_writes_paused), color = CursorActionableAmber)
-        error?.let { NoteText(it, color = colors.danger) }
+        error?.let { NoteText(it, color = colors.bad) }
         if (saved && error == null) NoteText(stringResource(R.string.agents_panel_saved), color = SuccessGreen)
         PrimaryButton(text = stringResource(R.string.common_save), onClick = onSave, enabled = canSave, loading = saving)
     }
@@ -608,11 +608,11 @@ internal fun ChangedElsewhereDialog(body: String, onOverwrite: () -> Unit, onRel
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.agents_changed_elsewhere_title), color = colors.textPrimary) },
-        text = { Text(body, color = colors.textSecondary) },
-        confirmButton = { TextButton(onClick = onOverwrite) { Text(stringResource(R.string.agents_binding_overwrite), color = colors.danger) } },
-        dismissButton = { TextButton(onClick = onReload) { Text(stringResource(R.string.agents_changed_elsewhere_reload), color = colors.textSecondary) } },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.agents_changed_elsewhere_title), color = colors.ink) },
+        text = { Text(body, color = colors.ink2) },
+        confirmButton = { TextButton(onClick = onOverwrite) { Text(stringResource(R.string.agents_binding_overwrite), color = colors.bad) } },
+        dismissButton = { TextButton(onClick = onReload) { Text(stringResource(R.string.agents_changed_elsewhere_reload), color = colors.ink2) } },
     )
 }
 

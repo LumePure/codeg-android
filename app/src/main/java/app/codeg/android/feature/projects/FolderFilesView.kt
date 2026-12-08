@@ -86,8 +86,8 @@ fun FolderFilesView(client: CodegClient, rootPath: String) {
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { stack = stack.dropLast(1) }.padding(8.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Icon(Icons.Rounded.ArrowUpward, null, tint = colors.textSecondary, modifier = Modifier.size(20.dp))
-                            Text("..", fontFamily = FontFamily.Monospace, color = colors.textSecondary)
+                            Icon(Icons.Rounded.ArrowUpward, null, tint = colors.ink2, modifier = Modifier.size(20.dp))
+                            Text("..", fontFamily = FontFamily.Monospace, color = colors.ink2)
                         }
                     }
                 }
@@ -114,12 +114,12 @@ private fun FileRow(item: DirectoryItem, onClick: () -> Unit) {
             Icon(
                 if (item.isDir) Icons.Rounded.Folder else Icons.AutoMirrored.Rounded.InsertDriveFile,
                 contentDescription = null,
-                tint = if (item.isDir) colors.accent else colors.textSecondary,
+                tint = if (item.isDir) colors.accent else colors.ink2,
                 modifier = Modifier.size(20.dp),
             )
         },
-        trailingContent = sizeLabel?.let { { Text(it, fontSize = 11.sp, color = colors.textTertiary) } },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.textPrimary),
+        trailingContent = sizeLabel?.let { { Text(it, fontSize = 11.sp, color = colors.ink3) } },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.ink),
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { onClick() },
     )
 }
@@ -133,7 +133,7 @@ private fun FilePreview(client: CodegClient, rootPath: String, absPath: String) 
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(rel, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text(rel, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             result?.getOrNull()?.let { if (it.isNotEmpty()) CopyButton(it) }
         }
         val r = result
@@ -164,12 +164,12 @@ private fun FileContent(content: String) {
     }
     val gutterWidth = (lines.size.toString().length * 8 + 12).dp
     LazyColumn(
-        Modifier.fillMaxSize().padding(horizontal = 12.dp).clip(RoundedCornerShape(10.dp)).background(colors.codeSurface).border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+        Modifier.fillMaxSize().padding(horizontal = 12.dp).clip(RoundedCornerShape(10.dp)).background(colors.fill).border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         items(lines.size) { i ->
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                Text("${i + 1}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.width(gutterWidth).padding(start = 6.dp, end = 6.dp))
-                Text(lines[i].ifEmpty { " " }, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary)
+                Text("${i + 1}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, modifier = Modifier.width(gutterWidth).padding(start = 6.dp, end = 6.dp))
+                Text(lines[i].ifEmpty { " " }, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2)
             }
         }
     }

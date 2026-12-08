@@ -69,7 +69,7 @@ internal fun SingleBlockView(
             text = rememberInlineMarkdown(block.text),
             fontSize = 14.sp,
             lineHeight = 21.sp,
-            color = colors.textPrimary,
+            color = colors.ink,
             modifier = modifier.fillMaxWidth(),
         )
 
@@ -77,7 +77,7 @@ internal fun SingleBlockView(
             text = rememberInlineMarkdown(block.text),
             fontSize = headingSize(block.level),
             fontWeight = FontWeight.Bold,
-            color = colors.textPrimary,
+            color = colors.ink,
             modifier = modifier.fillMaxWidth().padding(top = 2.dp),
         )
 
@@ -102,7 +102,7 @@ internal fun SingleBlockView(
                 fontSize = 14.sp,
                 lineHeight = 21.sp,
                 fontStyle = FontStyle.Italic,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -114,7 +114,7 @@ internal fun SingleBlockView(
         }
 
         MarkdownBlock.Rule -> Box(
-            modifier.fillMaxWidth().height(0.5.dp).padding(vertical = 2.dp).background(colors.hairline),
+            modifier.fillMaxWidth().height(0.5.dp).padding(vertical = 2.dp).background(colors.hair),
         )
 
         is MarkdownBlock.Table -> MarkdownTable(block, modifier)
@@ -128,14 +128,14 @@ private fun ListRow(marker: String, content: String) {
         Text(
             text = marker,
             fontSize = 14.sp,
-            color = colors.textTertiary,
+            color = colors.ink3,
             modifier = Modifier.width(16.dp),
         )
         Text(
             text = rememberInlineMarkdown(content),
             fontSize = 14.sp,
             lineHeight = 21.sp,
-            color = colors.textPrimary,
+            color = colors.ink,
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -148,15 +148,15 @@ private fun MarkdownTable(table: MarkdownBlock.Table, modifier: Modifier = Modif
         Column(
             Modifier
                 .clip(RoundedCornerShape(10.dp))
-                .background(colors.codeSurface)
-                .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+                .background(colors.fill)
+                .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
         ) {
             TableRow(table.header, isHeader = true)
-            Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.hairline))
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.hair))
             table.rows.forEachIndexed { idx, cells ->
                 TableRow(cells, isHeader = false)
                 if (idx < table.rows.size - 1) {
-                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.hairline.copy(alpha = 0.5f)))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.hair.copy(alpha = 0.5f)))
                 }
             }
         }
@@ -172,7 +172,7 @@ private fun TableRow(cells: List<String>, isHeader: Boolean) {
                 text = rememberInlineMarkdown(cell),
                 fontSize = 12.sp,
                 fontWeight = if (isHeader) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (isHeader) colors.textPrimary else colors.textSecondary,
+                color = if (isHeader) colors.ink else colors.ink2,
                 modifier = Modifier.width(130.dp).padding(horizontal = 8.dp, vertical = 6.dp),
             )
         }

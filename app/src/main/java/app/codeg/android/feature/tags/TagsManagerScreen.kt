@@ -91,10 +91,10 @@ fun TagsManagerScreen(onBack: () -> Unit, viewModel: TagsManagerViewModel = hilt
                 title = { Text(stringResource(R.string.tags_manager_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.textPrimary)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.ink)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
         },
     ) { padding ->
@@ -121,10 +121,10 @@ fun TagsManagerScreen(onBack: () -> Unit, viewModel: TagsManagerViewModel = hilt
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     item {
-                        Text(stringResource(R.string.tags_manager_description), fontSize = 13.sp, lineHeight = 18.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.tags_manager_description), fontSize = 13.sp, lineHeight = 18.sp, color = colors.ink2)
                     }
                     ui.error?.let { error ->
-                        item { Text(error, fontSize = 12.sp, color = colors.danger) }
+                        item { Text(error, fontSize = 12.sp, color = colors.bad) }
                     }
                     ui.branchTag?.let { branch ->
                         item { BranchTagSection(branch, enabled = !ui.saving, onChange = viewModel::setBranchTag) }
@@ -134,7 +134,7 @@ fun TagsManagerScreen(onBack: () -> Unit, viewModel: TagsManagerViewModel = hilt
                     item { AddTagButton { form = TagForm(null, null) } }
                     item { SectionTitle(stringResource(R.string.tags_folder_title), stringResource(R.string.tags_folder_description)) }
                     if (ui.folders.isEmpty()) {
-                        item { Text(stringResource(R.string.tags_no_folders), fontSize = 13.sp, color = colors.textSecondary) }
+                        item { Text(stringResource(R.string.tags_no_folders), fontSize = 13.sp, color = colors.ink2) }
                     } else {
                         item { FolderSelector(ui, viewModel::selectFolder) }
                         val folderId = ui.selectedFolderId
@@ -165,13 +165,13 @@ fun TagsManagerScreen(onBack: () -> Unit, viewModel: TagsManagerViewModel = hilt
     deleting?.let { tag ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.tags_delete_title), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.tags_delete_description, tag.name), color = colors.textSecondary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.tags_delete_title), color = colors.ink) },
+            text = { Text(stringResource(R.string.tags_delete_description, tag.name), color = colors.ink2) },
             confirmButton = {
-                TextButton(onClick = { deleting = null; viewModel.delete(tag) }) { Text(stringResource(R.string.common_delete), color = colors.danger) }
+                TextButton(onClick = { deleting = null; viewModel.delete(tag) }) { Text(stringResource(R.string.common_delete), color = colors.bad) }
             },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 }
@@ -184,7 +184,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.tagList(
     onMove: (ConversationTag, Int) -> Unit,
 ) {
     if (tags.isEmpty()) {
-        item { Text(stringResource(R.string.tags_editor_empty), fontSize = 13.sp, color = CodegTheme.colors.textTertiary) }
+        item { Text(stringResource(R.string.tags_editor_empty), fontSize = 13.sp, color = CodegTheme.colors.ink3) }
         return
     }
     items(tags, key = { "tag-${it.id}" }) { tag ->
@@ -205,8 +205,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.tagList(
 private fun SectionTitle(title: String, description: String) {
     val colors = CodegTheme.colors
     Column(Modifier.padding(top = 14.dp, bottom = 2.dp)) {
-        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-        Text(description, fontSize = 12.sp, lineHeight = 16.sp, color = colors.textSecondary)
+        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+        Text(description, fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink2)
     }
 }
 
@@ -224,16 +224,16 @@ private fun TagEditorRow(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { TagChip(tag.name, tag.color) }
         IconButton(onClick = onUp, enabled = canUp, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = stringResource(R.string.tags_move_up, tag.name), tint = if (canUp) colors.textSecondary else colors.textTertiary.copy(alpha = 0.4f))
+            Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = stringResource(R.string.tags_move_up, tag.name), tint = if (canUp) colors.ink2 else colors.ink3.copy(alpha = 0.4f))
         }
         IconButton(onClick = onDown, enabled = canDown, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = stringResource(R.string.tags_move_down, tag.name), tint = if (canDown) colors.textSecondary else colors.textTertiary.copy(alpha = 0.4f))
+            Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = stringResource(R.string.tags_move_down, tag.name), tint = if (canDown) colors.ink2 else colors.ink3.copy(alpha = 0.4f))
         }
         IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.tags_edit, tag.name), tint = colors.textSecondary, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.tags_edit, tag.name), tint = colors.ink2, modifier = Modifier.size(18.dp))
         }
         IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.tags_delete, tag.name), tint = colors.danger, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.tags_delete, tag.name), tint = colors.bad, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -255,14 +255,14 @@ private fun FolderSelector(ui: TagsManagerUiState, onSelect: (Int) -> Unit) {
         Row(
             Modifier
                 .clip(RoundedCornerShape(8.dp))
-                .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(8.dp))
+                .border(0.5.dp, colors.edge, RoundedCornerShape(8.dp))
                 .clickable { open = true }
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(selected?.name ?: stringResource(R.string.tags_folder_placeholder), fontSize = 14.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(18.dp))
+            Text(selected?.name ?: stringResource(R.string.tags_folder_placeholder), fontSize = 14.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.ink2, modifier = Modifier.size(18.dp))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             ui.folders.forEach { f ->
@@ -280,7 +280,7 @@ private fun BranchTagSection(branch: BranchTagSetting, enabled: Boolean, onChang
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(R.string.tags_branch_title), stringResource(R.string.tags_branch_description))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.tags_branch_show), fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.tags_branch_show), fontSize = 14.sp, color = colors.ink, modifier = Modifier.weight(1f))
             TagChip("main", branch.color, branch = true)
             Switch(
                 checked = branch.enabled,
@@ -311,7 +311,7 @@ private fun ColorPresets(selected: String, enabled: Boolean = true, onPick: (Str
                     .size(28.dp)
                     .clip(CircleShape)
                     .background(color)
-                    .border(if (isSelected) 2.dp else 0.5.dp, if (isSelected) CodegTheme.colors.textPrimary else CodegTheme.colors.surfaceStroke, CircleShape)
+                    .border(if (isSelected) 2.dp else 0.5.dp, if (isSelected) CodegTheme.colors.ink else CodegTheme.colors.edge, CircleShape)
                     .clickable(enabled = enabled) { onPick(hex) },
                 contentAlignment = Alignment.Center,
             ) {
@@ -342,8 +342,8 @@ private fun TagFormDialog(
     val canSave = name.isNotBlank() && normalized != null && !saving
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(if (tag == null) R.string.tags_form_create_title else R.string.tags_form_edit_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(if (tag == null) R.string.tags_form_create_title else R.string.tags_form_edit_title), color = colors.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
@@ -354,7 +354,7 @@ private fun TagFormDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text(stringResource(R.string.tags_form_color), fontSize = 12.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.tags_form_color), fontSize = 12.sp, color = colors.ink2)
                 ColorPresets(selected = color) { color = it; custom = it }
                 OutlinedTextField(
                     value = custom,
@@ -365,14 +365,14 @@ private fun TagFormDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (name.isNotBlank() && normalized != null) TagChip(name.trim(), normalized)
-                error?.let { Text(it, fontSize = 12.sp, color = colors.danger) }
+                error?.let { Text(it, fontSize = 12.sp, color = colors.bad) }
             }
         },
         confirmButton = {
             TextButton(enabled = canSave, onClick = { onSave(name, normalized!!) }) {
-                Text(stringResource(if (tag == null) R.string.tags_form_create else R.string.common_save), color = if (canSave) colors.accent else colors.textTertiary)
+                Text(stringResource(if (tag == null) R.string.tags_form_create else R.string.common_save), color = if (canSave) colors.accent else colors.ink3)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
     )
 }

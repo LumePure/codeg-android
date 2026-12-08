@@ -139,13 +139,13 @@ fun HtmlPreviewBlock(source: String, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Code, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(14.dp))
+            Icon(Icons.Rounded.Code, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(5.dp))
             Text(
                 stringResource(R.string.rich_html_preview),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 modifier = Modifier.weight(1f),
             )
             Box(Modifier.width(150.dp)) {
@@ -185,11 +185,11 @@ fun HtmlPreviewBlock(source: String, modifier: Modifier = Modifier) {
                         .fillMaxWidth()
                         .height(HtmlPreviewMetrics.PLACEHOLDER_HEIGHT.dp)
                         .clip(PreviewShape)
-                        .background(colors.bgElevated)
-                        .border(0.5.dp, colors.hairline, PreviewShape),
+                        .background(colors.surface)
+                        .border(0.5.dp, colors.hair, PreviewShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(Modifier.size(18.dp), color = colors.textTertiary, strokeWidth = 2.dp)
+                    CircularProgressIndicator(Modifier.size(18.dp), color = colors.ink3, strokeWidth = 2.dp)
                 }
             }
         }
@@ -215,7 +215,7 @@ private fun Picture(rendering: HtmlRendering, column: Float, expanded: Boolean, 
                 .height((visible * fit).dp)
                 .clip(PreviewShape)
                 .background(surface)
-                .border(0.5.dp, colors.hairline, PreviewShape)
+                .border(0.5.dp, colors.hair, PreviewShape)
                 .clickable(role = Role.Image, onClickLabel = stringResource(R.string.rich_view_fullscreen), onClick = onOpen)
                 .semantics { contentDescription = label }
                 .clipToBounds(),
@@ -233,7 +233,7 @@ private fun Picture(rendering: HtmlRendering, column: Float, expanded: Boolean, 
             if (drawingMore) {
                 CircularProgressIndicator(
                     Modifier.align(Alignment.BottomCenter).padding(8.dp).size(16.dp),
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     strokeWidth = 2.dp,
                 )
             }
@@ -243,7 +243,7 @@ private fun Picture(rendering: HtmlRendering, column: Float, expanded: Boolean, 
                 stringResource(if (expanded) R.string.rich_html_collapse else R.string.rich_html_show_all),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(role = Role.Button, onClick = onToggle)

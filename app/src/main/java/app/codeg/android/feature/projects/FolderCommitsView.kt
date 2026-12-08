@@ -130,7 +130,7 @@ fun FolderCommitsView(viewModel: ProjectDetailViewModel, client: CodegClient, ro
                         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
                             items(log.entries, key = { it.fullHash }) { entry -> CommitRow(entry) { commit = entry } }
                             if (log.entries.size >= 50) item("more") {
-                                Text(stringResource(R.string.commits_showing_latest_50), fontSize = 11.sp, color = CodegTheme.colors.textTertiary, modifier = Modifier.fillMaxWidth().padding(12.dp))
+                                Text(stringResource(R.string.commits_showing_latest_50), fontSize = 11.sp, color = CodegTheme.colors.ink3, modifier = Modifier.fillMaxWidth().padding(12.dp))
                             }
                         }
                     }
@@ -157,15 +157,15 @@ private fun SyncHeader(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Icons.AutoMirrored.Rounded.CallSplit, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(14.dp))
-            Text(branch ?: "—", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary, fontFamily = FontFamily.Monospace)
+            Icon(Icons.AutoMirrored.Rounded.CallSplit, contentDescription = null, tint = colors.ink2, modifier = Modifier.size(14.dp))
+            Text(branch ?: "—", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink, fontFamily = FontFamily.Monospace)
             if (trackingRemote != null) {
-                Text("→", fontSize = 12.sp, color = colors.textTertiary)
-                Text(trackingRemote, fontSize = 12.sp, color = colors.textSecondary, fontFamily = FontFamily.Monospace)
+                Text("→", fontSize = 12.sp, color = colors.ink3)
+                Text(trackingRemote, fontSize = 12.sp, color = colors.ink2, fontFamily = FontFamily.Monospace)
             }
             Box(Modifier.weight(1f))
             if (!hasRemote) {
-                Text(stringResource(R.string.sync_no_remote), fontSize = 11.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.sync_no_remote), fontSize = 11.sp, color = colors.ink3)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -186,11 +186,11 @@ private fun SyncButton(
     badge: Int? = null,
 ) {
     val colors = CodegTheme.colors
-    val tint = if (enabled) colors.accent else colors.textTertiary
+    val tint = if (enabled) colors.accent else colors.ink3
     Row(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .border(1.dp, colors.surfaceStroke, RoundedCornerShape(10.dp))
+            .border(1.dp, colors.edge, RoundedCornerShape(10.dp))
             .background(if (enabled) colors.accent.copy(alpha = 0.08f) else Color.Transparent)
             .clickable(enabled = enabled) { onClick() }
             .padding(vertical = 9.dp),
@@ -218,18 +218,18 @@ private fun CommitRow(entry: GitLogEntry, onClick: () -> Unit) {
         headlineContent = { Text(entry.subject, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 2) },
         supportingContent = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(entry.author, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1)
-                Text(relativeDate(entry.date), fontSize = 11.sp, color = colors.textTertiary)
+                Text(entry.author, fontSize = 11.sp, color = colors.ink3, maxLines = 1)
+                Text(relativeDate(entry.date), fontSize = 11.sp, color = colors.ink3)
                 if (entry.totalAdditions > 0) Text("+${entry.totalAdditions}", fontSize = 11.sp, color = Color_Add)
-                if (entry.totalDeletions > 0) Text("−${entry.totalDeletions}", fontSize = 11.sp, color = colors.danger)
+                if (entry.totalDeletions > 0) Text("−${entry.totalDeletions}", fontSize = 11.sp, color = colors.bad)
                 Box(Modifier.weight(1f))
-                Text(entry.hash, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.textTertiary, modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 1.dp))
+                Text(entry.hash, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.ink3, modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.06f)).padding(horizontal = 6.dp, vertical = 1.dp))
             }
         },
         trailingContent = entry.pushed?.let { pushed ->
-            { Icon(if (pushed) Icons.Rounded.Cloud else Icons.Rounded.CloudOff, null, tint = colors.textTertiary, modifier = Modifier.size(14.dp)) }
+            { Icon(if (pushed) Icons.Rounded.Cloud else Icons.Rounded.CloudOff, null, tint = colors.ink3, modifier = Modifier.size(14.dp)) }
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.textPrimary),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.ink),
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { onClick() },
     )
 }
@@ -242,22 +242,22 @@ private fun CommitDetail(client: CodegClient, rootPath: String, entry: GitLogEnt
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item("header") {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(entry.subject, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                if (entry.body.isNotEmpty()) Text(entry.body, fontSize = 13.sp, color = colors.textSecondary)
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(entry.subject, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+                if (entry.body.isNotEmpty()) Text(entry.body, fontSize = 13.sp, color = colors.ink2)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(entry.author, fontSize = 12.sp, color = colors.textSecondary)
-                    Text(relativeDate(entry.date), fontSize = 12.sp, color = colors.textTertiary)
-                    entry.pushed?.let { Icon(if (it) Icons.Rounded.Cloud else Icons.Rounded.CloudOff, null, tint = colors.textTertiary, modifier = Modifier.size(13.dp)) }
+                    Text(entry.author, fontSize = 12.sp, color = colors.ink2)
+                    Text(relativeDate(entry.date), fontSize = 12.sp, color = colors.ink3)
+                    entry.pushed?.let { Icon(if (it) Icons.Rounded.Cloud else Icons.Rounded.CloudOff, null, tint = colors.ink3, modifier = Modifier.size(13.dp)) }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(entry.fullHash, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Text(entry.fullHash, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     CopyButton(entry.fullHash)
                 }
             }
         }
         item("summary") {
-            Text(stringResource(R.string.commits_files_changed_summary, entry.files.size, entry.totalAdditions, entry.totalDeletions), fontSize = 12.sp, color = colors.textSecondary)
+            Text(stringResource(R.string.commits_files_changed_summary, entry.files.size, entry.totalAdditions, entry.totalDeletions), fontSize = 12.sp, color = colors.ink2)
         }
         item("diff") {
             val r = result
@@ -267,7 +267,7 @@ private fun CommitDetail(client: CodegClient, rootPath: String, entry: GitLogEnt
                     val files = UnifiedDiff.parse(r.getOrDefault(""))
                     if (files != null) DiffView(files)
                     else Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        for (f in entry.files) Text("${f.status}  ${f.path}   +${f.additions} −${f.deletions}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary)
+                        for (f in entry.files) Text("${f.status}  ${f.path}   +${f.additions} −${f.deletions}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2)
                     }
                 }
             }

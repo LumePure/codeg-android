@@ -333,7 +333,7 @@ fun AgentOptionsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
         // Disable the sheet's own back-to-dismiss so our handler can route back:
         // the branch page returns to the main page, the main page dismisses.
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = false),
@@ -379,7 +379,7 @@ fun AgentOptionsSheet(
                 ) {
                     Text(
                         stringResource(if (ui.isDraftEditable) R.string.agentopts_new_session_title else R.string.agentopts_title),
-                        fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary,
+                        fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink,
                     )
 
                     if (ui.isDraftEditable) AgentPickerSection(ui.availableAgents, ui.agent) { viewModel.selectAgent(it) }
@@ -393,15 +393,15 @@ fun AgentOptionsSheet(
                     }
 
                     if (ui.isInFlight) {
-                        Text(stringResource(R.string.agentopts_busy), fontSize = 12.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.agentopts_busy), fontSize = 12.sp, color = colors.ink3)
                     }
 
-                    note?.let { Text(it, fontSize = 12.sp, color = colors.textTertiary) }
+                    note?.let { Text(it, fontSize = 12.sp, color = colors.ink3) }
 
                     // An existing conversation not connected: what is listed is the agent's
                     // catalog, not this conversation's settings (sync plan U9).
                     if (!loading && data.storedSelectionPending) {
-                        Text(stringResource(R.string.agentopts_stored_selection_pending), fontSize = 12.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.agentopts_stored_selection_pending), fontSize = 12.sp, color = colors.ink3)
                     }
 
                     when {
@@ -420,7 +420,7 @@ fun AgentOptionsSheet(
                         // Nothing held for a disconnected conversation is not "no options".
                         data.storedSelectionPending -> Unit
                         else -> Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) {
-                            Text(stringResource(R.string.agentopts_no_options), fontSize = 13.sp, color = colors.textTertiary)
+                            Text(stringResource(R.string.agentopts_no_options), fontSize = 13.sp, color = colors.ink3)
                         }
                     }
                 }
@@ -435,7 +435,7 @@ fun AgentOptionsSheet(
 private fun AgentPickerSection(agents: List<AgentChoice>, selected: AgentType, onSelect: (AgentType) -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.agentopts_agent_section), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
+        Text(stringResource(R.string.agentopts_agent_section), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(agents, key = { it.type.wire }) { choice ->
                 val agent = choice.type
@@ -459,7 +459,7 @@ private fun AgentPickerSection(agents: List<AgentChoice>, selected: AgentType, o
                         choice.label,
                         fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (isSelected) colors.textPrimary else colors.textSecondary,
+                        color = if (isSelected) colors.ink else colors.ink2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -481,7 +481,7 @@ private fun WorkspaceSection(
 ) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.agentopts_workspace), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
+        Text(stringResource(R.string.agentopts_workspace), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
         OptionGroup {
             if (ui.isDraftEditable) FolderMenuRow(ui, onSelectFolder) else FolderReadOnlyRow(ui)
             GroupDivider()
@@ -501,21 +501,21 @@ private fun FolderMenuRow(ui: SessionDetailUiState, onSelectFolder: (FolderDetai
         ) {
             Icon(Icons.Rounded.Folder, null, tint = colors.accent, modifier = Modifier.size(18.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text(ui.folderName ?: stringResource(R.string.agentopts_choose_folder), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(ui.folderName ?: stringResource(R.string.agentopts_choose_folder), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 ui.folderPath?.let { PathLine(it) }
             }
-            Icon(Icons.Rounded.UnfoldMore, null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.UnfoldMore, null, tint = colors.ink3, modifier = Modifier.size(16.dp))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             ui.availableFolders.forEach { f ->
                 DropdownMenuItem(
                     text = {
                         Column {
-                            Text(f.name, fontSize = 14.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(f.path, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(f.name, fontSize = 14.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(f.path, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     },
-                    leadingIcon = { Icon(Icons.Rounded.Folder, null, tint = if (f.id == ui.selectedFolderId) colors.accent else colors.textTertiary, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.Rounded.Folder, null, tint = if (f.id == ui.selectedFolderId) colors.accent else colors.ink3, modifier = Modifier.size(18.dp)) },
                     onClick = { onSelectFolder(f); expanded = false },
                 )
             }
@@ -530,12 +530,12 @@ private fun FolderReadOnlyRow(ui: SessionDetailUiState) {
         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(Icons.Rounded.Folder, null, tint = colors.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.Rounded.Folder, null, tint = colors.ink3, modifier = Modifier.size(18.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(ui.folderName ?: "—", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(ui.folderName ?: "—", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             ui.folderPath?.let { PathLine(it) }
         }
-        Icon(Icons.Rounded.Lock, contentDescription = stringResource(R.string.agentopts_folder_readonly), tint = colors.textTertiary, modifier = Modifier.size(14.dp))
+        Icon(Icons.Rounded.Lock, contentDescription = stringResource(R.string.agentopts_folder_readonly), tint = colors.ink3, modifier = Modifier.size(14.dp))
     }
 }
 
@@ -550,21 +550,21 @@ private fun BranchRow(current: String?, isBusy: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.AltRoute, null, tint = if (isBusy) colors.textTertiary else colors.accent, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Rounded.AltRoute, null, tint = if (isBusy) colors.ink3 else colors.accent, modifier = Modifier.size(18.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(stringResource(R.string.agentopts_branch), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+            Text(stringResource(R.string.agentopts_branch), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.ink)
             Text(
                 current ?: stringResource(R.string.agentopts_select_branch),
-                fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.ink3, modifier = Modifier.size(18.dp))
     }
 }
 
 @Composable
 private fun PathLine(path: String) {
-    Text(path, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = CodegTheme.colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(path, fontSize = 10.sp, fontFamily = FontFamily.Monospace, color = CodegTheme.colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 // endregion
@@ -620,12 +620,12 @@ private fun BranchPickerContent(
         item("header") {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.textPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.ink)
                 }
-                Text(stringResource(R.string.agentopts_branch), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                Text(stringResource(R.string.agentopts_branch), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
             }
         }
-        ui.notice?.let { msg -> item("err") { Text(msg, fontSize = 12.sp, color = colors.danger) } }
+        ui.notice?.let { msg -> item("err") { Text(msg, fontSize = 12.sp, color = colors.bad) } }
         item("search") {
             CodegTextField(query, { query = it }, label = stringResource(R.string.branch_filter), mono = true)
         }
@@ -649,11 +649,11 @@ private fun BranchPickerContent(
             item("loading") {
                 Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(18.dp))
-                    Text(stringResource(R.string.branch_loading), fontSize = 12.sp, color = colors.textSecondary)
+                    Text(stringResource(R.string.branch_loading), fontSize = 12.sp, color = colors.ink2)
                 }
             }
         } else if (locals.isEmpty() && remotes.isEmpty()) {
-            item("empty") { Text(stringResource(R.string.branch_none), fontSize = 12.sp, color = colors.textSecondary, modifier = Modifier.padding(start = 4.dp)) }
+            item("empty") { Text(stringResource(R.string.branch_none), fontSize = 12.sp, color = colors.ink2, modifier = Modifier.padding(start = 4.dp)) }
         } else {
             if (locals.isNotEmpty()) {
                 item("lh") { BranchSectionLabel(stringResource(R.string.branch_local)) }
@@ -701,7 +701,7 @@ private fun NewBranchInline(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(Icons.Rounded.Add, null, tint = colors.accent, modifier = Modifier.size(18.dp))
-            Text(stringResource(R.string.branch_new_branch), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+            Text(stringResource(R.string.branch_new_branch), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = colors.ink)
         }
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -719,8 +719,8 @@ private fun NewBranchInline(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                current?.let { Text(stringResource(R.string.branch_from, it), fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis) } ?: Box(Modifier.weight(1f))
-                TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+                current?.let { Text(stringResource(R.string.branch_from, it), fontSize = 11.sp, color = colors.ink3, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis) } ?: Box(Modifier.weight(1f))
+                TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
             }
         }
     }
@@ -747,10 +747,10 @@ private fun BranchRowItem(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.AltRoute, null, tint = if (occupied) colors.textTertiary else colors.accent, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Rounded.AltRoute, null, tint = if (occupied) colors.ink3 else colors.accent, modifier = Modifier.size(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(display, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (occupied) Text(stringResource(R.string.branch_occupied), fontSize = 11.sp, color = colors.textTertiary)
+            Text(display, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (occupied) Text(stringResource(R.string.branch_occupied), fontSize = 11.sp, color = colors.ink3)
         }
         when {
             switching -> CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(16.dp))
@@ -761,7 +761,7 @@ private fun BranchRowItem(
 
 @Composable
 private fun BranchSectionLabel(text: String) {
-    Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textTertiary, modifier = Modifier.padding(top = 6.dp, start = 4.dp, bottom = 2.dp))
+    Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink3, modifier = Modifier.padding(top = 6.dp, start = 4.dp, bottom = 2.dp))
 }
 
 // endregion
@@ -781,7 +781,7 @@ private val SessionSetting.applyKey: String
 private fun SettingLabel(setting: SessionSetting) {
     Text(
         if (setting.target == SelectorKey.Mode) stringResource(R.string.agentopts_mode) else setting.title.uppercase(),
-        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textTertiary,
+        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink3,
     )
 }
 
@@ -875,13 +875,13 @@ private fun ListLinkRow(choice: SessionChoice, applying: Boolean, onOpen: () -> 
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(choice.currentLabel, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(choice.currentLabel, fontSize = 15.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             choice.currentDescription?.let {
-                Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (applying) CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(16.dp))
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.textTertiary, modifier = Modifier.size(18.dp))
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.ink3, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -923,9 +923,9 @@ private fun SettingListPage(
         item("title") {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.textPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = colors.ink)
                 }
-                Text(setting.title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(setting.title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         item("search") {
@@ -940,7 +940,7 @@ private fun SettingListPage(
             item("empty") {
                 Text(
                     stringResource(if (choice.isModel) R.string.agentopts_no_models_found else R.string.agentopts_no_options_found),
-                    fontSize = 13.sp, color = colors.textSecondary,
+                    fontSize = 13.sp, color = colors.ink2,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
                     textAlign = TextAlign.Center,
                 )
@@ -968,7 +968,7 @@ private const val HEADER_ITEMS = 2
 private fun OptionGroupHeader(name: String, modifier: Modifier = Modifier) {
     Text(
         name,
-        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textTertiary,
+        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink3,
         maxLines = 1, overflow = TextOverflow.Ellipsis,
         modifier = modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 2.dp),
     )
@@ -983,9 +983,9 @@ private fun UnsupportedOptionRow(currentValue: String?, title: String? = null) {
         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        title?.let { Text(it, fontSize = 15.sp, color = colors.textPrimary) }
-        currentValue?.takeIf { it.isNotEmpty() }?.let { Text(it, fontSize = 13.sp, color = colors.textSecondary) }
-        Text(stringResource(R.string.agentopts_unsupported_option), fontSize = 12.sp, color = colors.textTertiary)
+        title?.let { Text(it, fontSize = 15.sp, color = colors.ink) }
+        currentValue?.takeIf { it.isNotEmpty() }?.let { Text(it, fontSize = 13.sp, color = colors.ink2) }
+        Text(stringResource(R.string.agentopts_unsupported_option), fontSize = 12.sp, color = colors.ink3)
     }
 }
 
@@ -1019,8 +1019,8 @@ private fun ToggleSection(setting: SessionSetting, toggle: SettingControl.Toggle
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(setting.title, fontSize = 15.sp, color = colors.textPrimary)
-                setting.description?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.textTertiary) }
+                Text(setting.title, fontSize = 15.sp, color = colors.ink)
+                setting.description?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink3) }
             }
             // The switch already animates to the optimistic position, so the spinner sits
             // beside it instead of replacing it — swapping it out would hide the very feedback
@@ -1045,7 +1045,7 @@ private fun OptionGroup(content: @Composable () -> Unit) {
 
 @Composable
 private fun GroupDivider() {
-    HorizontalDivider(modifier = Modifier.padding(start = 14.dp), thickness = Dp.Hairline, color = CodegTheme.colors.textPrimary.copy(alpha = 0.06f))
+    HorizontalDivider(modifier = Modifier.padding(start = 14.dp), thickness = Dp.Hairline, color = CodegTheme.colors.ink.copy(alpha = 0.06f))
 }
 
 @Composable
@@ -1072,24 +1072,24 @@ private fun OptionRow(
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(title, fontSize = 15.sp, color = colors.textPrimary, modifier = Modifier.weight(1f, fill = false))
+                Text(title, fontSize = 15.sp, color = colors.ink, modifier = Modifier.weight(1f, fill = false))
                 if (recommended) {
                     // Sized to its text, so a long model name wraps instead of squeezing it away.
                     Text(
                         stringResource(R.string.agentopts_recommended),
-                        fontSize = 10.sp, fontWeight = FontWeight.Medium, color = colors.textSecondary,
+                        fontSize = 10.sp, fontWeight = FontWeight.Medium, color = colors.ink2,
                         maxLines = 1, softWrap = false,
                         modifier = Modifier
-                            .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(50))
+                            .border(0.5.dp, colors.edge, RoundedCornerShape(50))
                             .padding(horizontal = 6.dp, vertical = 1.dp),
                     )
                 }
             }
-            description?.takeIf { it.isNotEmpty() }?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.textTertiary) }
+            description?.takeIf { it.isNotEmpty() }?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink3) }
         }
         if (aside != null && asideDescription != null) {
             Text(
-                aside, fontSize = 12.sp, color = colors.textTertiary, maxLines = 1, softWrap = false,
+                aside, fontSize = 12.sp, color = colors.ink3, maxLines = 1, softWrap = false,
                 modifier = Modifier.semantics { contentDescription = asideDescription },
             )
         }

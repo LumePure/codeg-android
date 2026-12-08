@@ -130,11 +130,11 @@ private fun retryLineText(retry: AcpEvent.ApiRetry): String {
 private fun DockStrip(title: String, details: String?, meta: String?, working: Boolean, onDismiss: (() -> Unit)?) {
     val colors = CodegTheme.colors
     var open by remember(title) { mutableStateOf(false) }
-    val tone = if (working) ToolWarning else colors.textTertiary
+    val tone = if (working) ToolWarning else colors.ink3
     Column(
         Modifier
             .fillMaxWidth()
-            .background(if (working) ToolWarning.copy(alpha = 0.12f) else colors.bgElevated.copy(alpha = 0.92f))
+            .background(if (working) ToolWarning.copy(alpha = 0.12f) else colors.surface.copy(alpha = 0.92f))
             .then(if (details != null) Modifier.clickable(role = Role.Button) { open = !open } else Modifier)
             .animateContentSize()
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
@@ -148,17 +148,17 @@ private fun DockStrip(title: String, details: String?, meta: String?, working: B
             Text(
                 title,
                 fontSize = 12.sp,
-                color = if (working) colors.textPrimary else colors.textSecondary,
+                color = if (working) colors.ink else colors.ink2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            meta?.let { Text(it, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.textSecondary, maxLines = 1) }
+            meta?.let { Text(it, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.ink2, maxLines = 1) }
             if (onDismiss != null) {
                 Icon(
                     Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.common_dismiss),
-                    tint = colors.textTertiary,
+                    tint = colors.ink3,
                     modifier = Modifier
                         .clip(androidx.compose.foundation.shape.CircleShape)
                         .clickable(role = Role.Button, onClick = onDismiss)
@@ -168,7 +168,7 @@ private fun DockStrip(title: String, details: String?, meta: String?, working: B
             }
         }
         if (open && details != null) {
-            Text(details, fontSize = 12.sp, color = colors.textSecondary, modifier = Modifier.padding(start = 20.dp, end = 10.dp, bottom = 4.dp))
+            Text(details, fontSize = 12.sp, color = colors.ink2, modifier = Modifier.padding(start = 20.dp, end = 10.dp, bottom = 4.dp))
         }
     }
 }

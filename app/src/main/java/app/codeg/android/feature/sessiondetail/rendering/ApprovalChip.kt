@@ -60,13 +60,13 @@ fun ApprovalChip(approval: ToolApproval, modifier: Modifier = Modifier) {
         Icon(
             if (rejected) Icons.Rounded.GppBad else Icons.Rounded.VerifiedUser,
             contentDescription = null,
-            tint = if (rejected) colors.textTertiary else ToolWarning,
+            tint = if (rejected) colors.ink3 else ToolWarning,
             modifier = Modifier.size(12.dp),
         )
         Text(
             if (who != null) "$label · $who" else label,
             fontSize = 11.sp,
-            color = colors.textSecondary,
+            color = colors.ink2,
             maxLines = 1,
         )
     }

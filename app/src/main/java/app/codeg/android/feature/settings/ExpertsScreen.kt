@@ -92,7 +92,7 @@ fun ExpertsContent(viewModel: ExpertsViewModel = hiltViewModel()) {
                     item("h-$category") {
                         Text(
                             "${label.uppercase()} · ${rows.size}",
-                            fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary,
+                            fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3,
                             modifier = Modifier.padding(start = 4.dp, top = 6.dp),
                         )
                     }
@@ -120,20 +120,20 @@ fun ExpertsContent(viewModel: ExpertsViewModel = hiltViewModel()) {
 private fun ExpertRow(expert: ExpertListItem, onClick: () -> Unit) {
     val colors = CodegTheme.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).clickable { onClick() }.padding(13.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f)).clickable { onClick() }.padding(13.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
         ExpertIconTile(40.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(expert.metadata.title(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(expert.metadata.title(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 if (expert.nameTaken) NameTakenBadge()
             }
             expert.metadata.desc().takeIf { it.isNotEmpty() }?.let {
-                Text(it, fontSize = 13.sp, color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(it, fontSize = 13.sp, color = colors.ink2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.ink3, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -153,12 +153,12 @@ private fun ExpertIconTile(size: androidx.compose.ui.unit.Dp) {
 private fun ExpertsRefreshBanner(message: String, onRetry: () -> Unit, onDismiss: () -> Unit) {
     val colors = CodegTheme.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(message, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(message, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(stringResource(R.string.common_retry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, modifier = Modifier.clickable { onRetry() })
-        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp).clickable { onDismiss() })
+        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp).clickable { onDismiss() })
     }
 }
 
@@ -182,16 +182,16 @@ private fun ExpertDetailDialog(
             TopAppBar(
                 title = { Text(expert.metadata.title(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.experts_close), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.experts_close), tint = colors.ink) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 // Header.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     ExpertIconTile(56.dp)
                     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                        Text(expert.metadata.title(), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                        Text(expert.metadata.title(), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
                         Text(
                             ExpertCategory.label(expert.metadata.category).uppercase(),
                             fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.accent,
@@ -200,20 +200,20 @@ private fun ExpertDetailDialog(
                     }
                 }
                 expert.metadata.desc().takeIf { it.isNotEmpty() }?.let {
-                    Text(it, fontSize = 14.sp, color = colors.textSecondary)
+                    Text(it, fontSize = 14.sp, color = colors.ink2)
                 }
-                Text("# ${expert.metadata.id}", fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("# ${expert.metadata.id}", fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
 
                 // Per-agent link matrix.
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.experts_enable_for), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))) {
+                    Text(stringResource(R.string.experts_enable_for), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))) {
                         when {
-                            agents.isEmpty() -> Text(stringResource(R.string.experts_no_agents_available), fontSize = 13.sp, color = colors.textTertiary, modifier = Modifier.padding(16.dp))
+                            agents.isEmpty() -> Text(stringResource(R.string.experts_no_agents_available), fontSize = 13.sp, color = colors.ink3, modifier = Modifier.padding(16.dp))
                             statusesError != null && statuses.isEmpty() ->
-                                Text(statusesError, fontSize = 13.sp, color = colors.danger, modifier = Modifier.padding(16.dp))
+                                Text(statusesError, fontSize = 13.sp, color = colors.bad, modifier = Modifier.padding(16.dp))
                             else -> agents.forEachIndexed { index, agent ->
-                                if (index > 0) HorizontalDivider(modifier = Modifier.padding(start = 62.dp), thickness = Dp.Hairline, color = colors.textPrimary.copy(alpha = 0.06f))
+                                if (index > 0) HorizontalDivider(modifier = Modifier.padding(start = 62.dp), thickness = Dp.Hairline, color = colors.ink.copy(alpha = 0.06f))
                                 AgentLinkRow(
                                     agent = agent,
                                     status = statuses[agent],
@@ -226,23 +226,23 @@ private fun ExpertDetailDialog(
                         }
                     }
                     if (expert.nameTaken) {
-                        Text(stringResource(R.string.experts_name_taken_hint), fontSize = 11.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.experts_name_taken_hint), fontSize = 11.sp, color = colors.ink2)
                     }
-                    Text(stringResource(R.string.experts_link_hint), fontSize = 11.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.experts_link_hint), fontSize = 11.sp, color = colors.ink3)
                 }
 
                 // Markdown preview.
                 if (detail.content.isNotBlank()) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(stringResource(R.string.experts_preview), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary)
-                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(14.dp)) {
+                        Text(stringResource(R.string.experts_preview), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3)
+                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(14.dp)) {
                             MarkdownContent(stripFrontmatter(detail.content))
                         }
                     }
                 }
                 detail.error?.let {
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(it, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(it, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
                         Text(stringResource(R.string.common_dismiss), fontSize = 12.sp, color = colors.accent, modifier = Modifier.clickable { onDismissError() })
                     }
                 }
@@ -270,16 +270,16 @@ private fun AgentLinkRow(
     // An agent the matrix does not list has no skills folder; an expert whose name a skill of
     // the user's took cannot be linked anywhere.
     val noSkillDir = status == null
-    val caption = if (noSkillDir) stringResource(R.string.experts_no_skill_dir) to colors.textTertiary
+    val caption = if (noSkillDir) stringResource(R.string.experts_no_skill_dir) to colors.ink3
     else linkCaption(state, status.copyMode)
 
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.textPrimary.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.ink.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
                 AgentIcon(agent, size = 20.dp)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(agent.displayName, fontSize = 15.sp, color = colors.textPrimary)
+                Text(agent.displayName, fontSize = 15.sp, color = colors.ink)
                 caption?.let { (text, color) -> Text(text, fontSize = 11.sp, color = color) }
             }
             if (toggling) CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(18.dp))
@@ -295,8 +295,8 @@ private fun AgentLinkRow(
                 Modifier.fillMaxWidth().padding(start = 62.dp, end = 16.dp, bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top,
             ) {
-                Text(expertOpErrorText(err), fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
-                Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp).clickable { onDismissOpError() })
+                Text(expertOpErrorText(err), fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
+                Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp).clickable { onDismissOpError() })
             }
         }
     }
@@ -321,8 +321,8 @@ private fun NameTakenBadge() {
     val colors = CodegTheme.colors
     Text(
         stringResource(R.string.experts_name_taken_badge),
-        fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
+        fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }
 
@@ -331,10 +331,10 @@ private fun NameTakenBadge() {
 private fun linkCaption(state: ExpertLinkState?, copyMode: Boolean): Pair<String, Color>? {
     val colors = CodegTheme.colors
     return when (state) {
-        ExpertLinkState.LINKED_TO_CODEG -> if (copyMode) stringResource(R.string.experts_link_copied) to colors.textTertiary else stringResource(R.string.experts_link_linked) to colors.accent
-        ExpertLinkState.LINKED_ELSEWHERE -> stringResource(R.string.experts_link_elsewhere) to colors.textTertiary
-        ExpertLinkState.BLOCKED_BY_REAL_DIRECTORY -> stringResource(R.string.experts_link_blocked) to colors.textTertiary
-        ExpertLinkState.BROKEN -> stringResource(R.string.experts_link_broken) to colors.danger
+        ExpertLinkState.LINKED_TO_CODEG -> if (copyMode) stringResource(R.string.experts_link_copied) to colors.ink3 else stringResource(R.string.experts_link_linked) to colors.accent
+        ExpertLinkState.LINKED_ELSEWHERE -> stringResource(R.string.experts_link_elsewhere) to colors.ink3
+        ExpertLinkState.BLOCKED_BY_REAL_DIRECTORY -> stringResource(R.string.experts_link_blocked) to colors.ink3
+        ExpertLinkState.BROKEN -> stringResource(R.string.experts_link_broken) to colors.bad
         ExpertLinkState.UNKNOWN, ExpertLinkState.NOT_LINKED, null -> null
     }
 }

@@ -69,10 +69,10 @@ private fun AgentRow(agent: AcpAgentInfo, onToggle: (Boolean) -> Unit, onOpen: (
         AgentAvatar(agent.agentType, size = 38.dp)
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(agent.name.ifEmpty { agent.agentType.displayName }, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                agent.installedVersion?.let { Text("v$it", fontSize = 11.sp, color = colors.textTertiary) }
+                Text(agent.name.ifEmpty { agent.agentType.displayName }, fontSize = 15.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                agent.installedVersion?.let { Text("v$it", fontSize = 11.sp, color = colors.ink3) }
             }
-            if (agent.description.isNotEmpty()) Text(agent.description, fontSize = 12.sp, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (agent.description.isNotEmpty()) Text(agent.description, fontSize = 12.sp, color = colors.ink3, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Switch(
             checked = agent.enabled,
@@ -83,7 +83,7 @@ private fun AgentRow(agent: AcpAgentInfo, onToggle: (Boolean) -> Unit, onOpen: (
         Icon(
             Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
-            tint = colors.textTertiary,
+            tint = colors.ink3,
             modifier = Modifier.size(18.dp),
         )
     }
@@ -96,16 +96,16 @@ private fun ToggleFailureCard(failure: ToggleFailure, onOpen: () -> Unit, onDism
     val colors = CodegTheme.colors
     Column(
         Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .background(colors.danger.copy(alpha = 0.10f)).padding(12.dp),
+            .background(colors.bad.copy(alpha = 0.10f)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(failure.message, fontSize = 12.sp, color = colors.danger)
-        if (failure.staleBinding) Text(stringResource(R.string.agents_toggle_resave_hint), fontSize = 12.sp, color = colors.textSecondary)
+        Text(failure.message, fontSize = 12.sp, color = colors.bad)
+        if (failure.staleBinding) Text(stringResource(R.string.agents_toggle_resave_hint), fontSize = 12.sp, color = colors.ink2)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (failure.staleBinding) {
                 androidx.compose.material3.TextButton(onClick = onOpen) { Text(stringResource(R.string.agents_toggle_open_agent), color = colors.accent) }
             }
-            androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_dismiss), color = colors.textSecondary) }
+            androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_dismiss), color = colors.ink2) }
         }
     }
 }

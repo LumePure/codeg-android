@@ -110,7 +110,7 @@ fun TaskBoardContent(
             Text(
                 stringResource(R.string.board_version_unconfirmed),
                 fontSize = 12.sp,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
             )
         }
@@ -141,7 +141,7 @@ fun TaskBoardContent(
                             error.userMessage(context),
                         ).joinToString(" · "),
                         fontSize = 12.sp,
-                        color = colors.danger,
+                        color = colors.bad,
                         maxLines = 2,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
                     )
@@ -185,7 +185,7 @@ private fun Toolbar(ui: TaskBoardUi, viewModel: TaskBoardViewModel) {
         if (ui.fixedFolderId == null) {
             Box {
                 IconButton(onClick = { folderOpen = true }) {
-                    Icon(Icons.Rounded.Folder, stringResource(R.string.board_filter_all_folders), tint = if (ui.view.effectiveFolder != null) colors.accent else colors.textSecondary)
+                    Icon(Icons.Rounded.Folder, stringResource(R.string.board_filter_all_folders), tint = if (ui.view.effectiveFolder != null) colors.accent else colors.ink2)
                 }
                 DropdownMenu(expanded = folderOpen, onDismissRequest = { folderOpen = false }) {
                     DropdownMenuItem(
@@ -206,10 +206,10 @@ private fun Toolbar(ui: TaskBoardUi, viewModel: TaskBoardViewModel) {
         Box {
             val active = ui.filter.time != TaskTimeRange.ALL || ui.filter.showCanceled || ui.filter.showArchived
             IconButton(onClick = { filterOpen = true }) {
-                Icon(Icons.Rounded.FilterList, stringResource(R.string.board_filter), tint = if (active) colors.accent else colors.textSecondary)
+                Icon(Icons.Rounded.FilterList, stringResource(R.string.board_filter), tint = if (active) colors.accent else colors.ink2)
             }
             DropdownMenu(expanded = filterOpen, onDismissRequest = { filterOpen = false }) {
-                Text(stringResource(R.string.board_filter_time), fontSize = 12.sp, color = colors.textTertiary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                Text(stringResource(R.string.board_filter_time), fontSize = 12.sp, color = colors.ink3, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                 TaskTimeRange.entries.forEach { r ->
                     DropdownMenuItem(
                         text = { Text(stringResource(timeRangeRes(r))) },
@@ -236,12 +236,12 @@ private fun Toolbar(ui: TaskBoardUi, viewModel: TaskBoardViewModel) {
                 viewModel.settings.open(scope, ui.folders.firstOrNull { it.id == scope }?.defaultAgentType?.wire)
             },
             enabled = ui.writable == CapabilityState.SUPPORTED,
-        ) { Icon(Icons.Rounded.Tune, stringResource(R.string.board_settings_title), tint = colors.textSecondary) }
+        ) { Icon(Icons.Rounded.Tune, stringResource(R.string.board_settings_title), tint = colors.ink2) }
         Box {
             var addOpen by remember { mutableStateOf(false) }
             val target = ui.fixedFolderId ?: ui.view.effectiveFolder ?: ui.folders.firstOrNull()?.id
             IconButton(onClick = { addOpen = true }, enabled = ui.writable == CapabilityState.SUPPORTED) {
-                Icon(Icons.Rounded.Add, stringResource(R.string.board_new), tint = if (ui.writable == CapabilityState.SUPPORTED) colors.accent else colors.textTertiary)
+                Icon(Icons.Rounded.Add, stringResource(R.string.board_new), tint = if (ui.writable == CapabilityState.SUPPORTED) colors.accent else colors.ink3)
             }
             DropdownMenu(expanded = addOpen, onDismissRequest = { addOpen = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.board_new)) }, onClick = { addOpen = false; viewModel.writes.openNew(target) })
@@ -312,7 +312,7 @@ private fun Columns(
                     val accent = c == BoardColumn.ATTENTION && ui.view.attentionCount > 0
                     Text(
                         "${stringResource(columnTitleRes(c))} $count",
-                        color = if (accent) colors.accent else if (pager.currentPage == i) colors.textPrimary else colors.textSecondary,
+                        color = if (accent) colors.accent else if (pager.currentPage == i) colors.ink else colors.ink2,
                         fontWeight = if (accent) FontWeight.SemiBold else FontWeight.Normal,
                     )
                 })
@@ -332,7 +332,7 @@ private fun ColumnHeader(c: BoardColumn, ui: TaskBoardUi) {
     Text(
         "${stringResource(columnTitleRes(c))} · $count",
         fontWeight = FontWeight.SemiBold,
-        color = if (accent) colors.accent else colors.textPrimary,
+        color = if (accent) colors.accent else colors.ink,
         modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
     )
 }
@@ -372,7 +372,7 @@ private fun ColumnList(
             item("empty") {
                 Text(
                     stringResource(if (ui.query.isBlank()) columnEmptyRes(c) else R.string.board_search_empty_column),
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
                 )
             }

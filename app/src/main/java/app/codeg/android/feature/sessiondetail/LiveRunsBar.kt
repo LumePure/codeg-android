@@ -71,7 +71,7 @@ fun LiveRunsBar(
     Row(
         Modifier
             .fillMaxWidth()
-            .background(colors.bgElevated.copy(alpha = 0.92f))
+            .background(colors.surface.copy(alpha = 0.92f))
             .padding(horizontal = 12.dp, vertical = 2.dp),
     ) {
         Row(
@@ -83,7 +83,7 @@ fun LiveRunsBar(
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Icon(Icons.Rounded.Timelapse, contentDescription = null, tint = colors.accent, modifier = Modifier.size(14.dp))
-            Text(res.getQuantityString(R.plurals.live_runs_count, runs.count, runs.count), fontSize = 12.sp, color = colors.textSecondary)
+            Text(res.getQuantityString(R.plurals.live_runs_count, runs.count, runs.count), fontSize = 12.sp, color = colors.ink2)
         }
     }
     if (open) LiveRunsSheet(runs, agentName, onStopTask, onOpenConversation, onDismiss = { open = false })
@@ -100,7 +100,7 @@ private fun LiveRunsSheet(
 ) {
     val colors = CodegTheme.colors
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = colors.surface) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -157,8 +157,8 @@ private fun LiveRunsSheet(
 private fun RunGroupTitle(title: String, count: Int) {
     val colors = CodegTheme.colors
     Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textSecondary)
-        Text("$count", fontSize = 12.sp, color = colors.textTertiary)
+        Text(title, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink2)
+        Text("$count", fontSize = 12.sp, color = colors.ink3)
     }
 }
 
@@ -170,10 +170,10 @@ private fun RunRow(icon: ImageVector, name: String, meta: String, trailing: (@Co
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = if (dim) colors.textTertiary else colors.accent, modifier = Modifier.size(18.dp))
+        Icon(icon, contentDescription = null, tint = if (dim) colors.ink3 else colors.accent, modifier = Modifier.size(18.dp))
         Column(Modifier.weight(1f)) {
-            Text(name, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (meta.isNotEmpty()) Text(meta, fontSize = 12.sp, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(name, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (meta.isNotEmpty()) Text(meta, fontSize = 12.sp, color = colors.ink3, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         trailing?.invoke()
     }
@@ -234,11 +234,11 @@ private fun AsyncTaskRow(task: AsyncTaskRecord, agentName: String, onStopTask: (
                     enabled = !stopping,
                 ) {
                     if (stopping) {
-                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.textSecondary)
+                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = colors.ink2)
                     } else {
-                        Icon(Icons.Rounded.Stop, contentDescription = null, tint = colors.danger, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Stop, contentDescription = null, tint = colors.bad, modifier = Modifier.size(16.dp))
                     }
-                    Text(stringResource(R.string.async_task_stop), fontSize = 13.sp, color = colors.danger, modifier = Modifier.padding(start = 4.dp))
+                    Text(stringResource(R.string.async_task_stop), fontSize = 13.sp, color = colors.bad, modifier = Modifier.padding(start = 4.dp))
                 }
             }
         } else {

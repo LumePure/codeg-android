@@ -69,12 +69,12 @@ internal fun ComposerSuggestionPanel(
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 6.dp)
             .clip(shape)
-            .background(colors.bgElevated)
-            .border(0.5.dp, colors.surfaceStroke, shape),
+            .background(colors.surface)
+            .border(0.5.dp, colors.edge, shape),
     ) {
         if (state is ComposerPanelState.Mention) {
             TabStrip(active = state.tab, counts = state.counts, onSelect = onSelectTab)
-            HorizontalDivider(thickness = Dp.Hairline, color = colors.surfaceStroke)
+            HorizontalDivider(thickness = Dp.Hairline, color = colors.edge)
         }
         val listState = rememberLazyListState()
         LaunchedEffect(state.highlighted, state.rows.size) {
@@ -131,7 +131,7 @@ private fun TabStrip(active: MentionTab, counts: Map<MentionTab, Int>, onSelect:
             Row(
                 Modifier
                     .clip(CircleShape)
-                    .background(if (isActive) colors.accentDim else colors.bgElevated)
+                    .background(if (isActive) colors.accentSoft else colors.surface)
                     .clickable(role = Role.Tab) { onSelect(tab) }
                     .semantics { selected = isActive }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -143,11 +143,11 @@ private fun TabStrip(active: MentionTab, counts: Map<MentionTab, Int>, onSelect:
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (isActive) colors.textPrimary else colors.textSecondary,
+                    color = if (isActive) colors.ink else colors.ink2,
                 )
                 val count = counts[tab] ?: 0
                 if (count > 0) {
-                    Text("$count", fontSize = 11.sp, lineHeight = 14.sp, color = colors.textTertiary)
+                    Text("$count", fontSize = 11.sp, lineHeight = 14.sp, color = colors.ink3)
                 }
             }
         }
@@ -161,7 +161,7 @@ private fun SuggestionRow(row: ComposerSuggestionRow, highlighted: Boolean, skil
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (highlighted) colors.accentDim else colors.bgElevated)
+            .background(if (highlighted) colors.accentSoft else colors.surface)
             .clickable(onClick = onClick)
             .heightIn(min = 40.dp)
             .padding(horizontal = 10.dp, vertical = 8.dp),
@@ -186,29 +186,29 @@ private fun SuggestionRow(row: ComposerSuggestionRow, highlighted: Boolean, skil
                     overflow = TextOverflow.Ellipsis,
                 )
                 ComposerInvocations.commandInputHint(row.command)?.let { hint ->
-                    Text(hint, fontSize = 12.sp, lineHeight = 16.sp, fontFamily = FontFamily.Monospace, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(hint, fontSize = 12.sp, lineHeight = 16.sp, fontFamily = FontFamily.Monospace, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Detail(row.command.description.orEmpty(), colors.textSecondary)
+                Detail(row.command.description.orEmpty(), colors.ink2)
             }
             is ComposerSuggestionRow.Skill -> {
                 Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) { SkillIcon() }
                 Title(row.skill.name.ifEmpty { row.skill.id })
-                Detail(row.skill.description ?: (row.prefix.text + row.skill.id), colors.textSecondary)
+                Detail(row.skill.description ?: (row.prefix.text + row.skill.id), colors.ink2)
             }
             is ComposerSuggestionRow.File -> {
                 Icon(
                     if (row.entry.isDir) Icons.Rounded.Folder else Icons.Rounded.Description,
                     contentDescription = null,
-                    tint = colors.textSecondary,
+                    tint = colors.ink2,
                     modifier = Modifier.size(18.dp),
                 )
                 Title(row.entry.displayName)
-                Detail(row.entry.path, colors.textTertiary)
+                Detail(row.entry.path, colors.ink3)
             }
             is ComposerSuggestionRow.Agent -> {
                 AgentIcon(row.agent.agentType, size = 18.dp)
                 Title(row.agent.label)
-                row.agent.detail?.let { Detail(it, colors.textTertiary) }
+                row.agent.detail?.let { Detail(it, colors.ink3) }
             }
         }
     }
@@ -231,7 +231,7 @@ private fun Title(text: String) {
         fontSize = 14.sp,
         lineHeight = 18.sp,
         fontWeight = FontWeight.Medium,
-        color = CodegTheme.colors.textPrimary,
+        color = CodegTheme.colors.ink,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -263,8 +263,8 @@ private fun StatusRow(text: String, spinner: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (spinner) {
-            CircularProgressIndicator(color = colors.textTertiary, strokeWidth = 1.5.dp, modifier = Modifier.size(12.dp))
+            CircularProgressIndicator(color = colors.ink3, strokeWidth = 1.5.dp, modifier = Modifier.size(12.dp))
         }
-        Text(text, fontSize = 12.sp, lineHeight = 16.sp, color = colors.textTertiary)
+        Text(text, fontSize = 12.sp, lineHeight = 16.sp, color = colors.ink3)
     }
 }

@@ -49,8 +49,8 @@ fun SearchResultsView(parsed: SearchOutput.Parsed, query: String?, raw: String) 
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.codeSurface)
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp)),
+            .background(colors.fill)
+            .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
@@ -61,12 +61,12 @@ fun SearchResultsView(parsed: SearchOutput.Parsed, query: String?, raw: String) 
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textTertiary,
+                color = colors.ink3,
                 modifier = Modifier.weight(1f),
             )
             CopyButton(raw)
         }
-        HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+        HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
 
         Column(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp),
@@ -83,7 +83,7 @@ fun SearchResultsView(parsed: SearchOutput.Parsed, query: String?, raw: String) 
         }
 
         if (parsed.hiddenCount > 0 || parsed.notes.isNotEmpty()) {
-            HorizontalDivider(thickness = 0.5.dp, color = colors.hairline)
+            HorizontalDivider(thickness = 0.5.dp, color = colors.hair)
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -92,11 +92,11 @@ fun SearchResultsView(parsed: SearchOutput.Parsed, query: String?, raw: String) 
                     Text(
                         stringResource(R.string.search_results_more, parsed.hiddenCount),
                         fontSize = 11.sp,
-                        color = colors.textTertiary,
+                        color = colors.ink3,
                     )
                 }
                 parsed.notes.forEach { note ->
-                    Text(note, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary)
+                    Text(note, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3)
                 }
             }
         }
@@ -119,7 +119,7 @@ private fun PathRow(path: String, heading: Boolean = false) {
         fontFamily = FontFamily.Monospace,
         fontSize = 11.5.sp,
         fontWeight = if (heading) FontWeight.SemiBold else FontWeight.Normal,
-        color = if (heading) colors.accent else colors.textSecondary,
+        color = if (heading) colors.accent else colors.ink2,
         modifier = Modifier.padding(horizontal = 10.dp, vertical = if (heading) 3.dp else 0.dp),
     )
 }
@@ -138,11 +138,11 @@ private fun MatchRow(line: SearchOutput.MatchLine, query: String?) {
             text = line.line?.toString().orEmpty(),
             fontFamily = FontFamily.Monospace,
             fontSize = 11.sp,
-            color = colors.textTertiary,
+            color = colors.ink3,
             textAlign = TextAlign.End,
             modifier = Modifier.width(44.dp).padding(end = 8.dp),
         )
-        Text(text, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.textSecondary)
+        Text(text, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = colors.ink2)
     }
 }
 

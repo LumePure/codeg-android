@@ -168,7 +168,7 @@ private fun Diagram(rendering: MermaidRendering, source: String, column: Float, 
             .fillMaxWidth()
             .clip(BlockShape)
             .background(surface)
-            .border(0.5.dp, colors.hairline, BlockShape)
+            .border(0.5.dp, colors.hair, BlockShape)
             .combinedClickable(
                 role = Role.Image,
                 onClickLabel = stringResource(R.string.rich_view_fullscreen),
@@ -202,7 +202,7 @@ private fun Diagram(rendering: MermaidRendering, source: String, column: Float, 
         Icon(
             Icons.Rounded.OpenInFull,
             contentDescription = null,
-            tint = colors.textTertiary,
+            tint = colors.ink3,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .clip(CircleShape)
@@ -221,11 +221,11 @@ private fun Placeholder() {
             .fillMaxWidth()
             .height(PlaceholderHeight)
             .clip(BlockShape)
-            .background(colors.bgElevated)
-            .border(0.5.dp, colors.hairline, BlockShape),
+            .background(colors.surface)
+            .border(0.5.dp, colors.hair, BlockShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(stringResource(R.string.rich_mermaid_rendering), fontSize = 13.sp, color = colors.textTertiary)
+        Text(stringResource(R.string.rich_mermaid_rendering), fontSize = 13.sp, color = colors.ink3)
     }
 }
 
@@ -237,8 +237,8 @@ private fun ErrorCard(message: String?, source: String, onRetry: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .clip(BlockShape)
-            .background(colors.danger.copy(alpha = 0.06f))
-            .border(0.75.dp, colors.danger.copy(alpha = 0.3f), BlockShape)
+            .background(colors.bad.copy(alpha = 0.06f))
+            .border(0.75.dp, colors.bad.copy(alpha = 0.3f), BlockShape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -247,11 +247,11 @@ private fun ErrorCard(message: String?, source: String, onRetry: () -> Unit) {
                 stringResource(R.string.rich_mermaid_error, message ?: stringResource(R.string.rich_mermaid_error_generic)),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
-                color = colors.danger,
+                color = colors.bad,
                 modifier = Modifier.weight(1f),
             )
             OutlinedButton(onClick = onRetry, modifier = Modifier.heightIn(min = 32.dp)) {
-                Text(stringResource(R.string.common_retry), fontSize = 12.sp, color = colors.textPrimary)
+                Text(stringResource(R.string.common_retry), fontSize = 12.sp, color = colors.ink)
             }
         }
         Row(
@@ -262,13 +262,13 @@ private fun ErrorCard(message: String?, source: String, onRetry: () -> Unit) {
             Icon(
                 Icons.Rounded.ChevronRight,
                 contentDescription = null,
-                tint = colors.textTertiary,
+                tint = colors.ink3,
                 modifier = Modifier.size(14.dp).rotate(if (showSource) 90f else 0f),
             )
             Text(
                 stringResource(if (showSource) R.string.rich_hide_source else R.string.rich_show_source),
                 fontSize = 12.sp,
-                color = colors.textTertiary,
+                color = colors.ink3,
             )
         }
         AnimatedVisibility(visible = showSource) {

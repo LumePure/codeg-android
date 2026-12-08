@@ -39,6 +39,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 @Composable
 fun GeneralContent(viewModel: GeneralViewModel = hiltViewModel()) {
@@ -61,8 +62,8 @@ fun GeneralContent(viewModel: GeneralViewModel = hiltViewModel()) {
                     },
                     colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
-                        headlineColor = colors.textPrimary,
-                        supportingColor = colors.textTertiary,
+                        headlineColor = colors.ink,
+                        supportingColor = colors.ink3,
                     ),
                 )
             }
@@ -74,8 +75,8 @@ fun GeneralContent(viewModel: GeneralViewModel = hiltViewModel()) {
 private fun Section(title: String, content: @Composable () -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title, style = MaterialTheme.typography.labelLarge, color = colors.textTertiary, modifier = Modifier.padding(start = 12.dp, bottom = 4.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))) { content() }
+        Text(title, style = CodegType.Label, color = colors.ink3, modifier = Modifier.padding(start = 12.dp, bottom = 4.dp))
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))) { content() }
     }
 }
 
@@ -94,8 +95,8 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
         },
         colors = ListItemDefaults.colors(
             containerColor = Color.Transparent,
-            headlineColor = colors.textPrimary,
-            supportingColor = colors.textTertiary,
+            headlineColor = colors.ink,
+            supportingColor = colors.ink3,
         ),
         modifier = Modifier.clickable { onChange(!checked) },
     )
@@ -106,7 +107,7 @@ private fun Stepper(value: Int, onDec: () -> Unit, onInc: () -> Unit) {
     val colors = CodegTheme.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         StepButton(Icons.Rounded.Remove, onDec)
-        Text("$value", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, modifier = Modifier.padding(horizontal = 8.dp))
+        Text("$value", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, modifier = Modifier.padding(horizontal = 8.dp))
         StepButton(Icons.Rounded.Add, onInc)
     }
 }
@@ -118,8 +119,8 @@ private fun StepButton(icon: androidx.compose.ui.graphics.vector.ImageVector, on
         onClick = onClick,
         modifier = Modifier.size(36.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = colors.textPrimary.copy(alpha = 0.06f),
-            contentColor = colors.textPrimary,
+            containerColor = colors.ink.copy(alpha = 0.06f),
+            contentColor = colors.ink,
         ),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))

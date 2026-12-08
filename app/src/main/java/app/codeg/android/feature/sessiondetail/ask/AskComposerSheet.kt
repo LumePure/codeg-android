@@ -95,7 +95,7 @@ fun AskComposerSheet(
     ModalBottomSheet(
         onDismissRequest = { if (!sending) onDismiss() },
         sheetState = sheetState,
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
     ) {
         Column(
             Modifier
@@ -105,9 +105,9 @@ fun AskComposerSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(stringResource(R.string.ask_about_this), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-            Text(stringResource(R.string.ask_composer_hint), fontSize = 13.sp, color = colors.textSecondary)
-            Text(stringResource(R.string.ask_agent), fontSize = 12.sp, color = colors.textTertiary)
+            Text(stringResource(R.string.ask_about_this), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+            Text(stringResource(R.string.ask_composer_hint), fontSize = 13.sp, color = colors.ink2)
+            Text(stringResource(R.string.ask_agent), fontSize = 12.sp, color = colors.ink3)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(agents, key = { it.type.wire }) { choice ->
                     FilterChip(
@@ -130,11 +130,11 @@ fun AskComposerSheet(
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
             val shownError = error ?: if (!available) stringResource(R.string.ask_unsupported) else null
-            shownError?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+            shownError?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.weight(1f))
                 TextButton(onClick = onDismiss, enabled = !sending) {
-                    Text(stringResource(R.string.common_cancel), color = colors.textSecondary)
+                    Text(stringResource(R.string.common_cancel), color = colors.ink2)
                 }
                 Button(
                     enabled = available && field.text.isNotBlank() && !sending,
@@ -142,7 +142,7 @@ fun AskComposerSheet(
                     onClick = { onSubmit(field.text, agents.firstOrNull { it.type.wire == agent }?.type ?: defaultAgent) },
                 ) {
                     if (sending) {
-                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.textPrimary)
+                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.ink)
                     } else {
                         Text(stringResource(R.string.ask_action))
                     }

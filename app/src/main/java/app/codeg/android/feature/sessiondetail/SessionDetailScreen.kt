@@ -137,6 +137,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * How close to the head of the list the viewport has to come before the next page
@@ -586,7 +587,7 @@ fun SessionDetailScreen(
                                     Text(stringResource(awaitingLabel(awaiting)), fontSize = 12.sp, color = AwaitingColor, maxLines = 1)
                                 }
                             } else if (ui.summary?.isAsk == true) {
-                                Text(stringResource(R.string.ask_conversation_subtitle), fontSize = 12.sp, color = colors.textTertiary, maxLines = 1)
+                                Text(stringResource(R.string.ask_conversation_subtitle), fontSize = 12.sp, color = colors.ink3, maxLines = 1)
                             }
                         }
                     },
@@ -595,7 +596,7 @@ fun SessionDetailScreen(
                             Icon(
                                 Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = stringResource(R.string.common_back),
-                                tint = colors.textPrimary,
+                                tint = colors.ink,
                             )
                         }
                     },
@@ -616,7 +617,7 @@ fun SessionDetailScreen(
                                 Icon(
                                     Icons.AutoMirrored.Rounded.FormatListBulleted,
                                     contentDescription = stringResource(R.string.message_nav_title),
-                                    tint = colors.textPrimary,
+                                    tint = colors.ink,
                                 )
                             }
                         }
@@ -626,7 +627,7 @@ fun SessionDetailScreen(
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
-                        titleContentColor = colors.textPrimary,
+                        titleContentColor = colors.ink,
                     ),
                 )
                 // Where the web docks it: over the transcript, since it is about the session as a
@@ -947,14 +948,14 @@ private fun OlderHistoryRow(loading: Boolean) {
             CircularProgressIndicator(
                 Modifier.size(14.dp),
                 strokeWidth = 1.5.dp,
-                color = colors.textTertiary,
+                color = colors.ink3,
             )
             Spacer(Modifier.width(8.dp))
         }
         Text(
             stringResource(R.string.session_older_history),
             fontSize = 12.sp,
-            color = colors.textTertiary,
+            color = colors.ink3,
         )
     }
 }
@@ -967,8 +968,8 @@ private fun JumpToLatestButton(onClick: () -> Unit) {
         Modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(colors.bgElevated.copy(alpha = 0.96f))
-            .border(0.5.dp, colors.surfaceStroke, CircleShape)
+            .background(colors.surface.copy(alpha = 0.96f))
+            .border(0.5.dp, colors.edge, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -987,10 +988,10 @@ private fun SendStatusLine(status: String) {
     Text(
         text = status,
         fontSize = 12.sp,
-        color = colors.textTertiary,
+        color = colors.ink3,
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.bgElevated.copy(alpha = 0.92f))
+            .background(colors.surface.copy(alpha = 0.92f))
             .padding(horizontal = 16.dp, vertical = 4.dp),
     )
 }
@@ -1014,7 +1015,7 @@ private fun FeedbackNotesStrip(notes: List<FeedbackNote>) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(colors.bgElevated.copy(alpha = 0.92f))
+            .background(colors.surface.copy(alpha = 0.92f))
             // A long turn can collect more notes than the composer should give up room for.
             .heightIn(max = 104.dp)
             .verticalScroll(scroll)
@@ -1026,7 +1027,7 @@ private fun FeedbackNotesStrip(notes: List<FeedbackNote>) {
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.codeSurface)
+                    .background(colors.fill)
                     .padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1036,13 +1037,13 @@ private fun FeedbackNotesStrip(notes: List<FeedbackNote>) {
                 Icon(
                     imageVector = if (note.isDelivered) Icons.Rounded.Check else Icons.Rounded.Schedule,
                     contentDescription = null,
-                    tint = if (note.isDelivered) colors.accent else colors.textTertiary,
+                    tint = if (note.isDelivered) colors.accent else colors.ink3,
                     modifier = Modifier.size(13.dp),
                 )
                 Text(
                     note.text,
                     fontSize = 12.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -1050,7 +1051,7 @@ private fun FeedbackNotesStrip(notes: List<FeedbackNote>) {
                 Text(
                     stringResource(if (note.isDelivered) R.string.feedback_read else R.string.feedback_waiting),
                     fontSize = 11.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                 )
             }
         }
@@ -1076,7 +1077,7 @@ private fun QueueStrip(
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(colors.bgElevated.copy(alpha = 0.92f))
+                .background(colors.surface.copy(alpha = 0.92f))
                 .padding(start = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1084,14 +1085,14 @@ private fun QueueStrip(
             Icon(
                 Icons.Rounded.PauseCircle,
                 contentDescription = null,
-                tint = colors.textSecondary,
+                tint = colors.ink2,
                 modifier = Modifier.size(14.dp),
             )
             Text(
                 stringResource(R.string.queue_paused),
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -1104,7 +1105,7 @@ private fun QueueStrip(
     Column(
         Modifier
             .fillMaxWidth()
-            .background(colors.bgElevated.copy(alpha = 0.92f))
+            .background(colors.surface.copy(alpha = 0.92f))
             .heightIn(max = 112.dp)
             .verticalScroll(scroll)
             .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -1115,19 +1116,19 @@ private fun QueueStrip(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.codeSurface)
+                    .background(colors.fill)
                     .padding(start = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text("#${index + 1}", fontSize = 11.sp, color = colors.textTertiary)
+                Text("#${index + 1}", fontSize = 11.sp, color = colors.ink3)
                 Text(
                     // Queued text is in its wire form; a mention reads as its label here.
                     ComposerReferenceCodec.foldLinks(item.text).ifEmpty {
                         pluralStringResource(R.plurals.queue_images, item.attachments.size, item.attachments.size)
                     },
                     fontSize = 12.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -1136,7 +1137,7 @@ private fun QueueStrip(
                     Icon(
                         Icons.Rounded.Edit,
                         contentDescription = stringResource(R.string.queue_edit),
-                        tint = colors.textTertiary,
+                        tint = colors.ink3,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -1144,7 +1145,7 @@ private fun QueueStrip(
                     Icon(
                         Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.queue_remove),
-                        tint = colors.textTertiary,
+                        tint = colors.ink3,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -1164,11 +1165,11 @@ private fun TaskDrivenBanner(taskId: Int, onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.board_driven_by_task, taskId), style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = colors.textPrimary)
-            Text(stringResource(R.string.board_driven_by_task_hint), style = androidx.compose.material3.MaterialTheme.typography.labelSmall, color = colors.textSecondary)
+            Text(stringResource(R.string.board_driven_by_task, taskId), style = androidx.compose.material3.CodegType.Caption, color = colors.ink)
+            Text(stringResource(R.string.board_driven_by_task_hint), style = androidx.compose.material3.CodegType.Micro, color = colors.ink2)
         }
         IconButton(onClick = onDismiss) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.textSecondary)
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.ink2)
         }
     }
 }
@@ -1179,18 +1180,18 @@ private fun NoticeBanner(message: String, onDismiss: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(colors.danger.copy(alpha = 0.14f))
+            .background(colors.bad.copy(alpha = 0.14f))
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             message,
-            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-            color = colors.textPrimary,
+            style = androidx.compose.material3.CodegType.Caption,
+            color = colors.ink,
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onDismiss) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.textSecondary)
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.ink2)
         }
     }
 }
@@ -1200,7 +1201,7 @@ private fun NoticeBanner(message: String, onDismiss: () -> Unit) {
 private fun AttachmentStrip(attachments: List<Attachment>, onRemove: (String) -> Unit) {
     val colors = CodegTheme.colors
     LazyRow(
-        Modifier.fillMaxWidth().background(colors.bgElevated.copy(alpha = 0.92f)).padding(horizontal = 10.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().background(colors.surface.copy(alpha = 0.92f)).padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(attachments, key = { it.id }) { att ->
@@ -1214,12 +1215,12 @@ private fun AttachmentStrip(attachments: List<Attachment>, onRemove: (String) ->
                 if (bitmap != null) {
                     Image(bitmap, contentDescription = stringResource(R.string.sessiondetail_attachment), contentScale = ContentScale.Crop, modifier = Modifier.size(60.dp).clip(RoundedCornerShape(10.dp)))
                 } else {
-                    Box(Modifier.size(60.dp).clip(RoundedCornerShape(10.dp)).background(colors.codeSurface))
+                    Box(Modifier.size(60.dp).clip(RoundedCornerShape(10.dp)).background(colors.fill))
                 }
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(2.dp).size(18.dp).clip(RoundedCornerShape(50)).background(colors.bg.copy(alpha = 0.7f)).clickable { onRemove(att.id) },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_remove), tint = colors.textPrimary, modifier = Modifier.size(12.dp)) }
+                ) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_remove), tint = colors.ink, modifier = Modifier.size(12.dp)) }
             }
         }
     }

@@ -190,17 +190,17 @@ fun AgentDetailContent(
         val colors = CodegTheme.colors
         AlertDialog(
             onDismissRequest = { viewModel.dismissBindingConflict() },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.agents_binding_changed_title), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.agents_binding_changed_body), color = colors.textSecondary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.agents_binding_changed_title), color = colors.ink) },
+            text = { Text(stringResource(R.string.agents_binding_changed_body), color = colors.ink2) },
             confirmButton = {
                 TextButton(onClick = { viewModel.overwriteBinding() }) {
-                    Text(stringResource(R.string.agents_binding_overwrite), color = colors.danger)
+                    Text(stringResource(R.string.agents_binding_overwrite), color = colors.bad)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.dismissBindingConflict() }) {
-                    Text(stringResource(R.string.agents_binding_discard), color = colors.textSecondary)
+                    Text(stringResource(R.string.agents_binding_discard), color = colors.ink2)
                 }
             },
         )
@@ -220,11 +220,11 @@ internal fun CustomAgentNote(@StringRes text: Int) {
     Text(
         stringResource(text),
         fontSize = 13.sp,
-        color = colors.textTertiary,
+        color = colors.ink3,
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(colors.bgElevated.copy(alpha = 0.5f))
+            .background(colors.surface.copy(alpha = 0.5f))
             .padding(14.dp),
     )
 }
@@ -234,7 +234,7 @@ private fun AgentHeader(state: AgentDetailState, onToggle: (Boolean) -> Unit) {
     val colors = CodegTheme.colors
     val agent = state.agent
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(16.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -242,7 +242,7 @@ private fun AgentHeader(state: AgentDetailState, onToggle: (Boolean) -> Unit) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     agent.name.ifEmpty { agent.agentType.displayName },
-                    fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary,
+                    fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 VersionLine(state)
@@ -255,7 +255,7 @@ private fun AgentHeader(state: AgentDetailState, onToggle: (Boolean) -> Unit) {
             )
         }
         if (agent.description.isNotEmpty()) {
-            Text(agent.description, fontSize = 13.sp, color = colors.textTertiary)
+            Text(agent.description, fontSize = 13.sp, color = colors.ink3)
         }
         // `available` is the platform/runtime gate, never the install one: the server hardcodes
         // it true for every npx agent (`commands/acp.rs`), which is both ACP adapters. So this
@@ -264,13 +264,13 @@ private fun AgentHeader(state: AgentDetailState, onToggle: (Boolean) -> Unit) {
         // adapter split has to say is said by [AdapterNote], just below.
         if (!agent.available) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.danger, modifier = Modifier.size(16.dp))
-                Text(stringResource(R.string.agents_detail_unavailable), fontSize = 12.sp, color = colors.danger)
+                Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.bad, modifier = Modifier.size(16.dp))
+                Text(stringResource(R.string.agents_detail_unavailable), fontSize = 12.sp, color = colors.bad)
             }
         }
         state.adapter?.let { AdapterNote(it) }
         agent.configFilePath?.takeIf { it.isNotBlank() }?.let { path ->
-            Text(path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(path, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -293,7 +293,7 @@ private fun AdapterNote(adapter: AdapterInfo) {
     val colors = CodegTheme.colors
     val installed = adapter.adapterInstalled
     val nativePath = adapter.nativePath?.takeIf { it.isNotBlank() }
-    val tone = if (installed) colors.textTertiary else CursorActionableAmber
+    val tone = if (installed) colors.ink3 else CursorActionableAmber
     val text = when {
         installed && nativePath != null -> stringResource(
             R.string.agents_adapter_ready_with_native,
@@ -326,7 +326,7 @@ private fun AdapterNote(adapter: AdapterInfo) {
             fontWeight = FontWeight.SemiBold,
             color = tone,
         )
-        Text(text, fontSize = 12.sp, color = colors.textSecondary, lineHeight = 17.sp)
+        Text(text, fontSize = 12.sp, color = colors.ink2, lineHeight = 17.sp)
         // The one action a phone CAN take here. Everything else this card describes happens on
         // the desktop, so without the docs there is nowhere at all to go from a card that is
         // otherwise pure explanation.
@@ -366,7 +366,7 @@ private fun VersionLine(state: AgentDetailState) {
             stringResource(R.string.agents_detail_version_latest, installed, latest)
         else -> "v$installed"
     }
-    Text(text, fontSize = 12.sp, color = colors.textTertiary)
+    Text(text, fontSize = 12.sp, color = colors.ink3)
 }
 
 @Composable
@@ -376,8 +376,8 @@ private fun SaveBar(canSave: Boolean, saving: Boolean, error: String?, onSave: (
         // No navigation-bar inset here: this page sits above the app's own tab bar (or beside
         // the rail, whose frame already pads the inset), never against the system bar.
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            HorizontalDivider(color = colors.hairline)
-            error?.let { Text(it, fontSize = 12.sp, color = colors.danger) }
+            HorizontalDivider(color = colors.hair)
+            error?.let { Text(it, fontSize = 12.sp, color = colors.bad) }
             PrimaryButton(text = stringResource(R.string.common_save), onClick = onSave, enabled = canSave, loading = saving)
         }
     }
@@ -460,7 +460,7 @@ private fun ClaudePromptCacheSection(configText: String, vm: AgentsViewModel) {
                 vm.editDraft { d -> AgentConfig.setClaudePromptCacheTtl(d.configText, key, on)?.let { d.copy(configText = it) } ?: d }
             }
         }
-        if (!editable) Text(stringResource(R.string.agents_config_json_invalid_locked), fontSize = 12.sp, color = colors.danger)
+        if (!editable) Text(stringResource(R.string.agents_config_json_invalid_locked), fontSize = 12.sp, color = colors.bad)
     }
 }
 
@@ -481,13 +481,13 @@ private fun CodexSection(state: AgentDetailState, vm: AgentsViewModel) {
     // until the raw editor below closes the value.
     if (AgentToml.hasUnterminatedValue(d.codexConfigTomlText)) {
         FormSection(stringResource(R.string.agents_section_configuration)) {
-            Text(stringResource(R.string.agents_codex_toml_unterminated), fontSize = 13.sp, color = colors.danger)
+            Text(stringResource(R.string.agents_codex_toml_unterminated), fontSize = 13.sp, color = colors.bad)
         }
         return
     }
     FormSection(stringResource(R.string.agents_section_configuration)) {
         if (d.codexAuthMode == CodexAuthMode.CHATGPT_SUBSCRIPTION) {
-            Text(stringResource(R.string.agents_codex_chatgpt_signed_in), fontSize = 13.sp, color = colors.textSecondary)
+            Text(stringResource(R.string.agents_codex_chatgpt_signed_in), fontSize = 13.sp, color = colors.ink2)
             TonalAction(stringResource(R.string.agents_codex_switch_to_api_key)) { vm.setCodexAuthMode(CodexAuthMode.API_KEY) }
         } else {
             SelectField(
@@ -514,7 +514,7 @@ private fun CodexSection(state: AgentDetailState, vm: AgentsViewModel) {
                             BindingModelKeys.codexDefaultSlug(d.bindingModelRaw)?.let {
                                 ReadonlyRow(stringResource(R.string.agents_field_model), it)
                             }
-                            Text(stringResource(R.string.agents_codex_models_desktop_only), fontSize = 12.sp, color = colors.textTertiary)
+                            Text(stringResource(R.string.agents_codex_models_desktop_only), fontSize = 12.sp, color = colors.ink3)
                         } else {
                             // A plain slug (or none yet): the binding's model, edited here.
                             ModelField(d.model, { v -> vm.editDraft { it.copy(model = v) } }, stringResource(R.string.agents_field_model), state.modelSuggestions)
@@ -541,7 +541,7 @@ private fun CodexSection(state: AgentDetailState, vm: AgentsViewModel) {
                 stringResource(R.string.agents_codex_suppress_warning),
                 d.codexSuppressWarning ?: AgentToml.codexSuppressUnstableWarning(d.codexConfigTomlText),
             ) { on -> vm.setCodexSuppressWarning(on) }
-            Text(stringResource(R.string.agents_codex_suppress_warning_hint), fontSize = 12.sp, color = colors.textTertiary)
+            Text(stringResource(R.string.agents_codex_suppress_warning_hint), fontSize = 12.sp, color = colors.ink3)
         }
     }
 }
@@ -575,7 +575,7 @@ private fun GeminiSection(state: AgentDetailState, vm: AgentsViewModel) {
         )
         when (d.geminiAuthMode) {
             GeminiAuthMode.LOGIN_GOOGLE ->
-                Text(stringResource(R.string.agents_gemini_oauth_hint), fontSize = 12.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.agents_gemini_oauth_hint), fontSize = 12.sp, color = colors.ink3)
             GeminiAuthMode.CUSTOM -> {
                 CodegTextField(d.apiBaseUrl, { v -> vm.editDraft { it.copy(apiBaseUrl = v) } }, stringResource(R.string.agents_field_api_url), placeholder = "https://…", keyboardType = KeyboardType.Uri, mono = true)
                 SecretField(d.geminiApiKey, { v -> vm.editDraft { it.copy(geminiApiKey = v) } }, stringResource(R.string.agents_gemini_api_key))
@@ -707,7 +707,7 @@ private fun CodeBuddySection(state: AgentDetailState, vm: AgentsViewModel) {
             )
             val invalid = d.codeBuddyBaseUrl.trim().isNotEmpty() && !AgentConfig.isValidCodeBuddyBaseUrl(d.codeBuddyBaseUrl)
             if (invalid) {
-                Text(stringResource(R.string.agents_codebuddy_url_invalid), fontSize = 11.sp, color = colors.danger, modifier = Modifier.padding(start = 4.dp))
+                Text(stringResource(R.string.agents_codebuddy_url_invalid), fontSize = 11.sp, color = colors.bad, modifier = Modifier.padding(start = 4.dp))
             }
         }
     }
@@ -757,11 +757,11 @@ private fun GrokSection(state: AgentDetailState, vm: AgentsViewModel) {
         val configured = d.apiKey.trim().isNotEmpty()
         Text(
             stringResource(if (configured) R.string.agents_grok_api_key_configured else R.string.agents_grok_api_key_none),
-            fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp),
+            fontSize = 11.sp, color = colors.ink3, modifier = Modifier.padding(start = 4.dp),
         )
         Text(
             stringResource(R.string.agents_grok_api_key_caption),
-            fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp),
+            fontSize = 11.sp, color = colors.ink3, modifier = Modifier.padding(start = 4.dp),
         )
     }
 }
@@ -847,13 +847,13 @@ private fun CursorSection(state: AgentDetailState, vm: AgentsViewModel) {
             Caption(stringResource(R.string.agents_cursor_login_hint))
             val command = CursorConfig.loginCommand(auth?.binaryPath)
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.codeSurface)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.fill)
                     .padding(start = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     command,
-                    fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textPrimary,
+                    fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink,
                     modifier = Modifier.weight(1f),
                 )
                 CopyButton(command)
@@ -868,7 +868,7 @@ private fun CursorSection(state: AgentDetailState, vm: AgentsViewModel) {
             Caption(stringResource(R.string.agents_cursor_api_key_hint))
         }
         auth?.error?.takeIf { it.isNotEmpty() }?.let {
-            Text(it, fontSize = 11.sp, color = colors.danger, modifier = Modifier.padding(start = 4.dp))
+            Text(it, fontSize = 11.sp, color = colors.bad, modifier = Modifier.padding(start = 4.dp))
         }
     }
 
@@ -890,7 +890,7 @@ private fun CursorSection(state: AgentDetailState, vm: AgentsViewModel) {
             )
             if (modelsLoading) Caption(stringResource(R.string.agents_cursor_models_loading))
             modelsError?.takeIf { it.isNotEmpty() }?.let {
-                Text(it, fontSize = 11.sp, color = colors.danger, modifier = Modifier.padding(start = 4.dp))
+                Text(it, fontSize = 11.sp, color = colors.bad, modifier = Modifier.padding(start = 4.dp))
             }
         }
     }
@@ -918,14 +918,14 @@ private fun CursorSection(state: AgentDetailState, vm: AgentsViewModel) {
             label = stringResource(R.string.agents_cursor_allow_rules),
             rules = d.cursorAllowRules,
             placeholder = "Shell(ls)",
-            tone = colors.textPrimary,
+            tone = colors.ink,
             onChange = { rules -> vm.editDraft { it.copy(cursorAllowRules = rules) } },
         )
         RuleEditor(
             label = stringResource(R.string.agents_cursor_deny_rules),
             rules = d.cursorDenyRules,
             placeholder = "Shell(rm)",
-            tone = colors.danger,
+            tone = colors.bad,
             onChange = { rules -> vm.editDraft { it.copy(cursorDenyRules = rules) } },
         )
         Caption(stringResource(R.string.agents_cursor_rules_syntax))
@@ -943,7 +943,7 @@ private fun CursorStatusRow(auth: CursorAuthStatus?, loading: Boolean, onRefresh
     val tint = when {
         signedIn -> colors.accent
         installed -> CursorActionableAmber
-        else -> colors.textTertiary.copy(alpha = 0.5f)
+        else -> colors.ink3.copy(alpha = 0.5f)
     }
     val text = when {
         loading && auth == null -> stringResource(R.string.agents_cursor_status_checking)
@@ -955,7 +955,7 @@ private fun CursorStatusRow(auth: CursorAuthStatus?, loading: Boolean, onRefresh
         Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(tint))
         Text(
             text,
-            fontSize = 14.sp, color = colors.textPrimary, maxLines = 1,
+            fontSize = 14.sp, color = colors.ink, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         auth?.membership?.takeIf { it.isNotEmpty() }?.let {
@@ -995,7 +995,7 @@ private fun RuleEditor(
 ) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textSecondary)
+        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink2)
         rules.forEachIndexed { index, rule ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -1038,7 +1038,7 @@ private fun ColumnScope.ProviderPicker(state: AgentDetailState, vm: AgentsViewMo
     val colors = CodegTheme.colors
     state.providersError?.let { err ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.providers_load_failed, err), fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.providers_load_failed, err), fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
             Text(
                 stringResource(R.string.common_retry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                 color = colors.accent, modifier = Modifier.clickable { vm.retryProviders() },
@@ -1049,7 +1049,7 @@ private fun ColumnScope.ProviderPicker(state: AgentDetailState, vm: AgentsViewMo
     if (state.providers.isEmpty()) {
         Text(
             stringResource(if (state.providerSchema == ProviderSchema.V2) R.string.agents_provider_none_v2 else R.string.agents_provider_none),
-            fontSize = 12.sp, color = colors.textTertiary,
+            fontSize = 12.sp, color = colors.ink3,
         )
         if (!state.providerUnusable) return
     }
@@ -1062,7 +1062,7 @@ private fun ColumnScope.ProviderPicker(state: AgentDetailState, vm: AgentsViewMo
         )
     }
     if (state.providerUnusable) {
-        Text(stringResource(R.string.agents_provider_unusable), fontSize = 12.sp, color = colors.danger)
+        Text(stringResource(R.string.agents_provider_unusable), fontSize = 12.sp, color = colors.bad)
     }
     state.provider?.let { p -> ProviderSummary(p, state.agentType, state.draft.modelProviderProtocol) }
 }
@@ -1090,8 +1090,8 @@ private fun ProviderSummary(p: ProviderView, agentType: AgentType, storedProtoco
 internal fun ReadonlyRow(label: String, value: String) {
     val colors = CodegTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, fontSize = 12.sp, color = colors.textTertiary)
-        Text(value, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 12.sp, color = colors.ink3)
+        Text(value, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1103,13 +1103,13 @@ internal fun ReadonlyRow(label: String, value: String) {
 internal fun FormSection(title: String, footer: String? = null, content: @Composable ColumnScope.() -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp))
+        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 4.dp))
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).padding(14.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f)).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,
         )
-        footer?.let { Text(it, fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp)) }
+        footer?.let { Text(it, fontSize = 11.sp, color = colors.ink3, modifier = Modifier.padding(start = 4.dp)) }
     }
 }
 
@@ -1160,7 +1160,7 @@ private fun HermesProviderField(value: String, onSelect: (String) -> Unit) {
                     lastKind = opt.kind
                     Text(
                         stringResource(kindLabelRes(opt.kind)),
-                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary,
+                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3,
                         modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 2.dp),
                     )
                 }
@@ -1203,8 +1203,8 @@ private fun ModelField(
             ) {
                 for (id in offered) {
                     Text(
-                        id, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary, maxLines = 1,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.textPrimary.copy(alpha = 0.06f))
+                        id, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2, maxLines = 1,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(colors.ink.copy(alpha = 0.06f))
                             .clickable(onClickLabel = stringResource(R.string.providers_choose_models)) { onChange(id) }
                             .padding(horizontal = 8.dp, vertical = 3.dp),
                     )
@@ -1224,7 +1224,7 @@ internal fun ToggleRow(title: String, checked: Boolean, enabled: Boolean = true,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(title, fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+        Text(title, fontSize = 14.sp, color = colors.ink, modifier = Modifier.weight(1f))
         Switch(
             checked = checked,
             onCheckedChange = onChange,
@@ -1244,8 +1244,8 @@ internal fun ColumnScope.ExpandableGroup(title: String, content: @Composable Col
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(title, fontSize = 13.sp, color = colors.textSecondary)
-        Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(20.dp).rotate(rotation))
+        Text(title, fontSize = 13.sp, color = colors.ink2)
+        Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(20.dp).rotate(rotation))
     }
     AnimatedVisibility(open) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
@@ -1283,16 +1283,16 @@ private fun AdvancedSection(state: AgentDetailState, vm: AgentsViewModel) {
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))
                 .clickable { open = !open }.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column {
-                Text(stringResource(R.string.agents_advanced), fontSize = 14.sp, color = colors.textPrimary)
-                Text(label, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.agents_advanced), fontSize = 14.sp, color = colors.ink)
+                Text(label, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3)
             }
-            Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(20.dp).rotate(rotation))
+            Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(20.dp).rotate(rotation))
         }
         AnimatedVisibility(open) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1304,14 +1304,14 @@ private fun AdvancedSection(state: AgentDetailState, vm: AgentsViewModel) {
                     modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = colors.accent,
-                        unfocusedBorderColor = colors.surfaceStroke,
-                        focusedTextColor = colors.textPrimary,
-                        unfocusedTextColor = colors.textPrimary,
+                        unfocusedBorderColor = colors.edge,
+                        focusedTextColor = colors.ink,
+                        unfocusedTextColor = colors.ink,
                         cursorColor = colors.accent,
                     ),
                 )
-                state.configError?.let { Text(it, fontSize = 11.sp, color = colors.danger, modifier = Modifier.padding(start = 4.dp)) }
-                Text(stringResource(R.string.agents_advanced_override_hint), fontSize = 11.sp, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp))
+                state.configError?.let { Text(it, fontSize = 11.sp, color = colors.bad, modifier = Modifier.padding(start = 4.dp)) }
+                Text(stringResource(R.string.agents_advanced_override_hint), fontSize = 11.sp, color = colors.ink3, modifier = Modifier.padding(start = 4.dp))
             }
         }
     }
@@ -1320,13 +1320,13 @@ private fun AdvancedSection(state: AgentDetailState, vm: AgentsViewModel) {
 @Composable
 private fun dropdownColors(colors: CodegColors) = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = colors.accent,
-    unfocusedBorderColor = colors.surfaceStroke,
+    unfocusedBorderColor = colors.edge,
     focusedLabelColor = colors.accent,
-    unfocusedLabelColor = colors.textTertiary,
-    focusedTextColor = colors.textPrimary,
-    unfocusedTextColor = colors.textPrimary,
-    focusedTrailingIconColor = colors.textTertiary,
-    unfocusedTrailingIconColor = colors.textTertiary,
+    unfocusedLabelColor = colors.ink3,
+    focusedTextColor = colors.ink,
+    unfocusedTextColor = colors.ink,
+    focusedTrailingIconColor = colors.ink3,
+    unfocusedTrailingIconColor = colors.ink3,
 )
 
 // endregion

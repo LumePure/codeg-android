@@ -81,7 +81,7 @@ fun SessionActionsMenu(
 
     Box {
         IconButton(onClick = { menu = true }) {
-            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.sessionactions_session_actions), tint = colors.textPrimary)
+            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.sessionactions_session_actions), tint = colors.ink)
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.sessionactions_rename)) }, onClick = { menu = false; showRename = true })
@@ -109,7 +109,7 @@ fun SessionActionsMenu(
                     onClick = { menu = false; viewModel.loadMoveTargets(); showMove = true },
                 )
             }
-            DropdownMenuItem(text = { Text(stringResource(R.string.common_delete), color = colors.danger) }, onClick = { menu = false; showDelete = true })
+            DropdownMenuItem(text = { Text(stringResource(R.string.common_delete), color = colors.bad) }, onClick = { menu = false; showDelete = true })
         }
     }
 
@@ -117,25 +117,25 @@ fun SessionActionsMenu(
         var name by remember { mutableStateOf(summary.trimmedTitle ?: "") }
         AlertDialog(
             onDismissRequest = { showRename = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.sessionactions_rename_session), color = colors.textPrimary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.sessionactions_rename_session), color = colors.ink) },
             text = {
                 OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, modifier = Modifier.fillMaxWidth())
             },
             confirmButton = {
                 TextButton(enabled = name.trim().isNotEmpty(), onClick = { viewModel.rename(name); showRename = false }) {
-                    Text(stringResource(R.string.sessionactions_rename), color = if (name.trim().isNotEmpty()) colors.accent else colors.textTertiary)
+                    Text(stringResource(R.string.sessionactions_rename), color = if (name.trim().isNotEmpty()) colors.accent else colors.ink3)
                 }
             },
-            dismissButton = { TextButton(onClick = { showRename = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            dismissButton = { TextButton(onClick = { showRename = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 
     if (showStatus) {
         AlertDialog(
             onDismissRequest = { showStatus = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.sessionactions_change_status), color = colors.textPrimary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.sessionactions_change_status), color = colors.ink) },
             text = {
                 Column {
                     for (status in ConversationStatus.selectable) {
@@ -148,16 +148,16 @@ fun SessionActionsMenu(
                             RadioButton(
                                 selected = summary.status == status,
                                 onClick = null,
-                                colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.textTertiary),
+                                colors = RadioButtonDefaults.colors(selectedColor = colors.accent, unselectedColor = colors.ink3),
                             )
                             Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(statusColor(status)))
-                            Text(statusLabel(status), color = colors.textPrimary, modifier = Modifier.weight(1f))
+                            Text(statusLabel(status), color = colors.ink, modifier = Modifier.weight(1f))
                         }
                     }
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { showStatus = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            dismissButton = { TextButton(onClick = { showStatus = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 
@@ -175,12 +175,12 @@ fun SessionActionsMenu(
     if (showConvert && offersConvert) {
         AlertDialog(
             onDismissRequest = { showConvert = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.ask_convert_confirm_title), color = colors.textPrimary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.ask_convert_confirm_title), color = colors.ink) },
             text = {
                 Text(
                     stringResource(R.string.ask_convert_confirm_message, summary.trimmedTitle ?: stringResource(R.string.ask_untitled)),
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                 )
             },
             confirmButton = {
@@ -188,7 +188,7 @@ fun SessionActionsMenu(
                     Text(stringResource(R.string.ask_convert_confirm), color = colors.accent)
                 }
             },
-            dismissButton = { TextButton(onClick = { showConvert = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            dismissButton = { TextButton(onClick = { showConvert = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 
@@ -210,21 +210,21 @@ fun SessionActionsMenu(
     if (showDelete) {
         AlertDialog(
             onDismissRequest = { showDelete = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.sessionactions_delete_session_confirm), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.sessionactions_delete_session_message), color = colors.textSecondary) },
-            confirmButton = { TextButton(onClick = { showDelete = false; viewModel.deleteConversation(onDeleted) }) { Text(stringResource(R.string.common_delete), color = colors.danger) } },
-            dismissButton = { TextButton(onClick = { showDelete = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.sessionactions_delete_session_confirm), color = colors.ink) },
+            text = { Text(stringResource(R.string.sessionactions_delete_session_message), color = colors.ink2) },
+            confirmButton = { TextButton(onClick = { showDelete = false; viewModel.deleteConversation(onDeleted) }) { Text(stringResource(R.string.common_delete), color = colors.bad) } },
+            dismissButton = { TextButton(onClick = { showDelete = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 
     if (showDetails) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismissRequest = { showDetails = false }, sheetState = sheetState, containerColor = colors.bgElevated) {
+        ModalBottomSheet(onDismissRequest = { showDetails = false }, sheetState = sheetState, containerColor = colors.surface) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     AgentAvatar(ui.agent, size = 40.dp)
-                    Text(summary.trimmedTitle ?: stringResource(R.string.sessionactions_untitled), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text(summary.trimmedTitle ?: stringResource(R.string.sessionactions_untitled), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
                 }
                 DetailRow(stringResource(R.string.sessionactions_detail_status), statusLabel(summary.status), statusColor(summary.status))
                 ui.folderName?.let { DetailRow(stringResource(R.string.sessionactions_detail_folder), it) }
@@ -242,7 +242,7 @@ fun SessionActionsMenu(
 private fun DetailRow(label: String, value: String, valueColor: androidx.compose.ui.graphics.Color? = null) {
     val colors = CodegTheme.colors
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, fontSize = 14.sp, color = colors.textSecondary)
-        Text(value, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = valueColor ?: colors.textPrimary)
+        Text(label, fontSize = 14.sp, color = colors.ink2)
+        Text(value, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = valueColor ?: colors.ink)
     }
 }

@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
 import app.codeg.android.core.model.AgentType
+import app.codeg.android.core.designsystem.theme.CodegType
 
 private fun stageLabel(stage: String): Int = when (stage) {
     "all" -> R.string.board_settings_stage_all
@@ -70,31 +71,31 @@ fun TaskSettingsSheet(state: TaskSettingsState, editor: TaskSettingsEditor, fold
     val colors = CodegTheme.colors
     val context = LocalContext.current
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = editor::dismiss, sheetState = sheet, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = editor::dismiss, sheetState = sheet, containerColor = colors.surface) {
         Column(
             Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.board_settings_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+            Text(stringResource(R.string.board_settings_title), style = CodegType.Title, fontWeight = FontWeight.SemiBold, color = colors.ink)
             Text(
                 if (state.folderId == GLOBAL_TASK_SETTINGS) stringResource(R.string.board_settings_scope_global_hint)
                 else stringResource(R.string.board_settings_description, folderName ?: "#${state.folderId}"),
                 fontSize = 13.sp,
-                color = colors.textSecondary,
+                color = colors.ink2,
             )
             if (state.conflict) {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.danger.copy(alpha = 0.10f)).padding(10.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.bad.copy(alpha = 0.10f)).padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text(stringResource(R.string.board_settings_conflict), color = colors.textPrimary, fontSize = 13.sp)
+                    Text(stringResource(R.string.board_settings_conflict), color = colors.ink, fontSize = 13.sp)
                     OutlinedButton(onClick = editor::reload, enabled = !state.saving) { Text(stringResource(R.string.board_editor_reload)) }
                 }
             }
             val draft = state.draft
             if (draft == null) {
                 if (state.loading) CircularProgressIndicator(Modifier.padding(8.dp))
-                state.error?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 13.sp) }
+                state.error?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 13.sp) }
                 return@Column
             }
             val enabled = !state.saving && !state.loading
@@ -106,11 +107,11 @@ fun TaskSettingsSheet(state: TaskSettingsState, editor: TaskSettingsEditor, fold
                 Text(
                     stringResource(if (draft.custom) R.string.board_settings_source_custom_hint else R.string.board_settings_source_global_follow),
                     fontSize = 12.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                 )
             }
             if (draft.custom) SettingsForm(state, draft, editor, enabled)
-            state.error?.takeUnless { state.conflict }?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 13.sp) }
+            state.error?.takeUnless { state.conflict }?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 13.sp) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)) {
                 TextButton(onClick = editor::dismiss, enabled = !state.saving) { Text(stringResource(R.string.common_cancel)) }
                 Button(
@@ -129,17 +130,17 @@ fun TaskSettingsSheet(state: TaskSettingsState, editor: TaskSettingsEditor, fold
 @Composable
 private fun Section(title: String) {
     HorizontalDivider()
-    Text(title, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textPrimary, fontSize = 14.sp)
+    Text(title, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink, fontSize = 14.sp)
 }
 
 @Composable
-private fun Hint(text: String) = Text(text, fontSize = 12.sp, color = CodegTheme.colors.textTertiary)
+private fun Hint(text: String) = Text(text, fontSize = 12.sp, color = CodegTheme.colors.ink3)
 
 @Composable
 private fun SwitchRow(label: String, hint: String?, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(label, color = CodegTheme.colors.textPrimary)
+            Text(label, color = CodegTheme.colors.ink)
             hint?.let { Hint(it) }
         }
         Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
@@ -184,13 +185,13 @@ private fun SettingsForm(state: TaskSettingsState, draft: TaskSettingsDraft, edi
     var agentOpen by remember { mutableStateOf(false) }
     val agentWire = draft.string(SettingKey.DEFAULT_AGENT).takeIf { it.isNotEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(R.string.board_settings_agent), fontSize = 12.sp, color = colors.textTertiary)
+        Text(stringResource(R.string.board_settings_agent), fontSize = 12.sp, color = colors.ink3)
         Box {
             Text(
                 agentWire?.let { w -> state.agents?.firstOrNull { it.agentType.wire == w }?.name?.takeIf { it.isNotBlank() } ?: AgentType.fromWire(w).displayName }
                     ?: stringResource(R.string.board_settings_agent_folder_default),
-                color = if (enabled) colors.textPrimary else colors.textSecondary,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.textTertiary.copy(alpha = 0.10f))
+                color = if (enabled) colors.ink else colors.ink2,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.ink3.copy(alpha = 0.10f))
                     .clickable(enabled = enabled) { agentOpen = true }.padding(12.dp),
             )
             DropdownMenu(expanded = agentOpen, onDismissRequest = { agentOpen = false }) {
@@ -201,7 +202,7 @@ private fun SettingsForm(state: TaskSettingsState, draft: TaskSettingsDraft, edi
             }
         }
         if (draft.resetsAgentOptions && draft.hasAgentOptions) {
-            Text(stringResource(R.string.board_settings_agent_reset), fontSize = 12.sp, color = colors.danger)
+            Text(stringResource(R.string.board_settings_agent_reset), fontSize = 12.sp, color = colors.bad)
         }
         Hint(stringResource(R.string.board_settings_agent_frozen_hint))
     }
@@ -221,7 +222,7 @@ private fun SettingsForm(state: TaskSettingsState, draft: TaskSettingsDraft, edi
     }
     // Merge.
     Section(stringResource(R.string.board_settings_tab_merge))
-    Text(stringResource(R.string.board_settings_merge_strategy), color = colors.textPrimary)
+    Text(stringResource(R.string.board_settings_merge_strategy), color = colors.ink)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("squash" to R.string.board_settings_strategy_squash, "merge" to R.string.board_settings_strategy_merge).forEach { (wire, res) ->
             FilterChip(

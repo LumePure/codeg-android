@@ -78,14 +78,14 @@ fun ConfigStaleBanner(
                     stringResource(if (stale.kind == "model_provider") R.string.config_stale_provider_title else R.string.config_stale_agent_title),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                 )
-                Text(stringResource(R.string.config_stale_description), fontSize = 12.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.config_stale_description), fontSize = 12.sp, color = colors.ink2)
                 // Reconnecting ends the agent process, and Remote Control runs in it.
                 if (remoteControlOn) Text(stringResource(R.string.config_stale_ends_remote_control), fontSize = 12.sp, color = ToolWarning)
             }
             IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp))
             }
         }
         BannerAction(Icons.Rounded.Refresh, stringResource(R.string.config_stale_reconnect), ToolWarning, enabled = !turnRunning, onClick = onReconnect)
@@ -106,15 +106,15 @@ fun SessionLoadErrorBanner(error: SessionLoadErrorUi, onReload: () -> Unit, onNe
     Column(
         Modifier
             .fillMaxWidth()
-            .background(colors.danger.copy(alpha = 0.1f))
+            .background(colors.bad.copy(alpha = 0.1f))
             // In the composer's place, so above the gesture bar like it.
             .navigationBarsPadding()
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = colors.danger, modifier = Modifier.padding(top = 1.dp).size(16.dp))
-            Text(error.message, fontSize = 12.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = colors.bad, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+            Text(error.message, fontSize = 12.sp, color = colors.ink, modifier = Modifier.weight(1f))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             // Outside the other two's conditions: copying a string needs no conversation.
@@ -122,14 +122,14 @@ fun SessionLoadErrorBanner(error: SessionLoadErrorUi, onReload: () -> Unit, onNe
                 BannerAction(
                     if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                     stringResource(if (copied) R.string.session_load_command_copied else R.string.session_load_copy_command),
-                    colors.danger,
+                    colors.bad,
                 ) {
                     clipboard.setText(AnnotatedString(command))
                     copied = true
                 }
             }
-            BannerAction(Icons.Rounded.Refresh, stringResource(R.string.session_load_reload), colors.danger, onClick = onReload)
-            onNewSession?.let { BannerAction(Icons.Rounded.Add, stringResource(R.string.session_load_new), colors.danger, onClick = it) }
+            BannerAction(Icons.Rounded.Refresh, stringResource(R.string.session_load_reload), colors.bad, onClick = onReload)
+            onNewSession?.let { BannerAction(Icons.Rounded.Add, stringResource(R.string.session_load_new), colors.bad, onClick = it) }
         }
     }
 }
@@ -157,7 +157,7 @@ fun RemoteControlStrip(info: RemoteControlInfo, onTurnOff: (() -> Unit)?, turnRu
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Rounded.Smartphone, contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
-            Text(stringResource(R.string.remote_control_title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+            Text(stringResource(R.string.remote_control_title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
             val url = info.sessionUrl
             if (url != null) {
                 Text(
@@ -175,7 +175,7 @@ fun RemoteControlStrip(info: RemoteControlInfo, onTurnOff: (() -> Unit)?, turnRu
                 Text(
                     stringResource(R.string.remote_control_no_url),
                     fontSize = 12.sp,
-                    color = colors.textTertiary,
+                    color = colors.ink3,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),

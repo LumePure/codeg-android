@@ -216,7 +216,7 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
     FormSection(stringResource(R.string.agents_kimi_section), footer = stringResource(R.string.agents_kimi_footer)) {
         KimiGateBanner(present = liveConfig.credentialPresent == true, mode = mode)
         banner?.let { KimiResultBanner(it) }
-        HorizontalDivider(color = colors.hairline)
+        HorizontalDivider(color = colors.hair)
 
         SelectField(
             label = stringResource(R.string.agents_kimi_auth_method),
@@ -230,7 +230,7 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
         Caption(stringResource(R.string.agents_kimi_auth_caption))
 
         if (mode == KimiAuthMode.APIKEY) {
-            HorizontalDivider(color = colors.hairline)
+            HorizontalDivider(color = colors.hair)
             // Provider type
             SelectField(
                 label = stringResource(R.string.agents_kimi_provider_type),
@@ -297,7 +297,7 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
                     Box {
                         var expanded by remember { mutableStateOf(false) }
                         TextButton(onClick = { expanded = true }) {
-                            Text(stringResource(R.string.agents_kimi_models_count, models.size), color = colors.textSecondary)
+                            Text(stringResource(R.string.agents_kimi_models_count, models.size), color = colors.ink2)
                         }
                         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                             models.forEach { m ->
@@ -315,7 +315,7 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
             Caption(stringResource(R.string.agents_kimi_login_caption))
         }
 
-        HorizontalDivider(color = colors.hairline)
+        HorizontalDivider(color = colors.hair)
         PrimaryButton(
             text = stringResource(R.string.agents_kimi_save),
             onClick = { handleSave() },
@@ -323,7 +323,7 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
             loading = saving,
         )
 
-        HorizontalDivider(color = colors.hairline)
+        HorizontalDivider(color = colors.hair)
         ExpandableGroup(stringResource(R.string.agents_kimi_raw_disclosure)) {
             OutlinedTextField(
                 value = rawConfig,
@@ -333,9 +333,9 @@ fun AgentConfigKimiView(agent: AcpAgentInfo, viewModel: AgentsViewModel) {
                 modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = colors.accent,
-                    unfocusedBorderColor = colors.surfaceStroke,
-                    focusedTextColor = colors.textPrimary,
-                    unfocusedTextColor = colors.textPrimary,
+                    unfocusedBorderColor = colors.edge,
+                    focusedTextColor = colors.ink,
+                    unfocusedTextColor = colors.ink,
                     cursorColor = colors.accent,
                 ),
             )
@@ -362,25 +362,25 @@ private fun KimiGateBanner(present: Boolean, mode: KimiAuthMode) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(if (present) Icons.Rounded.Verified else Icons.Rounded.WarningAmber, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(text, fontSize = 12.sp, color = colors.textSecondary)
+        Text(text, fontSize = 12.sp, color = colors.ink2)
     }
 }
 
 @Composable
 private fun KimiResultBanner(banner: KimiBanner) {
     val colors = CodegTheme.colors
-    val tint = if (banner.isError) colors.danger else SuccessGreen
+    val tint = if (banner.isError) colors.bad else SuccessGreen
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = 0.12f)).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(if (banner.isError) Icons.Rounded.ErrorOutline else Icons.Rounded.CheckCircle, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(banner.text, fontSize = 12.sp, color = if (banner.isError) colors.danger else colors.textSecondary)
+        Text(banner.text, fontSize = 12.sp, color = if (banner.isError) colors.bad else colors.ink2)
     }
 }
 
 /** Small tertiary help text used throughout the Kimi (and Pi) panels. */
 @Composable
 internal fun Caption(text: String) {
-    Text(text, fontSize = 11.sp, color = CodegTheme.colors.textTertiary, modifier = Modifier.padding(start = 2.dp))
+    Text(text, fontSize = 11.sp, color = CodegTheme.colors.ink3, modifier = Modifier.padding(start = 2.dp))
 }

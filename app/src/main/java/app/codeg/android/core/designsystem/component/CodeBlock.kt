@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
 import kotlinx.coroutines.delay
+import app.codeg.android.core.designsystem.theme.CodegType
 
 private val SuccessGreen = Color(0xFF85D18F)
 
@@ -69,8 +70,8 @@ fun CodeBlock(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.codeSurface)
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(colors.fill)
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 10.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
@@ -81,7 +82,7 @@ fun CodeBlock(
                 text = (language ?: "").ifBlank { stringResource(R.string.code_default_language) },
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
-                color = colors.textTertiary,
+                color = colors.ink3,
             )
             CopyButton(text = code)
         }
@@ -96,13 +97,13 @@ fun CodeBlock(
                 fontFamily = FontFamily.Monospace,
                 fontSize = 12.5.sp,
                 lineHeight = 18.sp,
-                color = colors.textPrimary,
+                color = colors.ink,
             )
         }
         if (collapsible) {
             Text(
                 text = if (expanded) stringResource(R.string.code_show_less) else stringResource(R.string.code_show_more_lines, lines.size - collapseAfter),
-                style = MaterialTheme.typography.labelSmall,
+                style = CodegType.Micro,
                 color = colors.accent,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +134,7 @@ fun CopyButton(text: String, modifier: Modifier = Modifier) {
             Icon(
                 imageVector = if (done) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                 contentDescription = stringResource(R.string.code_copy),
-                tint = if (done) SuccessGreen else colors.textTertiary,
+                tint = if (done) SuccessGreen else colors.ink3,
                 modifier = Modifier.size(16.dp),
             )
         }

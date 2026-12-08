@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
@@ -33,10 +32,8 @@ import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -67,10 +64,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.codeg.android.R
+import androidx.compose.ui.draw.clip
+import app.codeg.android.core.designsystem.component.floatShadow
+import app.codeg.android.core.designsystem.theme.CodegShape
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * The prompt composer pinned to the bottom of the session detail screen: a
@@ -144,7 +144,7 @@ fun ComposeBar(
     // would be the note's own text, sent a second time once the turn ends.
     val canQueue = onQueue != null && (text.isNotBlank() || canSendOverride) && !sendingNote
     val sendContainer by animateColorAsState(
-        targetValue = if (isInFlight) colors.danger else colors.accent,
+        targetValue = if (isInFlight) colors.bad else colors.accent,
         animationSpec = tween(220),
         label = "send-container",
     )
@@ -157,28 +157,31 @@ fun ComposeBar(
                 onSelectTab = suggestions::selectTab,
             )
         }
-        // A hairline setting the composer off from the timeline above it — the same
-        // separator the bottom navigation bar uses, so every bottom-chrome surface is
-        // delineated from its content the same way.
-        HorizontalDivider(thickness = Dp.Hairline, color = colors.surfaceStroke)
+        // No divider and no full-width slab: the composer is one floating glass
+        // shell that the timeline scrolls behind, so the bottom of the page stays
+        // as calm as the rest of it.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(colors.bgElevated.copy(alpha = 0.92f))
                 // The surface runs on under the gesture bar; the controls stop above it. With
                 // the keyboard up the screen's imePadding has already taken this, so it adds
                 // nothing then.
                 .navigationBarsPadding()
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .floatShadow(colors, CodegShape.Composer)
+                .clip(CodegShape.Composer)
+                .background(colors.glass, CodegShape.Composer)
+                .border(0.5.dp, colors.glassEdge, CodegShape.Composer)
+                .padding(6.dp),
             verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (onPlus != null) {
                 FilledTonalIconButton(
                     onClick = onPlus,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colors.textPrimary.copy(alpha = 0.06f),
-                        contentColor = colors.textSecondary,
+                        containerColor = colors.fill,
+                        contentColor = colors.ink2,
                     ),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.compose_insert), modifier = Modifier.size(22.dp))
@@ -188,8 +191,8 @@ fun ComposeBar(
                 FilledTonalIconButton(
                     onClick = onAttach,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colors.textPrimary.copy(alpha = 0.06f),
-                        contentColor = colors.textSecondary,
+                        containerColor = colors.fill,
+                        contentColor = colors.ink2,
                     ),
                 ) {
                     Icon(Icons.Rounded.Image, contentDescription = stringResource(R.string.compose_attach_image), modifier = Modifier.size(20.dp))
@@ -203,19 +206,17 @@ fun ComposeBar(
                     // (the row aligns bottoms so a growing draft keeps them at its foot).
                     .padding(vertical = 4.dp)
                     .heightIn(min = 40.dp)
-                    .background(colors.codeSurface, RoundedCornerShape(20.dp))
-                    .border(0.5.dp, colors.surfaceStroke, RoundedCornerShape(20.dp))
-                    // One 24sp line plus this is exactly the buttons' 40dp, so a one-line field
+                    // One line plus this is exactly the buttons' 40dp, so a one-line field
                     // sits level with them; longer drafts grow upward from the shared baseline.
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 val offered = suggestion?.takeIf { text.isEmpty() && onSendNote == null && it.isNotBlank() }
                 if (offered != null) {
                     Text(
                         offered,
-                        color = colors.textTertiary,
-                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.ink3,
+                        style = CodegType.Body,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -231,8 +232,8 @@ fun ComposeBar(
                                 else -> R.string.feedback_placeholder_pending
                             },
                         ),
-                        color = colors.textTertiary,
-                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.ink3,
+                        style = CodegType.Body,
                     )
                 }
                 BasicTextField(
@@ -241,7 +242,7 @@ fun ComposeBar(
                         field = next
                         if (next.text != text) onTextChange(next.text)
                     },
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.textPrimary),
+                    textStyle = CodegType.Body.copy(color = colors.ink),
                     cursorBrush = SolidColor(colors.accent),
                     maxLines = 6,
                     modifier = Modifier
@@ -270,8 +271,8 @@ fun ComposeBar(
                 FilledTonalIconButton(
                     onClick = { onTextChange(fill) },
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colors.textPrimary.copy(alpha = 0.06f),
-                        contentColor = colors.textSecondary,
+                        containerColor = colors.fill,
+                        contentColor = colors.ink2,
                     ),
                 ) {
                     Icon(
@@ -319,10 +320,10 @@ fun ComposeBar(
                     onClick = onQueue,
                     enabled = canQueue,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colors.accent.copy(alpha = 0.16f),
+                        containerColor = colors.accentSoft,
                         contentColor = colors.accent,
-                        disabledContainerColor = colors.textPrimary.copy(alpha = 0.06f),
-                        disabledContentColor = colors.textTertiary,
+                        disabledContainerColor = colors.fill,
+                        disabledContentColor = colors.ink3,
                     ),
                 ) {
                     Icon(

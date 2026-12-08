@@ -122,38 +122,38 @@ fun GoalFrame(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.bgElevated.copy(alpha = 0.5f))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(colors.surface.copy(alpha = 0.5f))
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().clickable { setUserOpen(!open) }.padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(Icons.Rounded.Flag, null, tint = if (failed) colors.danger else colors.accent, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.Flag, null, tint = if (failed) colors.bad else colors.accent, modifier = Modifier.size(15.dp))
             Text(
                 header,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
-                color = if (failed) colors.danger else colors.textPrimary,
+                color = if (failed) colors.bad else colors.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            goal.tokensUsed?.let { Text("${Goals.tokens(it)} $tokensWord", fontSize = 11.sp, color = colors.textTertiary, maxLines = 1) }
-            goal.timeUsedSeconds?.let { Text(Goals.duration(it), fontSize = 11.sp, color = colors.textTertiary, maxLines = 1) }
+            goal.tokensUsed?.let { Text("${Goals.tokens(it)} $tokensWord", fontSize = 11.sp, color = colors.ink3, maxLines = 1) }
+            goal.timeUsedSeconds?.let { Text(Goals.duration(it), fontSize = 11.sp, color = colors.ink3, maxLines = 1) }
             // Working, failed, or where the goal stands.
             when {
                 running -> CircularProgressIndicator(strokeWidth = 1.5.dp, color = colors.accent, modifier = Modifier.size(12.dp))
-                failed && errorText != null -> Text(stringResource(R.string.goal_failed), fontSize = 11.sp, color = colors.danger, maxLines = 1)
+                failed && errorText != null -> Text(stringResource(R.string.goal_failed), fontSize = 11.sp, color = colors.bad, maxLines = 1)
                 statusLabel != null -> Text(
                     statusLabel,
                     fontSize = 11.sp,
-                    color = if (goal.failed) colors.danger else colors.textTertiary,
+                    color = if (goal.failed) colors.bad else colors.ink3,
                     maxLines = 1,
                 )
             }
-            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = colors.textTertiary, modifier = Modifier.size(18.dp))
+            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = colors.ink3, modifier = Modifier.size(18.dp))
         }
         AnimatedVisibility(
             visible = open,
@@ -163,8 +163,8 @@ fun GoalFrame(
             Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 goal.objective?.let {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(stringResource(R.string.goal_objective), fontSize = 11.sp, color = colors.textTertiary)
-                        Text(it, fontSize = 13.sp, color = colors.textPrimary)
+                        Text(stringResource(R.string.goal_objective), fontSize = 11.sp, color = colors.ink3)
+                        Text(it, fontSize = 13.sp, color = colors.ink)
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -181,13 +181,13 @@ fun GoalFrame(
                             fontSize = 12.sp,
                             lineHeight = 17.sp,
                             fontFamily = FontFamily.Monospace,
-                            color = colors.danger,
+                            color = colors.bad,
                             maxLines = 16,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(colors.danger.copy(alpha = 0.1f))
+                                .background(colors.bad.copy(alpha = 0.1f))
                                 .padding(horizontal = 10.dp, vertical = 8.dp),
                         )
                     }
@@ -225,8 +225,8 @@ private fun GoalFoot(stepCount: Int, onFold: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
-        Text(what, fontSize = 12.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(16.dp))
+        Text(what, fontSize = 12.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -234,7 +234,7 @@ private fun GoalFoot(stepCount: Int, onFold: () -> Unit) {
 private fun Figure(label: String, value: String) {
     val colors = CodegTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("$label:", fontSize = 12.sp, color = colors.textTertiary)
-        Text(value, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+        Text("$label:", fontSize = 12.sp, color = colors.ink3)
+        Text(value, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.ink)
     }
 }

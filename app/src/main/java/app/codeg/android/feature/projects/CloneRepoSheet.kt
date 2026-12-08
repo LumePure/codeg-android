@@ -81,9 +81,9 @@ fun CloneRepoSheet(
             TopAppBar(
                 title = { Text(stringResource(R.string.projects_clone_repo)) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss, enabled = !cloning) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.clone_close), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss, enabled = !cloning) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.clone_close), tint = colors.ink) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = androidx.compose.ui.graphics.Color.Transparent, titleContentColor = colors.ink),
             )
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -97,10 +97,10 @@ fun CloneRepoSheet(
                 CodegTextField(username, { username = it }, label = stringResource(R.string.clone_username_optional))
                 SecretField(password, { password = it }, label = stringResource(R.string.clone_password_token_optional))
                 if (targetDir.isNotEmpty()) {
-                    Text(stringResource(R.string.clone_clones_into, targetDir), fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textTertiary)
+                    Text(stringResource(R.string.clone_clones_into, targetDir), fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink3)
                 }
                 error?.let {
-                    Text(it, fontSize = 13.sp, color = colors.danger, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(10.dp))
+                    Text(it, fontSize = 13.sp, color = colors.bad, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(10.dp))
                 }
             }
             PrimaryButton(

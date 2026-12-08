@@ -58,6 +58,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import java.time.Instant
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * The Activity tab: a live feed split into **Running** and **Last 24 Hours** sections.
@@ -93,7 +94,7 @@ fun ActivityScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.tab_activity)) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
         },
     ) { padding ->
@@ -184,8 +185,8 @@ private fun ActivitySegments(showBoard: Boolean, attention: Int, onSelect: (Bool
                     activeContentColor = colors.accent,
                     activeBorderColor = colors.accent.copy(alpha = 0.5f),
                     inactiveContainerColor = Color.Transparent,
-                    inactiveContentColor = colors.textSecondary,
-                    inactiveBorderColor = colors.surfaceStroke,
+                    inactiveContentColor = colors.ink2,
+                    inactiveBorderColor = colors.edge,
                 ),
                 icon = {},
             ) {
@@ -220,7 +221,7 @@ private fun activitySectionStyle(kind: ActivityKind): ActivityStyle {
         )
         ActivityKind.RECENT -> ActivityStyle(
             icon = Icons.Rounded.History,
-            tint = colors.textSecondary,
+            tint = colors.ink2,
             label = stringResource(R.string.activity_recent),
         )
     }
@@ -236,8 +237,8 @@ private fun UpdatedFooter(timestamp: Instant) {
     ).toString()
     Text(
         text = stringResource(R.string.activity_updated, relative),
-        style = MaterialTheme.typography.labelSmall,
-        color = CodegTheme.colors.textTertiary,
+        style = CodegType.Micro,
+        color = CodegTheme.colors.ink3,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
     )

@@ -180,7 +180,7 @@ fun NodeBody(node: TimelineNode, modifier: Modifier = Modifier) {
         is NodeContent.Unsupported -> Text(
             stringResource(R.string.timeline_unsupported_block, c.type),
             fontSize = 11.sp,
-            color = CodegTheme.colors.textTertiary,
+            color = CodegTheme.colors.ink3,
             modifier = modifier,
         )
     }
@@ -266,7 +266,7 @@ private fun SystemNodeBody(turn: MessageTurn, modifier: Modifier) {
     Text(
         text,
         fontSize = 12.sp,
-        color = CodegTheme.colors.textTertiary,
+        color = CodegTheme.colors.ink3,
         modifier = modifier.fillMaxWidth(),
     )
 }
@@ -305,9 +305,9 @@ private fun TurnFooter(footer: NodeContent.Footer, agent: AgentType, modifier: M
         footer.forkOffer(agent)?.let { ForkButton(it) }
         Spacer(Modifier.weight(1f))
         turn.model?.takeIf { it.isNotBlank() }?.let {
-            Text(it, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(it, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text(meta, fontSize = 10.sp, fontWeight = FontWeight.Medium, color = colors.textTertiary, maxLines = 1)
+        Text(meta, fontSize = 10.sp, fontWeight = FontWeight.Medium, color = colors.ink3, maxLines = 1)
     }
 }
 
@@ -331,11 +331,11 @@ private fun CopyButton(text: String, modifier: Modifier = Modifier) {
             Icon(
                 if (c) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                 contentDescription = null,
-                tint = if (c) SuccessGreen else colors.textTertiary,
+                tint = if (c) SuccessGreen else colors.ink3,
                 modifier = Modifier.size(13.dp),
             )
         }
-        Text(if (copied) stringResource(R.string.timeline_copied) else stringResource(R.string.timeline_copy), fontSize = 11.sp, color = colors.textTertiary)
+        Text(if (copied) stringResource(R.string.timeline_copied) else stringResource(R.string.timeline_copy), fontSize = 11.sp, color = colors.ink3)
     }
 }
 
@@ -364,20 +364,20 @@ private fun ForkButton(offer: ReplyFork.Offer) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.CallSplit, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(13.dp))
-        Text(stringResource(R.string.fork_from_here), fontSize = 11.sp, color = colors.textTertiary)
+        Icon(Icons.AutoMirrored.Rounded.CallSplit, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(13.dp))
+        Text(stringResource(R.string.fork_from_here), fontSize = 11.sp, color = colors.ink3)
     }
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.fork_confirm_title), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.fork_confirm_message), color = colors.textSecondary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.fork_confirm_title), color = colors.ink) },
+            text = { Text(stringResource(R.string.fork_confirm_message), color = colors.ink2) },
             confirmButton = {
                 TextButton(onClick = { confirm = false; onFork(offer.forkFromTurnId) }) { Text(stringResource(R.string.fork_confirm), color = colors.accent) }
             },
             dismissButton = {
-                TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) }
+                TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) }
             },
         )
     }
@@ -395,8 +395,8 @@ private fun AskButton(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.HelpOutline, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(13.dp))
-        Text(stringResource(R.string.ask_action), fontSize = 11.sp, color = colors.textTertiary)
+        Icon(Icons.AutoMirrored.Rounded.HelpOutline, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(13.dp))
+        Text(stringResource(R.string.ask_action), fontSize = 11.sp, color = colors.ink3)
     }
 }
 
@@ -413,8 +413,8 @@ private fun CreateTaskButton(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Icon(Icons.Rounded.AddTask, contentDescription = label, tint = colors.textTertiary, modifier = Modifier.size(13.dp))
-        Text(stringResource(R.string.board_create_from_message_short), fontSize = 11.sp, color = colors.textTertiary)
+        Icon(Icons.Rounded.AddTask, contentDescription = label, tint = colors.ink3, modifier = Modifier.size(13.dp))
+        Text(stringResource(R.string.board_create_from_message_short), fontSize = 11.sp, color = colors.ink3)
     }
 }
 
@@ -432,10 +432,10 @@ private fun JumpToQuestionButton(questionId: String) {
         Icon(
             Icons.Rounded.ArrowUpward,
             contentDescription = stringResource(R.string.timeline_scroll_to_question),
-            tint = CodegTheme.colors.textTertiary,
+            tint = CodegTheme.colors.ink3,
             modifier = Modifier.size(13.dp),
         )
-        Text(stringResource(R.string.timeline_question), fontSize = 11.sp, color = CodegTheme.colors.textTertiary)
+        Text(stringResource(R.string.timeline_question), fontSize = 11.sp, color = CodegTheme.colors.ink3)
     }
 }
 
@@ -460,7 +460,7 @@ fun ThinkingShimmer(modifier: Modifier = Modifier) {
                 Modifier
                     .size(6.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(colors.textTertiary.copy(alpha = a)),
+                    .background(colors.ink3.copy(alpha = a)),
             )
         }
     }
@@ -512,12 +512,12 @@ fun ContextCompactionDivider(part: RenderPart.Compaction, modifier: Modifier = M
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            HorizontalDivider(Modifier.weight(1f), color = colors.hairline)
+            HorizontalDivider(Modifier.weight(1f), color = colors.hair)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                val tint = if (part.failed) colors.danger else colors.textTertiary
+                val tint = if (part.failed) colors.bad else colors.ink3
                 Icon(Icons.Rounded.Archive, contentDescription = null, tint = tint, modifier = Modifier.size(13.dp))
                 Text(label, fontSize = 11.sp, color = tint)
-                if (duration != null) Text("· $duration", fontSize = 11.sp, color = colors.textTertiary.copy(alpha = 0.75f))
+                if (duration != null) Text("· $duration", fontSize = 11.sp, color = colors.ink3.copy(alpha = 0.75f))
                 if (summary != null) {
                     Row(
                         Modifier
@@ -526,17 +526,17 @@ fun ContextCompactionDivider(part: RenderPart.Compaction, modifier: Modifier = M
                             .padding(horizontal = 4.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(R.string.compaction_summary), fontSize = 11.sp, color = colors.textTertiary)
+                        Text(stringResource(R.string.compaction_summary), fontSize = 11.sp, color = colors.ink3)
                         Icon(
                             if (summaryOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                             contentDescription = null,
-                            tint = colors.textTertiary,
+                            tint = colors.ink3,
                             modifier = Modifier.size(14.dp),
                         )
                     }
                 }
             }
-            HorizontalDivider(Modifier.weight(1f), color = colors.hairline)
+            HorizontalDivider(Modifier.weight(1f), color = colors.hair)
         }
         if (summary != null && summaryOpen) {
             Box(
@@ -544,8 +544,8 @@ fun ContextCompactionDivider(part: RenderPart.Compaction, modifier: Modifier = M
                     .padding(top = 4.dp)
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .border(0.5.dp, colors.hairline, RoundedCornerShape(8.dp))
-                    .background(colors.bgElevated.copy(alpha = 0.4f))
+                    .border(0.5.dp, colors.hair, RoundedCornerShape(8.dp))
+                    .background(colors.surface.copy(alpha = 0.4f))
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 MarkdownContent(summary)
@@ -571,8 +571,8 @@ fun InlineTurnError(message: String, details: String? = null, modifier: Modifier
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.danger.copy(alpha = 0.10f))
-            .border(0.5.dp, colors.danger.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+            .background(colors.bad.copy(alpha = 0.10f))
+            .border(0.5.dp, colors.bad.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -581,8 +581,8 @@ fun InlineTurnError(message: String, details: String? = null, modifier: Modifier
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(Icons.Rounded.WarningAmber, null, tint = colors.danger, modifier = Modifier.size(14.dp))
-            Text(message, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.WarningAmber, null, tint = colors.bad, modifier = Modifier.size(14.dp))
+            Text(message, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f))
         }
         details?.takeIf { it.isNotBlank() }?.let { ErrorDetailsDisclosure(it) }
     }
@@ -623,11 +623,11 @@ private fun ErrorDetailsDisclosure(details: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            Text(label, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.danger.copy(alpha = 0.85f))
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.bad.copy(alpha = 0.85f))
             Icon(
                 if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = colors.danger.copy(alpha = 0.85f),
+                tint = colors.bad.copy(alpha = 0.85f),
                 modifier = Modifier.size(14.dp),
             )
         }
@@ -636,7 +636,7 @@ private fun ErrorDetailsDisclosure(details: String) {
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(colors.bgElevated.copy(alpha = 0.6f))
+                    .background(colors.surface.copy(alpha = 0.6f))
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -644,7 +644,7 @@ private fun ErrorDetailsDisclosure(details: String) {
                     details.take(MAX_ERROR_DETAIL_CHARS),
                     fontFamily = FontFamily.Monospace,
                     fontSize = 11.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     softWrap = false,
                 )

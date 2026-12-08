@@ -91,12 +91,12 @@ private fun MessageRow(msg: QuickMessage, onEdit: () -> Unit, onDelete: () -> Un
     var menu by remember { mutableStateOf(false) }
     Box {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.5f))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.5f))
                 .combinedClickable(onClick = onEdit, onLongClick = { menu = true }).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            Text(msg.title, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(msg.content, fontSize = 13.sp, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(msg.title, fontSize = 15.sp, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(msg.content, fontSize = 13.sp, color = colors.ink3, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.common_delete)) }, onClick = { menu = false; onDelete() })
@@ -121,6 +121,6 @@ private fun QuickMessageEditor(existing: QuickMessage?, onDismiss: () -> Unit, o
             TextButton(onClick = { onSave(title, content) }, enabled = title.isNotBlank() && content.isNotBlank()) { Text(stringResource(R.string.common_save)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
-        containerColor = CodegTheme.colors.bgElevated,
+        containerColor = CodegTheme.colors.surface,
     )
 }

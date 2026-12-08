@@ -75,10 +75,10 @@ fun BranchPickerSheet(viewModel: ProjectDetailViewModel, onDismiss: () -> Unit) 
         viewModel.checkout(branch) { err -> busy = false; if (err == null) onDismiss() else error = err }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).padding(horizontal = 16.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.branch_switch_branch), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-            error?.let { Text(it, fontSize = 12.sp, color = colors.danger) }
+            Text(stringResource(R.string.branch_switch_branch), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+            error?.let { Text(it, fontSize = 12.sp, color = colors.bad) }
 
             // New branch.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -111,7 +111,7 @@ fun BranchPickerSheet(viewModel: ProjectDetailViewModel, onDismiss: () -> Unit) 
 
 @Composable
 private fun SectionLabel(text: String) {
-    Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.textTertiary, modifier = Modifier.padding(top = 8.dp, start = 4.dp, bottom = 2.dp))
+    Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = CodegTheme.colors.ink3, modifier = Modifier.padding(top = 8.dp, start = 4.dp, bottom = 2.dp))
 }
 
 @Composable
@@ -124,7 +124,7 @@ private fun BranchRow(branch: String, current: Boolean, enabled: Boolean, onClic
         } else null,
         colors = ListItemDefaults.colors(
             containerColor = Color.Transparent,
-            headlineColor = if (current) colors.accent else colors.textPrimary,
+            headlineColor = if (current) colors.accent else colors.ink,
         ),
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled && !current) { onClick() },
     )

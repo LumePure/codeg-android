@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.component.PrimaryButton
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /** Shown when no server is configured (iOS `OnboardingView`). */
 @Composable
@@ -51,14 +52,14 @@ fun OnboardingScreen(
         )
         Text(
             stringResource(R.string.onboarding_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = colors.textPrimary,
+            style = CodegType.LargeTitle,
+            color = colors.ink,
             modifier = Modifier.padding(top = 16.dp),
         )
         Text(
             stringResource(R.string.onboarding_tagline),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.textSecondary,
+            style = CodegType.Body,
+            color = colors.ink2,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp).widthIn(max = 320.dp),
         )
@@ -79,8 +80,8 @@ fun OnboardingScreen(
         )
         Text(
             stringResource(R.string.onboarding_footnote),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.textTertiary,
+            style = CodegType.Caption,
+            color = colors.ink3,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp).widthIn(max = 320.dp),
         )
@@ -91,6 +92,6 @@ fun OnboardingScreen(
 private fun FeatureRow(icon: ImageVector, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Icon(icon, contentDescription = null, tint = CodegTheme.colors.accent, modifier = Modifier.size(22.dp))
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = CodegTheme.colors.textPrimary)
+        Text(label, style = CodegType.Body, color = CodegTheme.colors.ink)
     }
 }

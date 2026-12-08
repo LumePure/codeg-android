@@ -40,7 +40,7 @@ fun AskConversationsSheet(
 ) {
     val colors = CodegTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = colors.surface) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -50,7 +50,7 @@ fun AskConversationsSheet(
                 if (count != null && count > 0) "${stringResource(R.string.ask_conversations_title)} ($count)" else stringResource(R.string.ask_conversations_title),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textPrimary,
+                color = colors.ink,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
             when (state) {
@@ -58,14 +58,14 @@ fun AskConversationsSheet(
                     CircularProgressIndicator(color = colors.accent)
                 }
                 is AskListState.Failed -> Column(Modifier.padding(horizontal = 4.dp)) {
-                    Text(stringResource(R.string.ask_conversations_failed, state.message), fontSize = 13.sp, color = colors.danger)
+                    Text(stringResource(R.string.ask_conversations_failed, state.message), fontSize = 13.sp, color = colors.bad)
                     TextButton(onClick = onRetry) { Text(stringResource(R.string.common_retry), color = colors.accent) }
                 }
                 is AskListState.Ready -> if (state.rows.isEmpty()) {
                     Text(
                         stringResource(R.string.ask_conversations_empty),
                         fontSize = 13.sp,
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                     )
                 } else {

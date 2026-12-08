@@ -76,8 +76,8 @@ fun BackgroundTaskRowCard(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.bgElevated.copy(alpha = 0.5f))
-            .border(0.5.dp, colors.hairline, RoundedCornerShape(10.dp)),
+            .background(colors.surface.copy(alpha = 0.5f))
+            .border(0.5.dp, colors.hair, RoundedCornerShape(10.dp)),
     ) {
         Column(
             Modifier
@@ -92,7 +92,7 @@ fun BackgroundTaskRowCard(
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Medium,
-                    color = if (failed) colors.danger else colors.textPrimary,
+                    color = if (failed) colors.bad else colors.ink,
                     maxLines = 1,
                 )
                 BackgroundTaskPolls.shortId(row)?.let {
@@ -101,7 +101,7 @@ fun BackgroundTaskRowCard(
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                         fontFamily = FontFamily.Monospace,
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
                     )
@@ -113,7 +113,7 @@ fun BackgroundTaskRowCard(
                         "×${row.pollCount}",
                         fontSize = 11.sp,
                         lineHeight = 14.sp,
-                        color = colors.textTertiary,
+                        color = colors.ink3,
                         maxLines = 1,
                         modifier = Modifier.semantics { contentDescription = polled },
                     )
@@ -123,7 +123,7 @@ fun BackgroundTaskRowCard(
                     Icon(
                         if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                         contentDescription = null,
-                        tint = colors.textTertiary,
+                        tint = colors.ink3,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -133,7 +133,7 @@ fun BackgroundTaskRowCard(
                     detail,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -161,11 +161,11 @@ private fun BackgroundTaskMetric(row: BackgroundTaskPolls.Row) {
     val colors = CodegTheme.colors
     val (text, color) = when (row.badge) {
         BackgroundTaskPolls.Badge.FAILED ->
-            (row.exitCode?.let { stringResource(R.string.bg_task_metric_exit, it) } ?: stringResource(R.string.bg_task_metric_failed)) to colors.danger
-        BackgroundTaskPolls.Badge.STOPPED -> stringResource(R.string.bg_task_metric_stopped) to colors.textTertiary
+            (row.exitCode?.let { stringResource(R.string.bg_task_metric_exit, it) } ?: stringResource(R.string.bg_task_metric_failed)) to colors.bad
+        BackgroundTaskPolls.Badge.STOPPED -> stringResource(R.string.bg_task_metric_stopped) to colors.ink3
         BackgroundTaskPolls.Badge.RUNNING ->
-            stringResource(R.string.bg_task_metric_running) to if (row.isInFlight) colors.accent else colors.textTertiary
-        BackgroundTaskPolls.Badge.COMPLETED -> stringResource(R.string.bg_task_metric_done) to colors.textSecondary
+            stringResource(R.string.bg_task_metric_running) to if (row.isInFlight) colors.accent else colors.ink3
+        BackgroundTaskPolls.Badge.COMPLETED -> stringResource(R.string.bg_task_metric_done) to colors.ink2
     }
     Text(text, fontSize = 11.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
 }

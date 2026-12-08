@@ -74,6 +74,7 @@ import app.codeg.android.core.model.WorkTaskChangedFile
 import app.codeg.android.core.model.WorkTaskEvent
 import app.codeg.android.core.model.WorkTaskStatus
 import app.codeg.android.core.network.userMessage
+import app.codeg.android.core.designsystem.theme.CodegType
 
 /**
  * A to-do's page (`task/{id}`, `codeg://task/<id>`): header, actions, live line, problem,
@@ -110,10 +111,10 @@ fun TaskDetailScreen(
             TopAppBar(
                 title = { Text(task?.title ?: "#${viewModel.taskId}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), tint = colors.textPrimary) }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), tint = colors.ink) }
                 },
                 actions = { if (task != null && !ui.deleted) MoreMenu(task, ui, viewModel.writes, openUrl) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
         },
     ) { padding ->
@@ -166,18 +167,18 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TaskStatusChip(task)
-                    Text("#${task.id}", color = colors.textTertiary, fontSize = 12.sp)
-                    ui.folderName?.let { Text(it, color = colors.textSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    Text("#${task.id}", color = colors.ink3, fontSize = 12.sp)
+                    ui.folderName?.let { Text(it, color = colors.ink2, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
-                Text(task.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                Text(task.title, style = CodegType.Title, fontWeight = FontWeight.SemiBold, color = colors.ink)
                 task.agent?.let { a ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         AgentIcon(a, size = 14.dp)
-                        Text(a.displayName, fontSize = 12.sp, color = colors.textSecondary)
+                        Text(a.displayName, fontSize = 12.sp, color = colors.ink2)
                     }
                 }
                 val branch = listOfNotNull(task.baseBranch, task.workBranch).joinToString(" → ")
-                if (branch.isNotEmpty()) Text(branch, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textSecondary)
+                if (branch.isNotEmpty()) Text(branch, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink2)
                 task.sourceLabel()?.let { label ->
                     val url = task.sourceMeta?.let { sourceItems(it).firstOrNull()?.url }
                     LinkText(label, url)
@@ -191,10 +192,10 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
         live?.let { note ->
             item("live") {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(note, color = colors.textSecondary, fontSize = 13.sp)
+                    Text(note, color = colors.ink2, fontSize = 13.sp)
                     task.backgroundWait?.tasks?.takeIf { it.isNotEmpty() }?.let { list ->
-                        Text(stringResource(R.string.board_detail_background_tasks), fontSize = 12.sp, color = colors.textTertiary)
-                        list.forEach { Text("• $it", fontSize = 12.sp, color = colors.textSecondary) }
+                        Text(stringResource(R.string.board_detail_background_tasks), fontSize = 12.sp, color = colors.ink3)
+                        list.forEach { Text("• $it", fontSize = 12.sp, color = colors.ink2) }
                     }
                 }
             }
@@ -203,8 +204,8 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
         if (task.lastError != null || task.failureReason != null) {
             item("problem") {
                 Section(stringResource(R.string.board_detail_problem)) {
-                    task.failureReason?.let { Text(it, fontSize = 12.sp, color = colors.textTertiary) }
-                    task.lastError?.let { SelectionContainer { Text(it, color = colors.danger, fontSize = 13.sp) } }
+                    task.failureReason?.let { Text(it, fontSize = 12.sp, color = colors.ink3) }
+                    task.lastError?.let { SelectionContainer { Text(it, color = colors.bad, fontSize = 13.sp) } }
                 }
             }
         }
@@ -212,12 +213,12 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
         if (task.resultSummary != null || task.verdict != null || task.preflight != null) {
             item("result") {
                 Section(stringResource(R.string.board_detail_result)) {
-                    task.verdict?.let { Text("${stringResource(R.string.board_detail_verdict)}: $it", fontSize = 12.sp, color = colors.textSecondary) }
-                    task.resultSummary?.let { SelectionContainer { Text(it, color = colors.textPrimary, fontSize = 13.sp) } }
+                    task.verdict?.let { Text("${stringResource(R.string.board_detail_verdict)}: $it", fontSize = 12.sp, color = colors.ink2) }
+                    task.resultSummary?.let { SelectionContainer { Text(it, color = colors.ink, fontSize = 13.sp) } }
                     preflightLine(task)?.let { (line, _) ->
-                        Text("${stringResource(R.string.board_detail_preflight)}: $line", fontSize = 12.sp, color = colors.textSecondary)
+                        Text("${stringResource(R.string.board_detail_preflight)}: $line", fontSize = 12.sp, color = colors.ink2)
                         task.preflight?.string("output_tail")?.takeIf { task.preflight.string("status") == "failed" }?.let {
-                            Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary, maxLines = 20)
+                            Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2, maxLines = 20)
                         }
                     }
                 }
@@ -231,11 +232,11 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
         task.conversationSelection?.let { sel ->
             item("selection") {
                 Section(stringResource(R.string.board_detail_selection_title)) {
-                    sel.agentType?.let { Text(AgentType.fromWire(it).displayName, fontSize = 13.sp, color = colors.textPrimary) }
-                    if (sel.configValues.isEmpty()) Text(stringResource(R.string.board_detail_selection_empty), fontSize = 12.sp, color = colors.textSecondary)
-                    sel.configValues.forEach { (k, v) -> Text("$k: $v", fontSize = 12.sp, color = colors.textSecondary) }
-                    if (sel.legacy) Text(stringResource(R.string.board_detail_selection_legacy), fontSize = 12.sp, color = colors.textTertiary)
-                    Text(stringResource(R.string.board_detail_selection_hint), fontSize = 12.sp, color = colors.textTertiary)
+                    sel.agentType?.let { Text(AgentType.fromWire(it).displayName, fontSize = 13.sp, color = colors.ink) }
+                    if (sel.configValues.isEmpty()) Text(stringResource(R.string.board_detail_selection_empty), fontSize = 12.sp, color = colors.ink2)
+                    sel.configValues.forEach { (k, v) -> Text("$k: $v", fontSize = 12.sp, color = colors.ink2) }
+                    if (sel.legacy) Text(stringResource(R.string.board_detail_selection_legacy), fontSize = 12.sp, color = colors.ink3)
+                    Text(stringResource(R.string.board_detail_selection_hint), fontSize = 12.sp, color = colors.ink3)
                 }
             }
         }
@@ -243,7 +244,7 @@ private fun DetailBody(task: WorkTask, ui: TaskDetailUi, pending: Boolean, viewM
         if (task.displayText.isNotBlank()) {
             item("description") {
                 Section(stringResource(R.string.board_detail_description)) {
-                    SelectionContainer { Text(task.displayText, color = colors.textPrimary, fontSize = 13.sp) }
+                    SelectionContainer { Text(task.displayText, color = colors.ink, fontSize = 13.sp) }
                 }
             }
         }
@@ -287,10 +288,10 @@ private fun ActionBar(task: WorkTask, ui: TaskDetailUi, pending: Boolean, onActi
 private fun Section(title: String, content: @Composable () -> Unit) {
     val colors = CodegTheme.colors
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bgElevated.copy(alpha = 0.6f)).padding(12.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface.copy(alpha = 0.6f)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(title, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, fontSize = 14.sp)
+        Text(title, fontWeight = FontWeight.SemiBold, color = colors.ink, fontSize = 14.sp)
         content()
     }
 }
@@ -301,7 +302,7 @@ private fun LinkText(label: String, url: String?) {
     Text(
         label,
         fontSize = 12.sp,
-        color = if (url != null) CodegTheme.colors.accent else CodegTheme.colors.textSecondary,
+        color = if (url != null) CodegTheme.colors.accent else CodegTheme.colors.ink2,
         modifier = if (url != null) Modifier.clickable { openUrl(url) } else Modifier,
     )
 }
@@ -311,17 +312,17 @@ private fun FilesSection(files: List<WorkTaskChangedFile>?, onOpen: (String?) ->
     val colors = CodegTheme.colors
     Section(stringResource(R.string.board_detail_changed_files)) {
         when {
-            files == null -> Text(stringResource(R.string.common_loading), fontSize = 12.sp, color = colors.textTertiary)
-            files.isEmpty() -> Text(stringResource(R.string.board_detail_no_changes), fontSize = 12.sp, color = colors.textTertiary)
+            files == null -> Text(stringResource(R.string.common_loading), fontSize = 12.sp, color = colors.ink3)
+            files.isEmpty() -> Text(stringResource(R.string.board_detail_no_changes), fontSize = 12.sp, color = colors.ink3)
             else -> {
                 files.forEach { f ->
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).clickable { onOpen(f.file) }.padding(vertical = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(f.file, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.textPrimary, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(f.file, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = colors.ink, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text("+${f.additions}", fontSize = 12.sp, color = Color(0xFF85D18F))
-                        Text("−${f.deletions}", fontSize = 12.sp, color = colors.danger)
+                        Text("−${f.deletions}", fontSize = 12.sp, color = colors.bad)
                     }
                 }
                 OutlinedButton(onClick = { onOpen(null) }) { Text(stringResource(R.string.board_detail_view_full_diff)) }
@@ -335,7 +336,7 @@ private fun Timeline(events: List<WorkTaskEvent>) {
     val colors = CodegTheme.colors
     Section(stringResource(R.string.board_detail_progress)) {
         if (events.isEmpty()) {
-            Text(stringResource(R.string.board_detail_no_activity), fontSize = 12.sp, color = colors.textTertiary)
+            Text(stringResource(R.string.board_detail_no_activity), fontSize = 12.sp, color = colors.ink3)
             return@Section
         }
         timelineGroups(events).forEach { group ->
@@ -352,19 +353,19 @@ private fun Timeline(events: List<WorkTaskEvent>) {
                     ).joinToString(" · "),
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                     modifier = Modifier.padding(top = 6.dp),
                 )
-                timelineDetail(h)?.let { Text(it, fontSize = 12.sp, color = colors.textSecondary) }
+                timelineDetail(h)?.let { Text(it, fontSize = 12.sp, color = colors.ink2) }
             }
             group.entries.forEach { e ->
                 Column(Modifier.padding(start = 8.dp)) {
                     Text(
                         listOfNotNull(eventKindRes(e.kind)?.let { stringResource(it) } ?: e.kind, e.createdAt?.let(::formatInstant)).joinToString(" · "),
                         fontSize = 12.sp,
-                        color = colors.textSecondary,
+                        color = colors.ink2,
                     )
-                    timelineDetail(e)?.let { Text(it, fontSize = 12.sp, color = colors.textTertiary, maxLines = 6, overflow = TextOverflow.Ellipsis) }
+                    timelineDetail(e)?.let { Text(it, fontSize = 12.sp, color = colors.ink3, maxLines = 6, overflow = TextOverflow.Ellipsis) }
                 }
             }
         }
@@ -379,8 +380,8 @@ private fun InfoSection(task: WorkTask) {
         fun row(label: Int, value: String?) {
             if (value.isNullOrBlank()) return
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(label), fontSize = 12.sp, color = colors.textTertiary, modifier = Modifier.weight(0.4f))
-                Text(value, fontSize = 12.sp, color = colors.textPrimary, modifier = Modifier.weight(0.6f))
+                Text(stringResource(label), fontSize = 12.sp, color = colors.ink3, modifier = Modifier.weight(0.4f))
+                Text(value, fontSize = 12.sp, color = colors.ink, modifier = Modifier.weight(0.6f))
             }
         }
         row(R.string.board_detail_created, task.createdAt?.let(::formatInstant))
@@ -400,17 +401,17 @@ private fun DiffDialog(state: TaskDiffState, onClose: () -> Unit) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(colors.bg)) {
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), tint = colors.textPrimary) }
-                Text(state.file ?: stringResource(R.string.board_detail_diff_title), color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), tint = colors.ink) }
+                Text(state.file ?: stringResource(R.string.board_detail_diff_title), color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
             }
             Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(8.dp)) {
                 when {
                     state.loading -> LoadingView(stringResource(R.string.board_detail_loading_diff))
-                    state.error != null -> Text(state.error.userMessage(context), color = colors.danger)
+                    state.error != null -> Text(state.error.userMessage(context), color = colors.bad)
                     else -> {
                         val files = state.text?.let(UnifiedDiff::parse)
                         if (files != null) DiffView(files)
-                        else Text(stringResource(R.string.board_detail_no_changes), color = colors.textTertiary)
+                        else Text(stringResource(R.string.board_detail_no_changes), color = colors.ink3)
                     }
                 }
             }

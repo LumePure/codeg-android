@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
+import app.codeg.android.core.designsystem.theme.CodegType
 
 private const val NoticeAsset = "NOTICE_BUNDLE.txt"
 private const val LinesPerChunk = 80
@@ -43,8 +44,8 @@ fun OpenSourceLicensesScreen() {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.settings_licenses_unavailable),
-                color = colors.textSecondary,
-                style = MaterialTheme.typography.bodyMedium,
+                color = colors.ink2,
+                style = CodegType.Body,
             )
         }
         return
@@ -59,7 +60,7 @@ fun OpenSourceLicensesScreen() {
             SelectionContainer {
                 Text(
                     text = chunk,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     style = TextStyle(
                         fontFamily = FontFamily.Monospace,
                         fontSize = 14.sp,

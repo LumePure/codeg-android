@@ -120,8 +120,8 @@ internal fun channelIcon(type: ChannelType): ImageVector = when (type) {
 internal fun statusTint(status: ChannelConnectionStatus): Color = when (status) {
     ChannelConnectionStatus.CONNECTED -> Color(0xFF4DC762)
     ChannelConnectionStatus.CONNECTING -> Color(0xFFFF9E4D)
-    ChannelConnectionStatus.DISCONNECTED -> CodegTheme.colors.textTertiary
-    ChannelConnectionStatus.ERROR -> CodegTheme.colors.danger
+    ChannelConnectionStatus.DISCONNECTED -> CodegTheme.colors.ink3
+    ChannelConnectionStatus.ERROR -> CodegTheme.colors.bad
 }
 
 @Composable
@@ -195,19 +195,19 @@ fun ChatChannelsContent(viewModel: ChatChannelsViewModel = hiltViewModel()) {
                 }
                 item("general") {
                     Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.cc_section_general), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
+                    Text(stringResource(R.string.cc_section_general), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f)).clickable { showGlobal = true }.padding(13.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f)).clickable { showGlobal = true }.padding(13.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp),
                     ) {
                         Box(Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(colors.accent.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.Tune, null, tint = colors.accent, modifier = Modifier.size(20.dp))
                         }
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.cc_message_settings), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text(stringResource(R.string.cc_message_settings_subtitle), fontSize = 12.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.cc_message_settings), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+                            Text(stringResource(R.string.cc_message_settings_subtitle), fontSize = 12.sp, color = colors.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
-                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.ink3, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -261,11 +261,11 @@ fun ChatChannelsContent(viewModel: ChatChannelsViewModel = hiltViewModel()) {
     pendingDelete?.let { channel ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.cc_delete_channel), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.cc_delete_channel_message, channel.name), color = colors.textSecondary) },
-            confirmButton = { TextButton(onClick = { viewModel.delete(channel); pendingDelete = null }) { Text(stringResource(R.string.common_delete), color = colors.danger) } },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.cc_delete_channel), color = colors.ink) },
+            text = { Text(stringResource(R.string.cc_delete_channel_message, channel.name), color = colors.ink2) },
+            confirmButton = { TextButton(onClick = { viewModel.delete(channel); pendingDelete = null }) { Text(stringResource(R.string.common_delete), color = colors.bad) } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 }
@@ -283,19 +283,19 @@ private fun ChannelRow(
     val colors = CodegTheme.colors
     val summary = remember(channel.configJson, channel.channelType) { ChannelConfig.parse(channel.configJson).summary(channel.channelType) }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))
             .combinedClickable(onClick = onOpen, onLongClick = onDelete).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ChannelTypeAvatar(channel.channelType, 40.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                Text(channel.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(channel.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 ChannelStatusPill(status)
             }
-            if (summary.isNotEmpty()) Text(summary, fontSize = 12.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (summary.isNotEmpty()) Text(summary, fontSize = 12.sp, color = colors.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (channel.dailyReportEnabled && channel.dailyReportTime != null) {
-                Text(stringResource(R.string.cc_daily_report_at, channel.dailyReportTime ?: ""), fontSize = 11.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.cc_daily_report_at, channel.dailyReportTime ?: ""), fontSize = 11.sp, color = colors.ink3)
             }
         }
         Switch(
@@ -311,12 +311,12 @@ private fun ChannelRow(
 private fun ChatRefreshBanner(message: String, onRetry: () -> Unit, onDismiss: () -> Unit) {
     val colors = CodegTheme.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.danger.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.bad.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(message, fontSize = 12.sp, color = colors.danger, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(message, fontSize = 12.sp, color = colors.bad, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(stringResource(R.string.common_retry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.accent, modifier = Modifier.clickable { onRetry() })
-        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.textTertiary, modifier = Modifier.size(16.dp).clickable { onDismiss() })
+        Icon(Icons.Rounded.Close, stringResource(R.string.common_dismiss), tint = colors.ink3, modifier = Modifier.size(16.dp).clickable { onDismiss() })
     }
 }
 
@@ -340,24 +340,24 @@ private fun ChatChannelDetailDialog(
             TopAppBar(
                 title = { Text(channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cc_close), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cc_close), tint = colors.ink) }
                 },
                 actions = {
                     TextButton(onClick = onEdit) { Text(stringResource(R.string.common_edit), fontWeight = FontWeight.SemiBold, color = colors.accent) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 // Header.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 4.dp)) {
                     ChannelTypeAvatar(channel.channelType, 44.dp)
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text(channel.name, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                        Text(channel.name, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Box(Modifier.size(7.dp).clip(CircleShape).background(statusTint(detail.status)))
-                            Text(detail.status.label, fontSize = 12.sp, color = colors.textSecondary)
-                            Text("·", color = colors.textTertiary)
-                            Text(channel.channelType.displayName, fontSize = 12.sp, color = colors.textTertiary)
+                            Text(detail.status.label, fontSize = 12.sp, color = colors.ink2)
+                            Text("·", color = colors.ink3)
+                            Text(channel.channelType.displayName, fontSize = 12.sp, color = colors.ink3)
                         }
                     }
                 }
@@ -365,14 +365,14 @@ private fun ChatChannelDetailDialog(
                 // Status / enable.
                 DetailSection(stringResource(R.string.cc_section_status)) {
                     SettingRow {
-                        Text(stringResource(R.string.cc_enabled), fontSize = 15.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.cc_enabled), fontSize = 15.sp, color = colors.ink, modifier = Modifier.weight(1f))
                         Switch(checked = channel.enabled, onCheckedChange = { viewModel.setEnabled(channel, it) }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
                     }
                     if (channel.dailyReportEnabled && channel.dailyReportTime != null) {
                         Divider()
                         SettingRow {
-                            Text(stringResource(R.string.cc_daily_report), fontSize = 15.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                            Text(channel.dailyReportTime!!, fontSize = 14.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary)
+                            Text(stringResource(R.string.cc_daily_report), fontSize = 15.sp, color = colors.ink, modifier = Modifier.weight(1f))
+                            Text(channel.dailyReportTime!!, fontSize = 14.sp, fontFamily = FontFamily.Monospace, color = colors.ink2)
                         }
                     }
                 }
@@ -384,14 +384,14 @@ private fun ChatChannelDetailDialog(
                             channel.channelType == ChannelType.WEIXIN ->
                                 ActionButton(stringResource(R.string.cc_scan_qr_to_connect), Icons.Rounded.QrCode, colors.accent, enabled = !detail.busy) { showQR = true }
                             detail.status == ChannelConnectionStatus.CONNECTED ->
-                                ActionButton(stringResource(R.string.cc_disconnect), Icons.Rounded.Bolt, colors.danger, enabled = !detail.busy) { viewModel.disconnect() }
+                                ActionButton(stringResource(R.string.cc_disconnect), Icons.Rounded.Bolt, colors.bad, enabled = !detail.busy) { viewModel.disconnect() }
                             else ->
                                 ActionButton(stringResource(R.string.cc_connect), Icons.Rounded.Bolt, colors.accent, enabled = !detail.busy) { viewModel.connect() }
                         }
                         ActionButton(stringResource(R.string.cc_send_test_message), Icons.AutoMirrored.Rounded.Send, colors.accent, enabled = !detail.busy && detail.status == ChannelConnectionStatus.CONNECTED) { viewModel.test() }
                         if (detail.busy) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             CircularProgressIndicator(color = colors.accent, modifier = Modifier.size(16.dp))
-                            Text(stringResource(R.string.cc_working), fontSize = 12.sp, color = colors.textSecondary)
+                            Text(stringResource(R.string.cc_working), fontSize = 12.sp, color = colors.ink2)
                         }
                     }
                 }
@@ -399,9 +399,9 @@ private fun ChatChannelDetailDialog(
                 // Config.
                 DetailSection(stringResource(R.string.cc_section_configuration)) {
                     SettingRow {
-                        Text(stringResource(R.string.cc_config), fontSize = 15.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.cc_config), fontSize = 15.sp, color = colors.ink2)
                         Spacer(Modifier.weight(1f))
-                        Text(ChannelConfig.parse(channel.configJson).summary(channel.channelType), fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.textPrimary)
+                        Text(ChannelConfig.parse(channel.configJson).summary(channel.channelType), fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.ink)
                     }
                 }
 
@@ -409,8 +409,8 @@ private fun ChatChannelDetailDialog(
                 if (channel.channelType.secretLabel != null) {
                     DetailSection(stringResource(R.string.cc_section_token)) {
                         SettingRow {
-                            Text(if (detail.hasToken) stringResource(R.string.cc_secret_is_set, channel.channelType.secretLabel ?: "") else stringResource(R.string.cc_no_token_set), fontSize = 15.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                            if (detail.hasToken) Text(stringResource(R.string.common_remove), fontSize = 14.sp, color = colors.danger, modifier = Modifier.clickable { confirmRemoveToken = true })
+                            Text(if (detail.hasToken) stringResource(R.string.cc_secret_is_set, channel.channelType.secretLabel ?: "") else stringResource(R.string.cc_no_token_set), fontSize = 15.sp, color = colors.ink, modifier = Modifier.weight(1f))
+                            if (detail.hasToken) Text(stringResource(R.string.common_remove), fontSize = 14.sp, color = colors.bad, modifier = Modifier.clickable { confirmRemoveToken = true })
                         }
                     }
                 }
@@ -418,7 +418,7 @@ private fun ChatChannelDetailDialog(
                 // Recent messages.
                 DetailSection(stringResource(R.string.cc_section_recent_messages)) {
                     if (detail.messages.isEmpty()) {
-                        Text(stringResource(R.string.cc_no_messages_yet), fontSize = 13.sp, color = colors.textTertiary, modifier = Modifier.padding(16.dp))
+                        Text(stringResource(R.string.cc_no_messages_yet), fontSize = 13.sp, color = colors.ink3, modifier = Modifier.padding(16.dp))
                     } else {
                         detail.messages.take(20).forEachIndexed { index, msg ->
                             if (index > 0) Divider()
@@ -436,20 +436,20 @@ private fun ChatChannelDetailDialog(
     if (confirmRemoveToken) {
         AlertDialog(
             onDismissRequest = { confirmRemoveToken = false },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.cc_remove_token), color = colors.textPrimary) },
-            text = { Text(stringResource(R.string.cc_remove_token_message), color = colors.textSecondary) },
-            confirmButton = { TextButton(onClick = { viewModel.removeToken(); confirmRemoveToken = false }) { Text(stringResource(R.string.common_remove), color = colors.danger) } },
-            dismissButton = { TextButton(onClick = { confirmRemoveToken = false }) { Text(stringResource(R.string.common_cancel), color = colors.textSecondary) } },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.cc_remove_token), color = colors.ink) },
+            text = { Text(stringResource(R.string.cc_remove_token_message), color = colors.ink2) },
+            confirmButton = { TextButton(onClick = { viewModel.removeToken(); confirmRemoveToken = false }) { Text(stringResource(R.string.common_remove), color = colors.bad) } },
+            dismissButton = { TextButton(onClick = { confirmRemoveToken = false }) { Text(stringResource(R.string.common_cancel), color = colors.ink2) } },
         )
     }
 
     detail.actionError?.let { err ->
         AlertDialog(
             onDismissRequest = { viewModel.dismissActionError() },
-            containerColor = colors.bgElevated,
-            title = { Text(stringResource(R.string.cc_something_went_wrong), color = colors.textPrimary) },
-            text = { Text(err, color = colors.textSecondary) },
+            containerColor = colors.surface,
+            title = { Text(stringResource(R.string.cc_something_went_wrong), color = colors.ink) },
+            text = { Text(err, color = colors.ink2) },
             confirmButton = { TextButton(onClick = { viewModel.dismissActionError() }) { Text(stringResource(R.string.common_ok), color = colors.accent) } },
         )
     }
@@ -463,10 +463,10 @@ private fun ChatChannelDetailDialog(
 private fun MessageLogRow(message: ChatChannelMessageLog) {
     val colors = CodegTheme.colors
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(if (message.isInbound) "↙" else "↗", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (message.failed) colors.danger else colors.textSecondary)
+        Text(if (message.isInbound) "↙" else "↗", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (message.failed) colors.bad else colors.ink2)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(message.contentPreview.ifEmpty { "(${message.messageType})" }, fontSize = 13.sp, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (message.failed && !message.errorDetail.isNullOrEmpty()) Text(message.errorDetail!!, fontSize = 11.sp, color = colors.danger, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(message.contentPreview.ifEmpty { "(${message.messageType})" }, fontSize = 13.sp, color = colors.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (message.failed && !message.errorDetail.isNullOrEmpty()) Text(message.errorDetail!!, fontSize = 11.sp, color = colors.bad, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -493,8 +493,8 @@ private fun ActionButton(title: String, icon: ImageVector, tint: Color, enabled:
 private fun DetailSection(title: String, content: @Composable () -> Unit) {
     val colors = CodegTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.textTertiary, modifier = Modifier.padding(start = 4.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.bgElevated.copy(alpha = 0.5f))) { content() }
+        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.ink3, modifier = Modifier.padding(start = 4.dp))
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface.copy(alpha = 0.5f))) { content() }
     }
 }
 
@@ -505,7 +505,7 @@ private fun SettingRow(content: @Composable androidx.compose.foundation.layout.R
 
 @Composable
 private fun Divider() {
-    HorizontalDivider(modifier = Modifier.padding(start = 16.dp), thickness = Dp.Hairline, color = CodegTheme.colors.textPrimary.copy(alpha = 0.06f))
+    HorizontalDivider(modifier = Modifier.padding(start = 16.dp), thickness = Dp.Hairline, color = CodegTheme.colors.ink.copy(alpha = 0.06f))
 }
 
 // endregion
@@ -554,9 +554,9 @@ private fun WeixinQRDialog(channelId: Int, viewModel: ChatChannelsViewModel, onC
             TopAppBar(
                 title = { Text(stringResource(R.string.cc_connect_wechat), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.ink) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 Spacer(Modifier.weight(1f))
@@ -567,7 +567,7 @@ private fun WeixinQRDialog(channelId: Int, viewModel: ChatChannelsViewModel, onC
                         else -> image?.let { Image(it, stringResource(R.string.cc_qr_code), Modifier.size(210.dp)) } ?: CircularProgressIndicator(color = Color.Black)
                     }
                 }
-                Text(statusText, fontSize = 14.sp, color = colors.textSecondary)
+                Text(statusText, fontSize = 14.sp, color = colors.ink2)
                 if (phase == QrPhase.EXPIRED || phase == QrPhase.FAILED) {
                     FilledTonalButton(
                         onClick = { attempt++ },
@@ -580,7 +580,7 @@ private fun WeixinQRDialog(channelId: Int, viewModel: ChatChannelsViewModel, onC
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Text(stringResource(R.string.cc_wechat_scan_instruction), fontSize = 12.sp, color = colors.textTertiary, modifier = Modifier.padding(horizontal = 16.dp))
+                Text(stringResource(R.string.cc_wechat_scan_instruction), fontSize = 12.sp, color = colors.ink3, modifier = Modifier.padding(horizontal = 16.dp))
             }
         }
     }
@@ -671,22 +671,22 @@ private fun ChatChannelEditorDialog(existing: ChatChannelInfo?, viewModel: ChatC
             TopAppBar(
                 title = { Text(if (isEdit) stringResource(R.string.cc_edit_channel) else stringResource(R.string.cc_add_channel), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.textPrimary) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel), tint = colors.ink) }
                 },
                 actions = {
                     TextButton(onClick = { save() }, enabled = canSave) {
-                        Text(stringResource(R.string.common_save), fontWeight = FontWeight.SemiBold, color = if (canSave) colors.accent else colors.textTertiary)
+                        Text(stringResource(R.string.common_save), fontWeight = FontWeight.SemiBold, color = if (canSave) colors.accent else colors.ink3)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.textPrimary),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = colors.ink),
             )
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Spacer(Modifier.height(2.dp))
                 CodegTextField(name, { name = it }, label = stringResource(R.string.server_name), placeholder = stringResource(R.string.cc_name_placeholder))
                 // Type selector (immutable on edit).
-                Text(stringResource(R.string.cc_type), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                Text(stringResource(R.string.cc_type), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                 if (isEdit) {
-                    Text(type.displayName, fontSize = 14.sp, color = colors.textSecondary)
+                    Text(type.displayName, fontSize = 14.sp, color = colors.ink2)
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (t in ChannelType.entries) {
@@ -695,10 +695,10 @@ private fun ChatChannelEditorDialog(existing: ChatChannelInfo?, viewModel: ChatC
                     }
                 }
                 // Config.
-                Text(stringResource(R.string.cc_configuration), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                Text(stringResource(R.string.cc_configuration), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                 if (rawMode) {
                     CodegTextField(rawText, { rawText = it }, label = stringResource(R.string.cc_spec_json), mono = true, singleLine = false)
-                    if (normalizedObjectJson(rawText) == null) Text(stringResource(R.string.cc_must_be_json_object), fontSize = 12.sp, color = colors.danger)
+                    if (normalizedObjectJson(rawText) == null) Text(stringResource(R.string.cc_must_be_json_object), fontSize = 12.sp, color = colors.bad)
                 } else when (type) {
                     ChannelType.TELEGRAM -> CodegTextField(chatId, { chatId = it }, label = stringResource(R.string.cc_chat_id), placeholder = "-100123456789", mono = true)
                     ChannelType.LARK -> {
@@ -708,28 +708,28 @@ private fun ChatChannelEditorDialog(existing: ChatChannelInfo?, viewModel: ChatC
                     ChannelType.WEIXIN -> CodegTextField(baseUrl, { baseUrl = it }, label = stringResource(R.string.cc_base_url), placeholder = ChannelConfig.WEIXIN_DEFAULT_BASE_URL, mono = true)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.cc_edit_raw_json), fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.cc_edit_raw_json), fontSize = 14.sp, color = colors.ink, modifier = Modifier.weight(1f))
                     Switch(checked = rawMode, onCheckedChange = { on -> if (on && rawText.trim().isEmpty()) rawText = currentConfig().toJson(type); rawMode = on }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
                 }
                 // Auth.
                 if (type.secretLabel != null) {
-                    Text(stringResource(R.string.server_section_auth), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                    Text(stringResource(R.string.server_section_auth), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                     SecretField(token, { token = it }, label = if (isEdit && hasToken) stringResource(R.string.cc_keep_current) else type.secretLabel!!)
-                    if (isEdit && hasToken) Text(stringResource(R.string.cc_leave_blank_secret, type.secretLabel ?: ""), fontSize = 12.sp, color = colors.textTertiary)
+                    if (isEdit && hasToken) Text(stringResource(R.string.cc_leave_blank_secret, type.secretLabel ?: ""), fontSize = 12.sp, color = colors.ink3)
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Rounded.QrCode, null, tint = colors.textSecondary, modifier = Modifier.size(18.dp))
-                        Text(stringResource(R.string.cc_wechat_connects_after_saving), fontSize = 12.sp, color = colors.textSecondary)
+                        Icon(Icons.Rounded.QrCode, null, tint = colors.ink2, modifier = Modifier.size(18.dp))
+                        Text(stringResource(R.string.cc_wechat_connects_after_saving), fontSize = 12.sp, color = colors.ink2)
                     }
                 }
                 // Daily report.
-                Text(stringResource(R.string.cc_daily_report_title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textSecondary)
+                Text(stringResource(R.string.cc_daily_report_title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.ink2)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.cc_enabled), fontSize = 14.sp, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.cc_enabled), fontSize = 14.sp, color = colors.ink, modifier = Modifier.weight(1f))
                     Switch(checked = dailyEnabled, onCheckedChange = { dailyEnabled = it }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent))
                 }
                 if (dailyEnabled) CodegTextField(dailyTime, { dailyTime = it }, label = stringResource(R.string.cc_time_hhmm), placeholder = "18:00", mono = true, keyboardType = KeyboardType.Number)
-                error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+                error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
                 Spacer(Modifier.height(24.dp))
             }
         }

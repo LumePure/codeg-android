@@ -165,7 +165,7 @@ fun FolderChangesView(
                 TextButton(onClick = {
                     confirm = null
                     if (isDelete) viewModel.deleteUntracked(entry.path, name) else viewModel.discard(entry.path, name)
-                }) { Text(stringResource(if (isDelete) R.string.changes_action_delete else R.string.changes_action_discard), color = CodegTheme.colors.danger) }
+                }) { Text(stringResource(if (isDelete) R.string.changes_action_delete else R.string.changes_action_discard), color = CodegTheme.colors.bad) }
             },
             dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
@@ -184,14 +184,14 @@ private fun FileActions(
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GitChangeBadge(entry.change)
-            Text(entry.path.substringAfterLast('/'), fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(entry.path.substringAfterLast('/'), fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        ActionRow(Icons.Rounded.Difference, stringResource(R.string.changes_action_view_diff), colors.textPrimary, onViewDiff)
-        ActionRow(Icons.Rounded.Add, stringResource(R.string.changes_action_stage), colors.textPrimary, onStage)
+        ActionRow(Icons.Rounded.Difference, stringResource(R.string.changes_action_view_diff), colors.ink, onViewDiff)
+        ActionRow(Icons.Rounded.Add, stringResource(R.string.changes_action_stage), colors.ink, onStage)
         if (entry.change == GitChange.UNTRACKED) {
-            ActionRow(Icons.Rounded.DeleteOutline, stringResource(R.string.changes_action_delete), colors.danger, onDelete)
+            ActionRow(Icons.Rounded.DeleteOutline, stringResource(R.string.changes_action_delete), colors.bad, onDelete)
         } else {
-            ActionRow(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.changes_action_discard), colors.danger, onDiscard)
+            ActionRow(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.changes_action_discard), colors.bad, onDiscard)
         }
     }
 }
@@ -219,7 +219,7 @@ private fun ChangeRow(entry: GitStatusEntry, onClick: () -> Unit, onLongClick: (
             { Text(it, fontFamily = FontFamily.Monospace, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         },
         leadingContent = { GitChangeBadge(entry.change) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.textPrimary, supportingColor = colors.textTertiary),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent, headlineColor = colors.ink, supportingColor = colors.ink3),
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).combinedClickable(onClick = onClick, onLongClick = onLongClick),
     )
 }

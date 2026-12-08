@@ -68,7 +68,7 @@ fun EditMessageSheet(
     ModalBottomSheet(
         onDismissRequest = { if (!sending) onDismiss() },
         sheetState = sheetState,
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
     ) {
         Column(
             Modifier
@@ -78,8 +78,8 @@ fun EditMessageSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(stringResource(R.string.edit_message), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-            Text(stringResource(R.string.edit_message_hint), fontSize = 13.sp, color = colors.textSecondary)
+            Text(stringResource(R.string.edit_message), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.ink)
+            Text(stringResource(R.string.edit_message_hint), fontSize = 13.sp, color = colors.ink2)
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it; dismissedError = true },
@@ -89,13 +89,13 @@ fun EditMessageSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
             if (images > 0) {
-                Text(pluralStringResource(R.plurals.edit_message_images_resent, images, images), fontSize = 12.sp, color = colors.textTertiary)
+                Text(pluralStringResource(R.plurals.edit_message_images_resent, images, images), fontSize = 12.sp, color = colors.ink3)
             }
-            error?.let { Text(it, fontSize = 13.sp, color = colors.danger) }
+            error?.let { Text(it, fontSize = 13.sp, color = colors.bad) }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.weight(1f))
                 TextButton(onClick = onDismiss, enabled = !sending) {
-                    Text(stringResource(R.string.common_cancel), color = colors.textSecondary)
+                    Text(stringResource(R.string.common_cancel), color = colors.ink2)
                 }
                 Button(
                     enabled = text.isNotBlank() && !sending,
@@ -103,7 +103,7 @@ fun EditMessageSheet(
                     onClick = { onSubmit(text) },
                 ) {
                     if (sending) {
-                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.textPrimary)
+                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.ink)
                     } else {
                         Text(stringResource(R.string.edit_message_send))
                     }

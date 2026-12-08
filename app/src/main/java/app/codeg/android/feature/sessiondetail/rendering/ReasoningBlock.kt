@@ -84,7 +84,7 @@ fun ReasoningBlock(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(colors.textPrimary.copy(alpha = 0.03f)),
+            .background(colors.ink.copy(alpha = 0.03f)),
     ) {
         Row(
             Modifier
@@ -94,7 +94,7 @@ fun ReasoningBlock(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(Icons.Rounded.Psychology, null, tint = colors.textTertiary, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.Psychology, null, tint = colors.ink3, modifier = Modifier.size(15.dp))
             Row(
                 Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
@@ -105,7 +105,7 @@ fun ReasoningBlock(
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = colors.textSecondary,
+                    color = colors.ink2,
                     maxLines = 1,
                     modifier = Modifier.alpha(pulse),
                 )
@@ -114,7 +114,7 @@ fun ReasoningBlock(
                         it,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
-                        color = colors.textTertiary,
+                        color = colors.ink3,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -125,7 +125,7 @@ fun ReasoningBlock(
                 Icon(
                     if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                     contentDescription = null,
-                    tint = colors.textTertiary,
+                    tint = colors.ink3,
                     modifier = Modifier.size(18.dp),
                 )
             }

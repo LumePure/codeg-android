@@ -71,7 +71,7 @@ fun SearchScreen(
                 title = { Text(stringResource(R.string.tab_search)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
-                    titleContentColor = colors.textPrimary,
+                    titleContentColor = colors.ink,
                 ),
             )
         },
@@ -98,20 +98,20 @@ fun SearchScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { viewModel.submit() }),
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = colors.codeSurface,
-                    unfocusedContainerColor = colors.codeSurface,
+                    focusedContainerColor = colors.fill,
+                    unfocusedContainerColor = colors.fill,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                     disabledIndicatorColor = Color.Transparent,
                     cursorColor = colors.accent,
-                    focusedLeadingIconColor = colors.textSecondary,
-                    unfocusedLeadingIconColor = colors.textTertiary,
-                    focusedTrailingIconColor = colors.textSecondary,
-                    unfocusedTrailingIconColor = colors.textTertiary,
-                    focusedTextColor = colors.textPrimary,
-                    unfocusedTextColor = colors.textPrimary,
-                    focusedPlaceholderColor = colors.textTertiary,
-                    unfocusedPlaceholderColor = colors.textTertiary,
+                    focusedLeadingIconColor = colors.ink2,
+                    unfocusedLeadingIconColor = colors.ink3,
+                    focusedTrailingIconColor = colors.ink2,
+                    unfocusedTrailingIconColor = colors.ink3,
+                    focusedTextColor = colors.ink,
+                    unfocusedTextColor = colors.ink,
+                    focusedPlaceholderColor = colors.ink3,
+                    unfocusedPlaceholderColor = colors.ink3,
                 ),
             )
 
@@ -146,7 +146,7 @@ private fun RecentList(recent: List<String>, onUse: (String) -> Unit, onClear: (
     val colors = CodegTheme.colors
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.search_recent), fontSize = 13.sp, color = colors.textSecondary, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.search_recent), fontSize = 13.sp, color = colors.ink2, modifier = Modifier.weight(1f))
             Text(stringResource(R.string.search_clear), fontSize = 13.sp, color = colors.accent, modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { onClear() }.padding(horizontal = 8.dp, vertical = 4.dp))
         }
         LazyColumn {
@@ -156,8 +156,8 @@ private fun RecentList(recent: List<String>, onUse: (String) -> Unit, onClear: (
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(Icons.Rounded.History, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
-                    Text(term, fontSize = 14.sp, color = colors.textPrimary)
+                    Icon(Icons.Rounded.History, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(16.dp))
+                    Text(term, fontSize = 14.sp, color = colors.ink)
                 }
             }
         }

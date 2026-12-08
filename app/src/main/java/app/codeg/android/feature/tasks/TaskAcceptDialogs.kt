@@ -44,11 +44,11 @@ import app.codeg.android.core.designsystem.theme.CodegTheme
 @Composable
 private fun DialogError(error: Throwable?) {
     val e = error ?: return
-    Text(taskErrorText(LocalContext.current, e), color = CodegTheme.colors.danger, fontSize = 13.sp)
+    Text(taskErrorText(LocalContext.current, e), color = CodegTheme.colors.bad, fontSize = 13.sp)
 }
 
 @Composable
-private fun Hint(text: String, color: Color = CodegTheme.colors.textSecondary) {
+private fun Hint(text: String, color: Color = CodegTheme.colors.ink2) {
     Text(text, color = color, fontSize = 13.sp)
 }
 
@@ -64,8 +64,8 @@ internal fun RestartDialog(d: TaskDialog.Restart, writes: TaskWrites) {
     val retry = d.kind == RestartKind.RETRY
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(if (retry) R.string.board_restart_title_retry else R.string.board_restart_title_requeue), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(if (retry) R.string.board_restart_title_retry else R.string.board_restart_title_requeue), color = colors.ink) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(stringResource(R.string.board_restart_description))
@@ -79,7 +79,7 @@ internal fun RestartDialog(d: TaskDialog.Restart, writes: TaskWrites) {
                 )
                 ImageAttachRow(d.images, d.preparing, d.imagesTrimmed, !d.sending, writes::removeDialogImage, writes::attachDialogImages)
                 if (d.offerSession) {
-                    Text(stringResource(R.string.board_requeue_session_label), color = colors.textTertiary, fontSize = 12.sp)
+                    Text(stringResource(R.string.board_requeue_session_label), color = colors.ink3, fontSize = 12.sp)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(true to R.string.board_requeue_session_continue, false to R.string.board_requeue_session_fresh).forEach { (value, res) ->
                             FilterChip(
@@ -93,7 +93,7 @@ internal fun RestartDialog(d: TaskDialog.Restart, writes: TaskWrites) {
                 }
                 d.duplicate?.let { dup ->
                     val who = dup.id?.let { id -> dup.title?.let { "#$id ($it)" } ?: "#$id" } ?: stringResource(R.string.board_restart_duplicate_anon)
-                    Hint(stringResource(R.string.board_restart_duplicate, who), colors.danger)
+                    Hint(stringResource(R.string.board_restart_duplicate, who), colors.bad)
                 }
                 DialogError(d.error)
             }
@@ -138,8 +138,8 @@ internal fun FollowUpDialog(d: TaskDialog.FollowUp, writes: TaskWrites) {
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_action_follow_up), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_action_follow_up), color = colors.ink) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(stringResource(R.string.board_follow_up_description))
@@ -175,12 +175,12 @@ internal fun StopWaitingDialog(d: TaskDialog.StopWaiting, writes: TaskWrites) {
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_stop_waiting_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_stop_waiting_title), color = colors.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Hint(stringResource(R.string.board_stop_waiting_confirm))
-                d.task.backgroundWait?.tasks?.forEach { Text("• $it", fontSize = 12.sp, color = colors.textSecondary) }
+                d.task.backgroundWait?.tasks?.forEach { Text("• $it", fontSize = 12.sp, color = colors.ink2) }
             }
         },
         confirmButton = { ConfirmButtons(d.sending, stringResource(R.string.board_action_stop_waiting), onConfirm = writes::confirmDialog) },
@@ -193,8 +193,8 @@ internal fun MergeDialog(d: TaskDialog.Merge, writes: TaskWrites) {
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_merge_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_merge_title), color = colors.ink) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(stringResource(R.string.board_merge_description, d.task.workBranch ?: "?", d.task.baseBranch ?: "?"))
@@ -254,8 +254,8 @@ internal fun CompleteDialog(d: TaskDialog.Complete, writes: TaskWrites) {
     val gone = d.task.isWorktreeGone()
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_complete_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_complete_title), color = colors.ink) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(stringResource(if (gone) R.string.board_complete_description_no_worktree else R.string.board_complete_description))
@@ -278,8 +278,8 @@ internal fun RemoveWorktreeDialog(d: TaskDialog.RemoveWorktree, writes: TaskWrit
     val colors = CodegTheme.colors
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(R.string.board_remove_worktree_title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.board_remove_worktree_title), color = colors.ink) },
         text = { Hint(stringResource(R.string.board_remove_worktree_body)) },
         confirmButton = { ConfirmButtons(d.sending, stringResource(R.string.board_action_remove_worktree), onConfirm = writes::confirmDialog) },
         dismissButton = { DismissButton(d.sending, writes) },
@@ -312,7 +312,7 @@ private fun WritebackSection(draft: WritebackDraft?, sending: Boolean, edit: ((W
             modifier = Modifier.fillMaxWidth(),
         )
     }
-    Text(stringResource(R.string.board_thread_comment_hint), color = colors.textTertiary, fontSize = 12.sp)
+    Text(stringResource(R.string.board_thread_comment_hint), color = colors.ink3, fontSize = 12.sp)
 }
 
 @Composable
@@ -352,8 +352,8 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
     }
     AlertDialog(
         onDismissRequest = writes::dismissDialog,
-        containerColor = colors.bgElevated,
-        title = { Text(stringResource(title), color = colors.textPrimary) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(title), color = colors.ink) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(description)
@@ -370,7 +370,7 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
                     CheckRow(d.draft, stringResource(R.string.board_deliver_draft), !d.sending) { v -> edit { it.copy(draft = v) } }
                 }
                 if (d.several) {
-                    Text(stringResource(R.string.board_deliver_closes_label), color = colors.textTertiary, fontSize = 12.sp)
+                    Text(stringResource(R.string.board_deliver_closes_label), color = colors.ink3, fontSize = 12.sp)
                     d.task.numberedSourceItems().forEach { item ->
                         val n = item.number ?: return@forEach
                         CheckRow(n in d.closes, "#$n ${item.title.orEmpty()}", !d.sending && d.closesEditable) { v ->
@@ -385,7 +385,7 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
                                 else -> R.string.board_deliver_closes_fixed
                             },
                         ),
-                        color = colors.textTertiary,
+                        color = colors.ink3,
                         fontSize = 12.sp,
                     )
                 }
@@ -400,12 +400,12 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
                     ) { v -> edit { it.copy(deleteWorktree = v, worktreeAnswered = true) } }
                 }
                 if (!d.markDone) {
-                    Text(stringResource(if (mr) R.string.board_deliver_keep_open_hint_mr else R.string.board_deliver_keep_open_hint), color = colors.textTertiary, fontSize = 12.sp)
+                    Text(stringResource(if (mr) R.string.board_deliver_keep_open_hint_mr else R.string.board_deliver_keep_open_hint), color = colors.ink3, fontSize = 12.sp)
                 }
                 when (val f = d.files) {
                     FilesRead.Loading -> Hint(stringResource(R.string.board_deliver_files_loading))
                     is FilesRead.Failed -> {
-                        Text(stringResource(R.string.board_deliver_files_failed, taskErrorText(LocalContext.current, f.error)), color = colors.danger, fontSize = 13.sp)
+                        Text(stringResource(R.string.board_deliver_files_failed, taskErrorText(LocalContext.current, f.error)), color = colors.bad, fontSize = 13.sp)
                         TextButton(onClick = writes::retryUncommittedFiles, enabled = !d.sending) { Text(stringResource(R.string.common_retry)) }
                     }
                     else -> Unit
@@ -413,18 +413,18 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
                 val leftovers = d.leftovers
                 if (!leftovers.isNullOrEmpty()) {
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.textTertiary.copy(alpha = 0.08f)).padding(8.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.ink3.copy(alpha = 0.08f)).padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
                             pluralStringResource(R.plurals.board_deliver_uncommitted, leftovers.size, leftovers.size, d.task.workBranch.orEmpty()),
-                            color = colors.textPrimary,
+                            color = colors.ink,
                             fontSize = 13.sp,
                         )
                         // Every file the commit takes, scrollable — Confirm publishes all of them.
                         Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
                             leftovers.forEach { f ->
-                                Text("${f.status}  ${f.file}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.textSecondary)
+                                Text("${f.status}  ${f.file}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = colors.ink2)
                             }
                         }
                         OutlinedTextField(
@@ -436,7 +436,7 @@ internal fun DeliverPrDialog(d: TaskDialog.DeliverPr, writes: TaskWrites) {
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        Text(stringResource(R.string.board_deliver_uncommitted_hint), color = colors.textTertiary, fontSize = 12.sp)
+                        Text(stringResource(R.string.board_deliver_uncommitted_hint), color = colors.ink3, fontSize = 12.sp)
                     }
                 }
                 WritebackSection(d.writeback, d.sending) { w -> edit { it.copy(writeback = w(it.writeback)) } }
@@ -496,8 +496,8 @@ internal fun ImageAttachRow(
             enabled = enabled && images.size < app.codeg.android.feature.sessiondetail.AttachmentPrep.MAX_COUNT,
         ) { Text(stringResource(R.string.board_editor_attach_image)) }
     }
-    if (preparing > 0) Text(stringResource(R.string.board_editor_images_preparing), color = colors.textTertiary, fontSize = 12.sp)
-    if (trimmed) Text(stringResource(R.string.board_editor_images_too_large), color = colors.danger, fontSize = 12.sp)
+    if (preparing > 0) Text(stringResource(R.string.board_editor_images_preparing), color = colors.ink3, fontSize = 12.sp)
+    if (trimmed) Text(stringResource(R.string.board_editor_images_too_large), color = colors.bad, fontSize = 12.sp)
 }
 
 /** A bulk confirmation: start all / archive all, with the count. */
@@ -508,11 +508,11 @@ internal fun BulkDialog(b: BulkConfirm, writes: TaskWrites) {
     val start = b is BulkConfirm.StartAll
     AlertDialog(
         onDismissRequest = writes::dismissBulk,
-        containerColor = colors.bgElevated,
+        containerColor = colors.surface,
         title = {
             Text(
                 androidx.compose.ui.res.pluralStringResource(if (start) R.plurals.board_start_all_confirm else R.plurals.board_archive_all_confirm, n, n),
-                color = colors.textPrimary,
+                color = colors.ink,
             )
         },
         text = { Hint(stringResource(if (start) R.string.board_start_all_body else R.string.board_archive_all_body)) },
@@ -541,12 +541,12 @@ internal fun ImageThumb(img: kotlinx.serialization.json.JsonObject, index: Int, 
         }
     }
     val label = stringResource(R.string.board_editor_image, index + 1)
-    androidx.compose.foundation.layout.Box(Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)).background(colors.textTertiary.copy(alpha = 0.12f))) {
+    androidx.compose.foundation.layout.Box(Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)).background(colors.ink3.copy(alpha = 0.12f))) {
         if (bitmap != null) {
             androidx.compose.foundation.Image(bitmap, label, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.matchParentSize())
         } else {
             val name = (img["uri"] as? kotlinx.serialization.json.JsonPrimitive)?.content?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: label
-            Text(name, fontSize = 10.sp, color = colors.textSecondary, maxLines = 3, modifier = Modifier.align(androidx.compose.ui.Alignment.Center).padding(4.dp))
+            Text(name, fontSize = 10.sp, color = colors.ink2, maxLines = 3, modifier = Modifier.align(androidx.compose.ui.Alignment.Center).padding(4.dp))
         }
         if (onRemove != null) {
             androidx.compose.foundation.layout.Box(
@@ -554,7 +554,7 @@ internal fun ImageThumb(img: kotlinx.serialization.json.JsonObject, index: Int, 
                     .background(colors.bg.copy(alpha = 0.8f)).clickable(onClick = onRemove),
                 contentAlignment = androidx.compose.ui.Alignment.Center,
             ) {
-                androidx.compose.material3.Icon(Icons.Rounded.Clear, stringResource(R.string.board_editor_image_remove), tint = colors.textPrimary, modifier = Modifier.size(14.dp))
+                androidx.compose.material3.Icon(Icons.Rounded.Clear, stringResource(R.string.board_editor_image_remove), tint = colors.ink, modifier = Modifier.size(14.dp))
             }
         }
     }

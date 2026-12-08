@@ -141,13 +141,13 @@ internal fun RichViewerFrame(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.rich_close), tint = colors.textPrimary)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.rich_close), tint = colors.ink)
                 }
                 Text(
                     title,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textPrimary,
+                    color = colors.ink,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -210,7 +210,7 @@ internal fun MermaidViewer(source: String, diagram: MermaidDiagram, theme: Merma
             if (sharing) CircularProgressIndicator(Modifier.padding(12.dp).padding(2.dp), color = colors.accent, strokeWidth = 2.dp)
             Box {
                 IconButton(onClick = { menu = true }) {
-                    Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.rich_more_actions), tint = colors.textPrimary)
+                    Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.rich_more_actions), tint = colors.ink)
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.rich_copy_source)) }, onClick = {

@@ -116,8 +116,8 @@ fun ReplyHeaderBody(header: NodeContent.ReplyHeader, modifier: Modifier = Modifi
         modifier
             .heightIn(min = 32.dp)
             .clip(shape)
-            .background(colors.bgElevated.copy(alpha = 0.7f))
-            .border(0.5.dp, colors.hairline, shape)
+            .background(colors.surface.copy(alpha = 0.7f))
+            .border(0.5.dp, colors.hair, shape)
             .then(
                 if (header.foldable) {
                     Modifier
@@ -135,7 +135,7 @@ fun ReplyHeaderBody(header: NodeContent.ReplyHeader, modifier: Modifier = Modifi
             label,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (header.completed) colors.textPrimary else colors.accent,
+            color = if (header.completed) colors.ink else colors.accent,
             maxLines = 1,
             modifier = Modifier.alpha(pulse),
         )
@@ -145,21 +145,21 @@ fun ReplyHeaderBody(header: NodeContent.ReplyHeader, modifier: Modifier = Modifi
                 separator + pieces.joinToString(separator),
                 fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
-                color = colors.textSecondary,
+                color = colors.ink2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
         }
         if (failure != null) {
-            Text(separator, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary, maxLines = 1)
+            Text(separator, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink2, maxLines = 1)
             val rowId = header.failureRowId
             Text(
                 failure,
                 fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = if (danger) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (danger) colors.danger else colors.textSecondary,
+                color = if (danger) colors.bad else colors.ink2,
                 maxLines = 1,
                 modifier = if (danger && rowId != null) {
                     Modifier
@@ -172,16 +172,16 @@ fun ReplyHeaderBody(header: NodeContent.ReplyHeader, modifier: Modifier = Modifi
             )
         }
         if (interrupted != null) {
-            Text(separator + interrupted, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary, maxLines = 1)
+            Text(separator + interrupted, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink2, maxLines = 1)
         }
         if (elapsed != null) {
-            Text(separator + elapsed, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.textSecondary, maxLines = 1)
+            Text(separator + elapsed, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = colors.ink2, maxLines = 1)
         }
         if (header.foldable) {
             Icon(
                 Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = colors.textTertiary,
+                tint = colors.ink3,
                 modifier = Modifier.padding(start = 4.dp).size(18.dp).rotate(chevronTurn),
             )
         }
@@ -212,8 +212,8 @@ fun ReplyFootBody(foot: NodeContent.ReplyFoot, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(16.dp))
-        Text(what, fontSize = 12.sp, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.ink3, modifier = Modifier.size(16.dp))
+        Text(what, fontSize = 12.sp, color = colors.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import app.codeg.android.R
 import app.codeg.android.core.designsystem.theme.CodegTheme
 import app.codeg.android.core.model.FolderDetail
+import app.codeg.android.core.designsystem.theme.CodegType
 
 private fun scenarioLabel(id: String): Int = when (id) {
     "fix" -> R.string.board_forge_scenario_fix
@@ -79,7 +80,7 @@ private fun usesMr(provider: String?) = provider == "gitlab" || provider == "cnb
 fun ForgeCreateSheet(state: ForgeCreateState, creator: ForgeTaskCreator, folders: List<FolderDetail>, onOpenTask: (Int) -> Unit) {
     val colors = CodegTheme.colors
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = creator::dismiss, sheetState = sheet, containerColor = colors.bgElevated) {
+    ModalBottomSheet(onDismissRequest = creator::dismiss, sheetState = sheet, containerColor = colors.surface) {
         Column(
             Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -95,13 +96,13 @@ fun ForgeCreateSheet(state: ForgeCreateState, creator: ForgeTaskCreator, folders
 private fun PickStep(state: ForgeCreateState, creator: ForgeTaskCreator, folders: List<FolderDetail>) {
     val colors = CodegTheme.colors
     val context = LocalContext.current
-    Text(stringResource(R.string.board_forge_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+    Text(stringResource(R.string.board_forge_title), style = CodegType.Title, fontWeight = FontWeight.SemiBold, color = colors.ink)
     var folderOpen by remember { mutableStateOf(false) }
     Box {
         Text(
             folders.firstOrNull { it.id == state.folderId }?.name ?: "#${state.folderId}",
-            color = colors.textPrimary,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.textTertiary.copy(alpha = 0.10f))
+            color = colors.ink,
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.ink3.copy(alpha = 0.10f))
                 .clickable { folderOpen = true }.padding(12.dp),
         )
         DropdownMenu(expanded = folderOpen, onDismissRequest = { folderOpen = false }) {
@@ -110,14 +111,14 @@ private fun PickStep(state: ForgeCreateState, creator: ForgeTaskCreator, folders
     }
     when (val r = state.remote) {
         RemoteRead.Loading, RemoteRead.NotNeeded -> { CircularProgressIndicator(Modifier.padding(8.dp)); return }
-        RemoteRead.Failed -> { Text(stringResource(R.string.board_deliver_remote_failed), color = colors.danger, fontSize = 13.sp); return }
+        RemoteRead.Failed -> { Text(stringResource(R.string.board_deliver_remote_failed), color = colors.bad, fontSize = 13.sp); return }
         is RemoteRead.Ready -> if (r.remote?.supported != true) {
-            Text(stringResource(R.string.board_forge_no_remote), color = colors.textSecondary, fontSize = 13.sp)
+            Text(stringResource(R.string.board_forge_no_remote), color = colors.ink2, fontSize = 13.sp)
             return
         }
     }
     val remote = state.forge ?: return
-    Text("${remote.serverHost}/${remote.ownerRepo}", fontSize = 12.sp, color = colors.textTertiary)
+    Text("${remote.serverHost}/${remote.ownerRepo}", fontSize = 12.sp, color = colors.ink3)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = state.tab == ForgeTab.ISSUES, onClick = { creator.selectTab(ForgeTab.ISSUES) }, label = { Text(stringResource(R.string.board_forge_tab_issues)) })
         FilterChip(
@@ -136,18 +137,18 @@ private fun PickStep(state: ForgeCreateState, creator: ForgeTaskCreator, folders
         keyboardActions = KeyboardActions(onSearch = { creator.load(reset = true) }),
         modifier = Modifier.fillMaxWidth(),
     )
-    state.error?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 13.sp) }
+    state.error?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 13.sp) }
     if (state.rows.isEmpty() && !state.loading && state.error == null) {
-        Text(stringResource(R.string.board_forge_empty), color = colors.textTertiary, fontSize = 13.sp)
+        Text(stringResource(R.string.board_forge_empty), color = colors.ink3, fontSize = 13.sp)
     }
     state.rows.forEach { row ->
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { creator.pick(row) }.padding(vertical = 8.dp, horizontal = 4.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text("#${row.number} ${row.title}", color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("#${row.number} ${row.title}", color = colors.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val meta = listOfNotNull(row.author, row.labels.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.name }, if (row.draft) stringResource(R.string.board_forge_draft) else null)
-            if (meta.isNotEmpty()) Text(meta.joinToString(" · "), color = colors.textTertiary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (meta.isNotEmpty()) Text(meta.joinToString(" · "), color = colors.ink3, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     if (state.loading) CircularProgressIndicator(Modifier.padding(8.dp))
@@ -163,7 +164,7 @@ private fun TriggerStep(state: ForgeCreateState, t: ForgeTrigger, creator: Forge
     val row = t.row
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = creator::unpick, enabled = !t.creating) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back)) }
-        Text("#${row.number} ${row.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text("#${row.number} ${row.title}", style = CodegType.Title, fontWeight = FontWeight.SemiBold, color = colors.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
     val repo = remote?.let { "${it.serverHost}/${it.ownerRepo}" }.orEmpty()
     Text(
@@ -176,24 +177,24 @@ private fun TriggerStep(state: ForgeCreateState, t: ForgeTrigger, creator: Forge
             repo,
         ),
         fontSize = 13.sp,
-        color = colors.textSecondary,
+        color = colors.ink2,
     )
     row.body?.takeIf { it.isNotBlank() }?.let {
-        Text(it, fontSize = 12.sp, color = colors.textTertiary, maxLines = 6, overflow = TextOverflow.Ellipsis)
+        Text(it, fontSize = 12.sp, color = colors.ink3, maxLines = 6, overflow = TextOverflow.Ellipsis)
     }
-    Text(stringResource(R.string.board_forge_scenario_label), fontSize = 12.sp, color = colors.textTertiary)
+    Text(stringResource(R.string.board_forge_scenario_label), fontSize = 12.sp, color = colors.ink3)
     scenariosFor(row.isPr).forEach { id ->
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                .background(if (t.scenario == id) colors.accent.copy(alpha = 0.10f) else colors.textTertiary.copy(alpha = 0.06f))
+                .background(if (t.scenario == id) colors.accent.copy(alpha = 0.10f) else colors.ink3.copy(alpha = 0.06f))
                 .clickable(enabled = !t.creating) { creator.editTrigger { it.copy(scenario = id) } }.padding(10.dp),
         ) {
-            Text(stringResource(scenarioLabel(id)), color = colors.textPrimary, fontWeight = if (t.scenario == id) FontWeight.SemiBold else FontWeight.Normal)
-            Text(stringResource(scenarioHint(id)), color = colors.textSecondary, fontSize = 12.sp)
+            Text(stringResource(scenarioLabel(id)), color = colors.ink, fontWeight = if (t.scenario == id) FontWeight.SemiBold else FontWeight.Normal)
+            Text(stringResource(scenarioHint(id)), color = colors.ink2, fontSize = 12.sp)
         }
     }
     CheckRow(t.writeback, stringResource(R.string.board_forge_writeback), !t.creating) { v -> creator.editTrigger { it.copy(writeback = v) } }
-    Text(stringResource(R.string.board_forge_writeback_hint), fontSize = 12.sp, color = colors.textTertiary)
+    Text(stringResource(R.string.board_forge_writeback_hint), fontSize = 12.sp, color = colors.ink3)
     OutlinedTextField(
         value = t.instruction,
         onValueChange = { v -> creator.editTrigger { it.copy(instruction = v) } },
@@ -207,8 +208,8 @@ private fun TriggerStep(state: ForgeCreateState, t: ForgeTrigger, creator: Forge
         Text(
             t.agentType?.let { w -> state.agents?.firstOrNull { it.agentType.wire == w }?.name?.takeIf { it.isNotBlank() } ?: app.codeg.android.core.model.AgentType.fromWire(w).displayName }
                 ?: stringResource(R.string.board_editor_agent_inherit),
-            color = colors.textPrimary,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.textTertiary.copy(alpha = 0.10f))
+            color = colors.ink,
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(colors.ink3.copy(alpha = 0.10f))
                 .clickable(enabled = !t.creating) { agentOpen = true }.padding(12.dp),
         )
         DropdownMenu(expanded = agentOpen, onDismissRequest = { agentOpen = false }) {
@@ -219,17 +220,17 @@ private fun TriggerStep(state: ForgeCreateState, t: ForgeTrigger, creator: Forge
         }
     }
     t.duplicate?.let { d ->
-        Text(stringResource(R.string.board_forge_duplicate, d.title, taskStatusLabel(d)), color = colors.danger, fontSize = 13.sp)
+        Text(stringResource(R.string.board_forge_duplicate, d.title, taskStatusLabel(d)), color = colors.bad, fontSize = 13.sp)
         TextButton(onClick = { onOpenTask(d.id); creator.dismiss() }, enabled = !t.creating) { Text(stringResource(R.string.board_forge_view_existing)) }
     }
     if (t.mismatch != null || t.mismatchNoRemote) {
         Text(
             stringResource(R.string.board_forge_folder_mismatch, t.mismatch?.let { "${it.serverHost}/${it.ownerRepo}" } ?: "—"),
-            color = colors.danger,
+            color = colors.bad,
             fontSize = 13.sp,
         )
     }
-    t.error?.let { Text(taskErrorText(context, it), color = colors.danger, fontSize = 13.sp) }
+    t.error?.let { Text(taskErrorText(context, it), color = colors.bad, fontSize = 13.sp) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)) {
         TextButton(onClick = creator::dismiss, enabled = !t.creating) { Text(stringResource(R.string.common_cancel)) }
         Button(

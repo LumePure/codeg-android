@@ -195,7 +195,7 @@ fun NodeMarker(kind: MarkerKind, modifier: Modifier = Modifier) {
         when (kind) {
             is MarkerKind.User -> FilledDisc(Icons.Rounded.Person, colors.accent)
             is MarkerKind.Assistant -> AgentAvatar(kind.agent, size = size)
-            is MarkerKind.Reasoning -> SectionBadgeIcon(Icons.Rounded.Psychology, colors.textTertiary, size = size)
+            is MarkerKind.Reasoning -> SectionBadgeIcon(Icons.Rounded.Psychology, colors.ink3, size = size)
             is MarkerKind.Tool -> ToolMarker(kind.bucket, kind.state, kind.callId)
             is MarkerKind.Delegation -> {
                 val vm = kind.vm
@@ -221,15 +221,15 @@ fun NodeMarker(kind: MarkerKind, modifier: Modifier = Modifier) {
                 val awaiting = awaitedId != null && awaitedId in kind.unsettledIds
                 val tint = when {
                     awaiting -> ToolWarning
-                    kind.error -> colors.danger
+                    kind.error -> colors.bad
                     else -> colors.accent
                 }
                 SectionBadgeIcon(Icons.Rounded.Layers, tint, size = size)
                 if (kind.streaming && !awaiting) PulseRing(colors.accent, size)
             }
-            is MarkerKind.Image -> SectionBadgeIcon(Icons.Rounded.Image, colors.textSecondary, size = size)
+            is MarkerKind.Image -> SectionBadgeIcon(Icons.Rounded.Image, colors.ink2, size = size)
             is MarkerKind.System ->
-                Box(Modifier.size(size * 0.34f).clip(CircleShape).background(colors.textTertiary.copy(alpha = 0.55f)))
+                Box(Modifier.size(size * 0.34f).clip(CircleShape).background(colors.ink3.copy(alpha = 0.55f)))
             is MarkerKind.Plan -> SectionBadgeIcon(Icons.Rounded.Checklist, colors.accent, size = size)
             is MarkerKind.Thinking -> if (LocalActivityLive.current.awaitingUser) {
                 SectionBadgeIcon(Icons.Rounded.MoreHoriz, ToolWarning, size = size)
@@ -237,13 +237,13 @@ fun NodeMarker(kind: MarkerKind, modifier: Modifier = Modifier) {
                 SectionBadgeIcon(Icons.Rounded.MoreHoriz, colors.accent, size = size)
                 PulseRing(colors.accent, size)
             }
-            is MarkerKind.Error -> FilledDisc(Icons.Rounded.PriorityHigh, colors.danger)
+            is MarkerKind.Error -> FilledDisc(Icons.Rounded.PriorityHigh, colors.bad)
             // The divider body already carries the archive glyph and the label; the
             // gutter just marks the point on the spine.
             is MarkerKind.Compaction, is MarkerKind.Fold ->
                 Box(Modifier.size(size * 0.34f).clip(CircleShape).background(colors.rail))
             is MarkerKind.Prose ->
-                Box(Modifier.size(size * 0.28f).clip(CircleShape).background(colors.textTertiary.copy(alpha = 0.75f)))
+                Box(Modifier.size(size * 0.28f).clip(CircleShape).background(colors.ink3.copy(alpha = 0.75f)))
             is MarkerKind.Footer ->
                 Box(
                     Modifier.size(size * 0.34f).clip(CircleShape)
@@ -257,7 +257,7 @@ fun NodeMarker(kind: MarkerKind, modifier: Modifier = Modifier) {
                     StepStatus.RUNNING -> StateMarker(icon, ToolCallState.RUNNING, callId = null)
                     StepStatus.SUCCEEDED -> StateMarker(icon, ToolCallState.DONE, callId = null)
                     StepStatus.FAILED, StepStatus.REJECTED -> StateMarker(icon, ToolCallState.ERROR, callId = null)
-                    StepStatus.CANCELLED -> SectionBadgeIcon(icon, colors.textTertiary, size = size)
+                    StepStatus.CANCELLED -> SectionBadgeIcon(icon, colors.ink3, size = size)
                 }
             }
         }
@@ -281,7 +281,7 @@ private fun StateMarker(icon: ImageVector, state: ToolCallState, callId: String?
         awaiting -> ToolWarning
         running -> colors.accent
         state == ToolCallState.DONE -> SuccessGreen
-        else -> colors.danger
+        else -> colors.bad
     }
     SectionBadgeIcon(icon, tint, size = size)
     if (running && !awaiting) PulseRing(tint, size)
