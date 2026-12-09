@@ -162,7 +162,8 @@ fun MainShell(appViewModel: AppViewModel, servers: List<ServerProfile>) {
     // drawer keeps its remembered state instead of tearing it down and rebuilding.
     val latestSidebar = rememberUpdatedState(sidebarContent)
     val sidebar = remember { movableContentOf { latestSidebar.value() } }
-    val latestPane = rememberUpdatedState { ChatPane(nav, appViewModel, servers) }
+    val paneContent: @Composable () -> Unit = { ChatPane(nav, appViewModel, servers) }
+    val latestPane = rememberUpdatedState(paneContent)
     val pane = remember { movableContentOf { latestPane.value() } }
 
     val capabilities by appViewModel.capabilities.collectAsStateWithLifecycle()
