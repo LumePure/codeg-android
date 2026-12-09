@@ -162,7 +162,7 @@ fun MainShell(appViewModel: AppViewModel, servers: List<ServerProfile>) {
     // drawer keeps its remembered state instead of tearing it down and rebuilding.
     val latestSidebar = rememberUpdatedState(sidebarContent)
     val sidebar = remember { movableContentOf { latestSidebar.value() } }
-    val paneContent: @Composable () -> Unit = { ChatPane(nav, appViewModel, servers) }
+    val paneContent: @Composable () -> Unit = { ChatPane(nav, appViewModel, servers, selectedProfile?.id) }
     val latestPane = rememberUpdatedState(paneContent)
     val pane = remember { movableContentOf { latestPane.value() } }
 
@@ -215,6 +215,7 @@ private fun ChatPane(
     nav: NavHostController,
     appViewModel: AppViewModel,
     servers: List<ServerProfile>,
+    selectedServerId: String?,
 ) {
     NavHost(
         navController = nav,
@@ -312,7 +313,7 @@ private fun ChatPane(
         composable(ROUTE_SERVERS) {
             ServerListScreen(
                 servers = servers,
-                selectedId = appViewModel.selectedProfile.value?.id,
+                selectedId = selectedServerId,
                 onSelect = appViewModel::selectServer,
                 onDelete = appViewModel::deleteServer,
                 onAdd = { nav.navigate(ROUTE_EDITOR) },
