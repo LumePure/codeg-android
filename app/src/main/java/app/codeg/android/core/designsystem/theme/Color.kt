@@ -3,29 +3,32 @@ package app.codeg.android.core.designsystem.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.luminance
 
 /**
- * User-selectable accent palettes, ported from the iOS `AccentPalette`. Each has
- * a dark-mode and light-mode fill. The default is [ORANGE], matching iOS.
+ * User-selectable accent palettes. The default is [BLUE], matching Mika.
  *
- * The orange default is the Codeg brand accent and is deliberately kept while
- * the rest of the design system adopts the Mika token structure.
+ * Every entry takes its light and dark tone from Mika's `accentTone`, so the
+ * accent always clears the same contrast floor: text on it never drops below the
+ * default blue, and the accent itself keeps at least 3:1 against the page.
  */
-enum class AccentPalette(val id: String, val dark: Color, val light: Color) {
-    MINT("mint", Color(0xFF66E0B3), Color(0xFF0F946B)),
-    BLUE("blue", Color(0xFF63A8FF), Color(0xFF0073EB)),
-    INDIGO("indigo", Color(0xFF8F99FC), Color(0xFF4A4FDB)),
-    PURPLE("purple", Color(0xFFC28CFF), Color(0xFF8542D4)),
-    PINK("pink", Color(0xFFFF73B5), Color(0xFFDB297D)),
-    ORANGE("orange", Color(0xFFFF9E4D), Color(0xFFD96B0D)),
-    TEAL("teal", Color(0xFF4DD1DB), Color(0xFF008594)),
-    RED("red", Color(0xFFFF7373), Color(0xFFD13033));
+enum class AccentPalette(val id: String, val dark: Color, val light: Color, val onDark: Color, val onLight: Color) {
+    BLUE("blue", Color(0xFF3D97FF), Color(0xFF0A7CFF), Color.White, Color.White),
+    INDIGO("indigo", Color(0xFF7D7AFF), Color(0xFF5856D6), Color.White, Color.White),
+    PURPLE("purple", Color(0xFFBF5AF2), Color(0xFF9B3FD9), Color.White, Color.White),
+    PINK("pink", Color(0xFFFF4F80), Color(0xFFE0306A), Color.White, Color.White),
+    TEAL("teal", Color(0xFF1E9E97), Color(0xFF0A8F8A), Color.White, Color.White),
+    // In dark mode graphite is a light grey, so it carries dark text instead.
+    GRAPHITE("graphite", Color(0xFFE5E5EA), Color(0xFF3A3A3C), Color(0xFF1C1C1E), Color.White),
+    ORANGE("orange", Color(0xFFFF9E4D), Color(0xFFD96B0D), Color(0xFF1C1C1E), Color.White),
+    RED("red", Color(0xFFFF7373), Color(0xFFD13033), Color(0xFF1C1C1E), Color.White);
 
     fun resolve(isDark: Boolean): Color = if (isDark) dark else light
 
+    /** Text and icon colour on top of the filled accent. */
+    fun onAccent(isDark: Boolean): Color = if (isDark) onDark else onLight
+
     companion object {
-        val DEFAULT = ORANGE
+        val DEFAULT = BLUE
         val all: List<AccentPalette> = entries
         fun from(id: String?): AccentPalette = entries.firstOrNull { it.id == id } ?: DEFAULT
     }
@@ -133,8 +136,8 @@ data class CodegColors(
     fun withAccent(accent: Color, onAccent: Color) = copy(
         accent = accent,
         onAccent = onAccent,
-        accentDim = accent.copy(alpha = 0.16f),
-        accentSoft = accent.copy(alpha = 0.16f),
+        accentDim = accent.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f),
+        accentSoft = accent.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f),
     )
 
     /**
@@ -172,31 +175,32 @@ data class CodegColors(
 /** Build the colour set for the given mode + accent (iOS `Theme.swift` values). */
 fun codegColors(isDark: Boolean, accent: AccentPalette): CodegColors {
     val accentColor = accent.resolve(isDark)
-    val onAccent = onAccentColor(accentColor)
-    val accentDim = accentColor.copy(alpha = 0.16f)
+    val onAccent = accent.onAccent(isDark)
+    // Mika 的淡底透明度：浅色 10%、深色 16%
+    val accentDim = accentColor.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f)
     return if (isDark) {
         CodegColors(
             isDark = true,
-            bg = Color(0xFF0A0B0D),
-            bgElevated = Color(0xFF141619),
-            surfaceStroke = Color.White.copy(alpha = 0.09f),
-            hairline = Color.White.copy(alpha = 0.055f),
-            codeSurface = Color.Black.copy(alpha = 0.30f),
+            bg = Color(0xFF0E0E10),
+            bgElevated = Color(0xFF1A1A1D),
+            surfaceStroke = Color(0x0FFFFFFF),
+            hairline = Color(0x14FFFFFF),
+            codeSurface = Color(0x0FFFFFFF),
             rail = Color.White.copy(alpha = 0.16f),
-            textPrimary = Color(0xFFF7F7F7),
-            textSecondary = Color(0xFFA3A3A3),
-            textTertiary = Color(0xFF707070),
-            danger = Color(0xFFF57575),
+            textPrimary = Color(0xFFF2F2F4),
+            textSecondary = Color(0xFFA4A5AD),
+            textTertiary = Color(0xFF6C6D75),
+            danger = Color(0xFFFF6961),
             accent = accentColor,
             onAccent = onAccent,
             accentDim = accentDim,
-            surface = Color(0xFF141619),
+            surface = Color(0xFF1A1A1D),
             fill = Color(0x0FFFFFFF),
-            ink = Color(0xFFF7F7F7),
-            ink2 = Color(0xFFA3A3A3),
-            ink3 = Color(0xFF707070),
+            ink = Color(0xFFF2F2F4),
+            ink2 = Color(0xFFA4A5AD),
+            ink3 = Color(0xFF6C6D75),
             inkSoft = Color(0xFFC6C6CD),
-            hair = Color.White.copy(alpha = 0.055f),
+            hair = Color(0x14FFFFFF),
             edge = Color(0x0FFFFFFF),
             accentSoft = accentDim,
             ok = Color(0xFF3CCF7A),
@@ -204,12 +208,12 @@ fun codegColors(isDark: Boolean, accent: AccentPalette): CodegColors {
             warn = Color(0xFFFFB340),
             warnSolid = Color(0xFFFF9F0A),
             warnSoft = Color(0x29FF9F0A),
-            bad = Color(0xFFF57575),
+            bad = Color(0xFFFF6961),
             badSoft = Color(0x24FF6961),
             neutralSoft = Color(0x12FFFFFF),
             answer = Color(0x0DFFFFFF),
             greySoft = Color(0x38767680),
-            glass = Color(0xB8141619),
+            glass = Color(0xB81A1A1D),
             glassEdge = Color(0x14FFFFFF),
             cardShadow = Color.Transparent,
             floatShadow = Color(0xFF000000),
@@ -221,26 +225,26 @@ fun codegColors(isDark: Boolean, accent: AccentPalette): CodegColors {
     } else {
         CodegColors(
             isDark = false,
-            bg = Color(0xFFF2F4F6),
+            bg = Color(0xFFF7F7F8),
             bgElevated = Color(0xFFFFFFFF),
-            surfaceStroke = Color.Black.copy(alpha = 0.10f),
-            hairline = Color.Black.copy(alpha = 0.07f),
-            codeSurface = Color.Black.copy(alpha = 0.045f),
+            surfaceStroke = Color(0x0D000000),
+            hairline = Color(0x12000000),
+            codeSurface = Color(0x0A000000),
             rail = Color.Black.copy(alpha = 0.20f),
-            textPrimary = Color(0xFF1C1C1C),
-            textSecondary = Color(0xFF616161),
-            textTertiary = Color(0xFF8C8C8C),
-            danger = Color(0xFFCC2E2E),
+            textPrimary = Color(0xFF1C1C1E),
+            textSecondary = Color(0xFF5F6068),
+            textTertiary = Color(0xFF9A9BA3),
+            danger = Color(0xFFE5483D),
             accent = accentColor,
             onAccent = onAccent,
             accentDim = accentDim,
             surface = Color(0xFFFFFFFF),
             fill = Color(0x0A000000),
-            ink = Color(0xFF1C1C1C),
-            ink2 = Color(0xFF616161),
-            ink3 = Color(0xFF8C8C8C),
+            ink = Color(0xFF1C1C1E),
+            ink2 = Color(0xFF5F6068),
+            ink3 = Color(0xFF9A9BA3),
             inkSoft = Color(0xFF4A4A50),
-            hair = Color.Black.copy(alpha = 0.07f),
+            hair = Color(0x12000000),
             edge = Color(0x0D000000),
             accentSoft = accentDim,
             ok = Color(0xFF1F9D55),
@@ -248,7 +252,7 @@ fun codegColors(isDark: Boolean, accent: AccentPalette): CodegColors {
             warn = Color(0xFFB86E00),
             warnSolid = Color(0xFFFF9F0A),
             warnSoft = Color(0x1FFF9F0A),
-            bad = Color(0xFFCC2E2E),
+            bad = Color(0xFFE5483D),
             badSoft = Color(0x1AE5483D),
             neutralSoft = Color(0x0B000000),
             answer = Color(0x09000000),
@@ -264,10 +268,3 @@ fun codegColors(isDark: Boolean, accent: AccentPalette): CodegColors {
         )
     }
 }
-
-/** Black or white text/icon on a filled accent, chosen by luminance (iOS `onColor`). */
-private fun onAccentColor(accent: Color): Color =
-    if (accent.luminance() > 0.6f) Color(0xFF0F0F0F) else Color.White
-
-/** The cool indigo glow used in the app background (iOS `CodegBackground`). */
-val CodegGlowCool = Color(0xFF4D6BF2)
