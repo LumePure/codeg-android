@@ -2140,4 +2140,11 @@
     <string name="board_editor_project_moved">此待办已在别处移到另一个项目：基准分支和 agent 已换成该项目的设置——保存前请检查。</string>
     <string name="board_deliver_round_advanced">交付失败，任务已回到待验收：%1$s——你的选择都已保留。请检查后再次确认。</string>
     <string name="board_request_too_large">内容过大，无法保存：超出了服务器 2 MiB 的上限。请缩短文字或移除图片后再试。</string>
+    <!-- Sidebar -->
+    <string name="sidebar_search_hint">搜索会话</string>
+    <string name="sidebar_search_results">搜索结果</string>
+    <string name="sidebar_search_empty">没有会话匹配\"%1$s\"</string>
+    <string name="sidebar_pinned">已置顶</string>
+    <string name="sidebar_other">其他</string>
+    <string name="sidebar_project_empty">还没有会话</string>
 </resources>

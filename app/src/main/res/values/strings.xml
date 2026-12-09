@@ -2192,4 +2192,11 @@
     <string name="board_editor_project_moved">This to-do moved to another project elsewhere: its base branch and agent are now that project\'s — review them before saving.</string>
     <string name="board_deliver_round_advanced">The delivery failed and the task is back in review: %1$s — your choices are kept. Review them and confirm again.</string>
     <string name="board_request_too_large">Too large to save: this is over the server\'s 2 MiB limit. Shorten the text or remove images, then try again.</string>
+    <!-- Sidebar -->
+    <string name="sidebar_search_hint">Search conversations</string>
+    <string name="sidebar_search_results">Results</string>
+    <string name="sidebar_search_empty">No conversation matches \"%1$s\"</string>
+    <string name="sidebar_pinned">Pinned</string>
+    <string name="sidebar_other">Other</string>
+    <string name="sidebar_project_empty">No conversations yet</string>
 </resources>
