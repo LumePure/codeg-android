@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,6 +58,7 @@ import app.codeg.android.feature.sessions.SessionListViewModel
 import app.codeg.android.feature.settings.SettingsScreen
 import app.codeg.android.feature.tags.TagsManagerScreen
 import app.codeg.android.feature.tasks.TaskDetailScreen
+import kotlinx.coroutines.launch
 
 private const val ROUTE_SERVERS = "servers"
 private const val ROUTE_EDITOR = "editor"
@@ -109,9 +111,15 @@ fun MainShell(appViewModel: AppViewModel, servers: List<ServerProfile>) {
     }
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
     // Navigating anywhere closes the drawer on a phone, so the destination the user
     // picked is never left hidden behind it.
     LaunchedEffect(currentRoute) { if (!wide) drawerState.close() }
+
+    // On a phone the drawer is the only way to reach the sidebar, so the chat pane's
+    // root destination needs a way to open it. Null on a wide screen, where the
+    // sidebar is already beside the chat and the leading slot stays a back arrow.
+    val openSidebar: (() -> Unit)? = if (wide) null else ({ scope.launch { drawerState.open() } })
 
     // Handle incoming codeg:// deep links.
     val pendingLink by app.codeg.android.core.common.DeepLinkBus.pending.collectAsStateWithLifecycle()
@@ -162,7 +170,9 @@ fun MainShell(appViewModel: AppViewModel, servers: List<ServerProfile>) {
     // drawer keeps its remembered state instead of tearing it down and rebuilding.
     val latestSidebar = rememberUpdatedState(sidebarContent)
     val sidebar = remember { movableContentOf { latestSidebar.value() } }
-    val paneContent: @Composable () -> Unit = { ChatPane(nav, appViewModel, servers, selectedProfile?.id) }
+    val paneContent: @Composable () -> Unit = {
+        ChatPane(nav, appViewModel, servers, selectedProfile?.id, openSidebar)
+    }
     val latestPane = rememberUpdatedState(paneContent)
     val pane = remember { movableContentOf { latestPane.value() } }
 
@@ -216,6 +226,7 @@ private fun ChatPane(
     appViewModel: AppViewModel,
     servers: List<ServerProfile>,
     selectedServerId: String?,
+    openSidebar: (() -> Unit)?,
 ) {
     NavHost(
         navController = nav,
@@ -277,11 +288,16 @@ private fun ChatPane(
                 },
             ),
         ) {
+            // The start destination has nothing to go back to — popping it would
+            // leave the pane empty — so its leading slot opens the sidebar instead.
+            // Once a new task is pushed on top of it there is a real back stack again.
+            val isRoot = nav.previousBackStackEntry == null
             SessionDetailScreen(
                 onBack = { nav.popBackStack() },
                 onOpenSession = { folderId -> nav.navigate("$ROUTE_NEW_TASK?folderId=$folderId") },
                 onOpenConversation = { id -> nav.navigate("conversation/$id") },
                 onManageTags = { nav.navigate(ROUTE_TAGS) },
+                onOpenSidebar = if (isRoot) openSidebar else null,
             )
         }
 

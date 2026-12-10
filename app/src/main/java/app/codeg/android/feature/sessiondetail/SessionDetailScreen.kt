@@ -47,6 +47,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PauseCircle
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.CircularProgressIndicator
@@ -194,6 +195,14 @@ fun SessionDetailScreen(
     /** Open another conversation by id — a delegated child's session. */
     onOpenConversation: ((Int) -> Unit)? = null,
     onManageTags: (() -> Unit)? = null,
+    /**
+     * Open the sidebar, when this screen is the root of the chat pane on a phone.
+     *
+     * The shell passes null on a wide screen (the sidebar is already beside the chat)
+     * and whenever there is somewhere to go back to, so the leading slot shows the
+     * sidebar button only where it is the only way out of this screen.
+     */
+    onOpenSidebar: (() -> Unit)? = null,
     viewModel: SessionDetailViewModel = hiltViewModel(),
 ) {
     val ui by viewModel.ui.collectAsStateWithLifecycle()
@@ -592,12 +601,22 @@ fun SessionDetailScreen(
                         }
                     },
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = stringResource(R.string.common_back),
-                                tint = colors.ink,
-                            )
+                        if (onOpenSidebar != null) {
+                            IconButton(onClick = onOpenSidebar) {
+                                Icon(
+                                    Icons.Rounded.Menu,
+                                    contentDescription = stringResource(R.string.sidebar_open),
+                                    tint = colors.ink,
+                                )
+                            }
+                        } else {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = stringResource(R.string.common_back),
+                                    tint = colors.ink,
+                                )
+                            }
                         }
                     },
                     actions = {

@@ -2147,4 +2147,5 @@
     <string name="sidebar_pinned">已置顶</string>
     <string name="sidebar_other">其他</string>
     <string name="sidebar_project_empty">还没有会话</string>
+    <string name="sidebar_open">打开侧栏</string>
 </resources>
